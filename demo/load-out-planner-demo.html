@@ -354,6 +354,18 @@ button.acard:hover { border-color: var(--muted); }
 .bd-cell.pool h4 { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .drop-here { align-self: flex-start; margin-top: auto; }
 .gy-job { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+/* Drag and drop */
+.chip-a[data-drag], .chip-p[data-drag] { touch-action: none; user-select: none; -webkit-user-select: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; max-width: 260px; opacity: 0.92; box-shadow: var(--shadow); }
+.dragging { opacity: 0.35; }
+body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select: none; }
+.lol-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .lol-wrap { grid-template-columns: 1fr; } }
+.lol-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tray { border: 2px dashed var(--av); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--surface);
+  position: sticky; top: calc(var(--top-h, 120px) + 12px); max-height: calc(100vh - var(--top-h, 120px) - 24px); overflow-y: auto; }
+.tray h4 { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.lol.drop-on, .tray.drop-on { box-shadow: 0 0 0 3px var(--focus); }
 /* Load-out list and stages */
 .queue ul { margin: 0; padding: 8px 14px 14px 32px; display: flex; flex-direction: column; gap: 6px; }
 .flow { padding: 4px 10px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral); font-size: 12px; font-weight: 600; }
@@ -1363,15 +1375,15 @@ function panelList(lo, e, edit) {
   const j = job(lo.job), ed = edit && can.equip(), L = e.list;
   const prev = j.campaign ? (() => { const js = jobsOf(j.campaign), i = js.findIndex(x => x.id === j.id); return js[i - 1]; })() : null;
   const prevIds = prev ? [...new Set(loadoutsOf(prev.id).flatMap(l => l.assets))].filter(id => !lo.assets.includes(id)) : [];
-  const itemRow = a => `<li><span class="mono" style="font-weight:600">${esc(a.kind === 'asset' ? a.key : a.r.ref || 'Rental')}</span><span>${esc(a.name)}</span>
+  const itemRow = a => `<li>${a.kind === 'asset' && ed && a.a ? chipAsset(a.a, 'lo:' + lo.id, false) : `<span class="mono" style="font-weight:600">${esc(a.kind === 'asset' ? a.key : a.r.ref || 'Rental')}</span>`}<span>${esc(a.name)}</span>
       ${a.kind === 'rental' ? `<span class="pill ${a.r.source === 'Dynamics SL' ? 'info' : 'neutral'}">${a.r.source === 'Dynamics SL' ? 'Dynamics SL' : 'Manual'}</span>` : ''}
       <span class="chk ${a.st}">${STATE_ICON[a.st]} ${esc(a.note)}</span>
       ${ed ? (a.kind === 'asset' ? `<button class="btn sm ghost" data-act="loRemoveAsset" data-id="${esc(lo.id)}" data-v="${esc(a.key)}">Remove</button>`
         : `<button class="btn sm ghost" data-act="rentalRemove" data-id="${esc(lo.id)}" data-v="${esc(a.key)}">Remove</button>`) : ''}</li>`;
-  const lineBlock = l => {
+  const lineBlock = (l, idx) => {
     const cands = S.assets.filter(a => a.type === l.req.type && !lo.assets.includes(a.id)).map(a => ({ a, c: checkAsset(a, lo.date, j.end, lo.id) }));
     const free = cands.filter(x => !x.c.block && !x.c.conflict), notFree = cands.filter(x => x.c.block || x.c.conflict);
-    return `<div class="lol ${l.st}">
+    return `<div class="lol ${l.st}" data-drop="lol:${esc(lo.id)}:${idx}">
       <div class="lol-head"><span class="dot ${l.st}" aria-hidden="true">${STATE_ICON[l.st]}</span><strong>${esc(l.req.type)}</strong>
         <span class="muted num">${l.have} of ${l.req.qty}${l.have < l.req.qty ? ` · short ${l.req.qty - l.have}` : ''}</span></div>
       ${l.alloc.length ? `<ul class="lol-items">${l.alloc.map(itemRow).join('')}</ul>` : ''}
@@ -1381,16 +1393,32 @@ function panelList(lo, e, edit) {
         <button class="btn sm" data-act="slImport" data-id="${esc(lo.id)}" data-v="${esc(l.req.type)}">Hire from Dynamics SL</button>
         <button class="btn sm ghost" data-act="rentalManual" data-id="${esc(lo.id)}" data-v="${esc(l.req.type)}">Add rental manually</button></div>` : ''}
       ${notFree.length && l.have < l.req.qty ? `<p class="clash">Not available: ${notFree.map(x => `<span class="mono">${esc(x.a.id)}</span> ${esc(x.c.conflict || x.c.block)}`).join(' · ')}</p>` : ''}
+      ${ed ? dropBtn(`lol:${lo.id}:${idx}`) : ''}
     </div>`;
   };
+  // Tray of equipment that is free for this load-out's dates, to drag from.
+  const tray = ed ? (() => {
+    const free = S.assets.filter(a => !lo.assets.includes(a.id) && a.status !== 'Retired').filter(a => { const c = checkAsset(a, lo.date, j.end, lo.id); return !c.block && !c.conflict; });
+    const want = new Set(lo.request.items.map(x => x.type));
+    const grp = (title, list) => (list.length ? `<h4>${title}</h4><div class="bd-chips">${list.map(a => chipAsset(a, 'lotray:' + lo.id, false)).join('')}</div>` : '');
+    return `<aside class="tray" data-drop="lotray:${esc(lo.id)}" aria-label="Available equipment"><h3 class="sub" style="margin:0">Available equipment</h3>
+      <p class="muted" style="margin:0;font-size:12px">Free from ${fmt(lo.date)} to ${fmt(j.end)}. Drag an item onto a line to allocate it, or drag an allocated item back here to remove it.</p>
+      ${grp('Matches the request', free.filter(a => want.has(a.type)))}${grp('Other equipment', free.filter(a => !want.has(a.type)))}
+      ${free.length ? '' : '<p class="bd-idle">Nothing free for these dates.</p>'}${dropBtn('lotray:' + lo.id)}</aside>`;
+  })() : '';
   return `<div class="prep-head"><h2>2. Load-out list</h2>
-      <p class="muted">Allocate equipment against the request. Availability and clashes are checked from ${fmt(lo.date)} to ${fmt(j.end)}. Short lines can be hired as rentals or CCUs, imported from Dynamics SL or added by hand.</p></div>
+      <p class="muted">Allocate equipment against the request: drag it from Available equipment, or use the pickers. Availability and clashes are checked from ${fmt(lo.date)} to ${fmt(j.end)}. Short lines can be hired as rentals or CCUs, imported from Dynamics SL or added by hand.</p></div>
+    ${ui.sel ? `<div class="callout"><span>Moving <strong>${esc(selLabel())}</strong>. Tap <strong>Move here</strong> on a line, or drag it.</span><button class="btn sm" data-act="cancelSel">Cancel</button></div>` : ''}
     ${ed && prevIds.length ? `<div class="callout"><span>Previous job in this campaign, ${esc(prev.id)}, used ${plural(prevIds.length, 'item')} not on this list.</span>
       <button class="btn sm" data-act="carryOver" data-id="${esc(lo.id)}">Carry over what's free</button></div>` : ''}
-    ${L.lines.map(lineBlock).join('') || '<div class="empty">Nothing requested. Add equipment lines in stage 1.</div>'}
-    ${L.extra.length ? `<div class="lol"><div class="lol-head"><strong>Other items</strong><span class="muted">not on the request</span></div><ul class="lol-items">${L.extra.map(itemRow).join('')}</ul></div>` : ''}
+    <div class="lol-wrap"><div class="lol-main">
+      ${L.lines.map((l, i) => lineBlock(l, i)).join('') || '<div class="empty">Nothing requested. Add equipment lines in stage 1.</div>'}
+      ${L.extra.length || ed ? `<div class="lol" data-drop="lol:${esc(lo.id)}:"><div class="lol-head"><strong>Other items</strong><span class="muted">not on the request</span></div>
+        ${L.extra.length ? `<ul class="lol-items">${L.extra.map(itemRow).join('')}</ul>` : '<p class="bd-idle">Drop anything extra here.</p>'}${ed ? dropBtn(`lol:${lo.id}:`) : ''}</div>` : ''}
+    </div>${tray}</div>
     ${lo.rentals.length ? `<h3 class="sub">Rentals and CCUs</h3>${rentalTable(lo, edit)}` : ''}`;
 }
+
 function rentalTable(lo, edit) {
   const canPlan = edit && can.equip(), canYard = edit && can.yard();
   return `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Source</th><th>Qty</th><th>Hire</th><th>Cert due</th><th>Status</th><th></th></tr></thead><tbody>
@@ -1616,7 +1644,7 @@ const dropBtn = zone => (ui.sel ? `<button class="btn sm drop-here" data-act="dr
 function chipAsset(a, from, locked) {
   const key = `asset~${a.id}~${from}`, cf = a.cert && a.cert < addDays(TODAY, 30);
   return locked ? `<span class="chip-a locked" title="${esc(`${a.id} · ${a.name} · ${a.status}`)}"><span class="mono">${esc(a.id)}</span> ${esc(a.type)}</span>`
-    : `<button class="chip-a ${ui.sel === key ? 'sel' : ''}" draggable="true" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${a.id} · ${a.name}${a.cert ? ' · cert ' + fmtY(a.cert) : ''}`)}">
+    : `<button class="chip-a ${ui.sel === key ? 'sel' : ''}" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${a.id} · ${a.name}${a.cert ? ' · cert ' + fmtY(a.cert) : ''}`)}">
       <span class="mono">${esc(a.id)}</span> ${esc(a.type)}${cf ? ' <span class="flag warn">cert</span>' : ''}</button>`;
 }
 function viewEquipBoard() {
@@ -1648,12 +1676,12 @@ function viewEquipBoard() {
     <div class="bd-cell line-av pool" data-drop="pool:avail">${byCat.map(c => `<h4>${esc(c)}</h4><div class="bd-chips">${avail.filter(a => a.cat === c).map(a => chipAsset(a, 'pool:avail', false)).join('')}</div>`).join('') || '<p class="bd-idle">Nothing free</p>'}
       ${dropBtn('pool:avail')}</div>
     <p class="muted" style="font-size:12px;margin:0">${S.assets.filter(a => ['In Maintenance', 'Out of Service', 'Returned – Awaiting Inspection'].includes(a.status)).length} assets in maintenance, awaiting inspection or out of service are not shown. See <a href="#board">Asset status</a>.</p>`;
-  return boardShell('Equipment Allocation Board', 'Drag equipment between the yard and a rig or kit, or tap an item and then Move here. Moving an item into a slot allocates it to that slot\'s next load-out, with the same availability and clash checks.', cell, side);
+  return boardShell('Equipment Allocation Board', (can.equip() ? '' : '<strong>Sign in as the Equipment Manager (top right) to move equipment.</strong> ') + 'Drag equipment between the yard and a rig or kit, or tap an item and then Move here. Moving an item into a slot allocates it to that slot\'s next load-out, with the same availability and clash checks.', cell, side);
 }
 function chipPerson(p, from, note) {
   const key = `person~${p.id}~${from}`, short = { 'E-Line Engineer': 'Eng', 'Slickline Supervisor': 'Sup', 'Operator': 'Op' }[p.role] || p.role;
   const bad = Object.values(p.certs).some(d => d < TODAY);
-  return `<button class="chip-p r-${short.toLowerCase()} ${ui.sel === key ? 'sel' : ''}" draggable="true" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${p.name} · ${p.role} · ${p.branch}${note ? ' · ' + note : ''}`)}">
+  return `<button class="chip-p r-${short.toLowerCase()} ${ui.sel === key ? 'sel' : ''}" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${p.name} · ${p.role} · ${p.branch}${note ? ' · ' + note : ''}`)}">
     <b>${esc(short)}</b> ${esc(p.name)}${bad ? ' <span class="flag bad">cert</span>' : ''}${note ? ` <span class="muted">${esc(note)}</span>` : ''}</button>`;
 }
 function viewCrewBoard() {
@@ -1683,7 +1711,7 @@ function viewCrewBoard() {
     <div class="bd-cell line-av pool" data-drop="pool:shop"><div class="bd-chips">${shop.map(p => chipPerson(p, 'pool:shop', '')).join('') || '<p class="bd-idle">Everyone is assigned</p>'}</div>${dropBtn('pool:shop')}</div>
     <h2 class="bd-band line-lv">Leave</h2>
     <div class="bd-cell line-lv pool" data-drop="pool:leave"><div class="bd-chips">${leave.map(p => { const l = onLeave(p); return chipPerson(p, 'pool:leave', `${l.reason} to ${fmt(l.to)}`); }).join('') || '<p class="bd-idle">Nobody on leave today</p>'}</div>${dropBtn('pool:leave')}</div>`;
-  return boardShell('Crew Assignment', `Crew for each slot's current or next job, as of ${fmtDay(TODAY)}. Drag people between slots, Shop and Leave, or tap a name and then Move here. Moves are checked for leave, clashes and BOSIET/H2S/medicals. Where a slot is short, the people free for that job are listed alphabetically; there is no selection rule yet.`, cell, side);
+  return boardShell('Crew Assignment', `${can.crew() ? '' : '<strong>Sign in as a Team Lead or the Equipment Manager to move crew.</strong> '}Crew for each slot's current or next job, as of ${fmtDay(TODAY)}. Drag people between slots, Shop and Leave, or tap a name and then Move here. Moves are checked for leave, clashes and BOSIET/H2S/medicals. Where a slot is short, the people free for that job are listed alphabetically; there is no selection rule yet.`, cell, side);
 }
 // Apply a drag or tap move on either board.
 function performDrop(drag, zone) {
@@ -1692,6 +1720,22 @@ function performDrop(drag, zone) {
   if (from === zone) return;
   if (kind === 'asset' && !can.equip()) { toast('Only the Equipment Manager can allocate equipment.'); return; }
   if (kind === 'person' && !can.crew()) { toast('Only a Team Lead or the Equipment Manager can assign crew.'); return; }
+  if (kind === 'asset' && (zone.startsWith('lol:') || zone.startsWith('lotray:'))) {
+    const lo = getLo(zone.split(':')[1]), j = job(lo.job), a = asset(id);
+    if (lo.status !== 'Planned') { toast(`${lo.id} has left the yard; its list can't change.`); return; }
+    if (zone.startsWith('lotray:')) {
+      if (!lo.assets.includes(id)) return;
+      lo.assets = lo.assets.filter(x => x !== id); delete lo.overrides[id]; delete lo.packed[id]; releaseAssets([id]);
+      commit(`${id} removed from ${lo.id}.` + reopenFrom(lo, 'list')); return;
+    }
+    if (lo.assets.includes(id)) return;
+    const c = checkAsset(a, lo.date, j.end, lo.id);
+    if (c.conflict || c.block) { toast(`${id} can't be allocated: ${c.conflict || c.block}.`); return; }
+    lo.assets.push(id); if (a.status === 'Available') a.status = 'Reserved';
+    const line = lo.request.items[+zone.split(':')[2]];
+    const moved = line && line.type !== a.type ? ` It is a ${a.type}, so it is listed ${lo.request.items.some(x => x.type === a.type) ? 'on that line' : 'under Other items'}.` : '';
+    commit(`${id} allocated to ${lo.id}.${c.warn ? ' Warning: ' + c.warn + '.' : ''}${moved}` + reopenFrom(lo, 'list')); return;
+  }
   const slotJob = z => (z.startsWith('slot:') ? (z === 'slot:GY' ? S.jobs.filter(j => j.slot === 'GY' && !closed(j)).sort((a, b) => a.start.localeCompare(b.start))[0] : boardJob(z.slice(5)).cur) : null);
   if (kind === 'asset') {
     const a = asset(id), srcJob = slotJob(from), dstJob = slotJob(zone);
@@ -2081,11 +2125,13 @@ function toast(msg) {
 }
 function render() {
   document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.view === (ui.view === 'prep' ? 'loadouts' : ui.view) ? 'page' : 'false'));
+  document.documentElement.style.setProperty('--top-h', (($('.top') || {}).offsetHeight || 120) + 'px');
   $('#view').innerHTML = VIEWS[ui.view]();
   renderDrawer();
 }
 
 document.addEventListener('click', e => {
+  if (suppressClick) { suppressClick = false; if (e.target.closest && e.target.closest('[data-drag]')) { e.preventDefault(); return; } }
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
@@ -2251,27 +2297,52 @@ document.addEventListener('keydown', e => {
   if ($('#modal-root').innerHTML) closeModal();
   else if (ui.openJob) { ui.openJob = null; renderDrawer(); }
 });
-// Drag and drop on the allocation boards (tap-to-move covers touch screens).
-document.addEventListener('dragstart', e => {
-  const el = e.target.closest && e.target.closest('[data-drag]'); if (!el) return;
-  ui.drag = el.dataset.drag;
-  try { e.dataTransfer.setData('text/plain', el.dataset.drag); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* older browsers */ }
+// Drag and drop for equipment and crew chips, using pointer events so it works with a mouse,
+// a finger or a pen. A short tap without moving still selects the chip for tap-to-move.
+let pd = null, suppressClick = false;
+const endDrag = () => {
+  if (!pd) return;
+  if (pd.ghost) pd.ghost.remove();
+  pd.el.classList.remove('dragging'); document.body.classList.remove('is-dragging');
+  if (pd.zone) pd.zone.classList.remove('drop-on');
+  pd = null;
+};
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest && e.target.closest('[data-drag]');
+  if (!el || e.button > 0) return;
+  suppressClick = false;
+  pd = { key: el.dataset.drag, el, x0: e.clientX, y0: e.clientY, ghost: null, zone: null };
 });
-document.addEventListener('dragover', e => {
-  const z = e.target.closest && e.target.closest('[data-drop]');
-  if (!z || !ui.drag) return;
+document.addEventListener('pointermove', e => {
+  if (!pd) return;
+  if (!pd.ghost) {
+    if (Math.hypot(e.clientX - pd.x0, e.clientY - pd.y0) < 6) return;
+    const k = pd.key.split('~')[0];
+    if (k === 'asset' ? !can.equip() : !can.crew()) {
+      toast(k === 'asset' ? 'Sign in as the Equipment Manager to move equipment.' : 'Sign in as a Team Lead or the Equipment Manager to move crew.');
+      pd = null; return;
+    }
+    pd.ghost = pd.el.cloneNode(true); pd.ghost.classList.add('drag-ghost'); pd.ghost.classList.remove('sel');
+    document.body.appendChild(pd.ghost); pd.el.classList.add('dragging'); document.body.classList.add('is-dragging');
+  }
   e.preventDefault();
-  document.querySelectorAll('.drop-on').forEach(x => { if (x !== z) x.classList.remove('drop-on'); });
-  z.classList.add('drop-on');
+  pd.ghost.style.transform = `translate(${e.clientX + 10}px, ${e.clientY + 10}px)`;
+  const under = document.elementFromPoint(e.clientX, e.clientY), z = under && under.closest('[data-drop]');
+  if (z !== pd.zone) { if (pd.zone) pd.zone.classList.remove('drop-on'); pd.zone = z; if (z) z.classList.add('drop-on'); }
+  const topH = ($('.top') || {}).offsetHeight || 0;
+  if (e.clientY < topH + 40) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 60) window.scrollBy(0, 14);
+}, { passive: false });
+document.addEventListener('pointerup', () => {
+  if (!pd) return;
+  const d = pd, dragged = !!d.ghost, zone = d.zone && d.zone.dataset.drop;
+  endDrag();
+  if (!dragged) return;            // a tap: the click handler selects the chip
+  suppressClick = true;            // swallow the click that follows a drag
+  ui.sel = null;
+  if (zone) { performDrop(d.key, zone); render(); }
 });
-document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('[data-drop]'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('drop-on'); });
-document.addEventListener('drop', e => {
-  const z = e.target.closest && e.target.closest('[data-drop]'); if (!z || !ui.drag) return;
-  e.preventDefault();
-  const d = ui.drag; ui.drag = null; ui.sel = null;
-  performDrop(d, z.dataset.drop); render();
-});
-document.addEventListener('dragend', () => { ui.drag = null; document.querySelectorAll('.drop-on').forEach(x => x.classList.remove('drop-on')); });
+document.addEventListener('pointercancel', endDrag);
+document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('[data-drag]')) e.preventDefault(); });
 function route() {
   const v = location.hash.slice(1);
   if (v.startsWith('prep-') && getLo(v.slice(5))) {
