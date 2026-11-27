@@ -71,8 +71,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .logo { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; flex: none; }
 .brand b { font-family: var(--f-display); font-size: 18px; }
-.nav { display: flex; gap: 2px; overflow-x: auto; flex: 1 1 360px; min-width: 0; }
-.nav a { padding: 9px 12px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.nav { display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.nav a { padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .nav a:hover { background: var(--surface-2); color: var(--ink); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--surface); }
 .who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -88,7 +88,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn.ghost { border-color: transparent; background: transparent; }
 .btn.danger { color: var(--bad); border-color: var(--bad); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-select, input[type="text"], input[type="date"], textarea { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+select, input[type="text"], input[type="date"], input[type="number"], textarea { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 textarea { min-height: 70px; resize: vertical; width: 100%; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 2px; background: var(--surface-2); }
 .seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; font-weight: 600; color: var(--muted); cursor: pointer; min-height: 32px; }
@@ -239,6 +239,64 @@ button.acard:hover { border-color: var(--muted); }
 .flag { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .flag.bad { background: var(--bad-bg); color: var(--bad); } .flag.warn { background: var(--warn-bg); color: var(--warn); }
 .col-empty { color: var(--muted); font-size: 12px; padding: 6px 2px; }
+
+/* Load-out preparation */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.step { width: 100%; display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; min-height: 56px; }
+.step:hover { border-color: var(--muted); }
+.step[aria-current="step"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.step .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.step small { color: var(--muted); font-size: 12px; }
+.dot { flex: none; width: 22px; height: 22px; border-radius: 999px; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; font-style: normal; background: var(--neutral-bg); color: var(--neutral); }
+.dot.ok { background: var(--good-bg); color: var(--good); } .dot.warn { background: var(--warn-bg); color: var(--warn); } .dot.issue { background: var(--bad-bg); color: var(--bad); }
+.dots { display: inline-flex; gap: 3px; } .dots .dot { width: 18px; height: 18px; font-size: 10px; }
+.prep { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.prep td { white-space: normal; }
+.prep-head h2 { font-size: 18px; } .prep-head p { margin: 4px 0 0; max-width: 80ch; }
+.sub { font-size: 15px; margin-top: 4px; }
+.chk { font-size: 13px; font-weight: 600; } .chk.ok { color: var(--good); } .chk.warn { color: var(--warn); } .chk.issue { color: var(--bad); }
+.callout.bad { background: var(--bad-bg); color: var(--bad); }
+.meter { display: block; height: 8px; border-radius: 999px; background: var(--neutral-bg); overflow: hidden; flex: 1 1 200px; max-width: 360px; }
+.meter i { display: block; height: 100%; background: var(--good); }
+.cl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cl li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cl label { flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.cl input { width: 18px; height: 18px; accent-color: var(--good); flex: none; }
+.cl label.done .t { color: var(--muted); }
+.cl .by { font-size: 12px; min-width: 150px; }
+.ready { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ready li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.strip { display: grid; gap: 2px; }
+.strip i { height: 18px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+.strip i.job { background: var(--info); border-color: var(--info); }
+.strip i.this { background: var(--accent); border-color: var(--accent); }
+.strip i.leave { background: repeating-linear-gradient(135deg, var(--neutral-bg) 0 4px, var(--surface) 4px 7px); border-color: var(--neutral); }
+.strip i.win { box-shadow: 0 3px 0 -1px var(--muted); }
+.strip i.now { outline: 2px solid var(--today); }
+.strip.head span { font-size: 10px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: visible; }
+.ptable td { vertical-align: middle; }
+.flag.ok { background: var(--neutral-bg); color: var(--neutral); }
+/* Load-out package document */
+.pkg { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); max-width: 980px; }
+.pkg-draft { align-self: flex-start; padding: 4px 10px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+.pkg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 3px solid var(--brand-yellow, var(--accent)); }
+.pkg-head img { background: var(--logo-plate, #FFFFFF); border-radius: 6px; padding: 4px 6px; height: 44px; width: auto; }
+.pkg-head h3 { font-size: 20px; } .pkg-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.pkg-kv { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; }
+.pkg-kv dt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.pkg-kv dd { margin: 2px 0 0; }
+.pkg h4 { font-family: var(--f-display); font-size: 15px; margin: 8px 0 0; }
+.pkg table { font-size: 13px; } .pkg td, .pkg th { padding: 7px 8px; } .pkg td { white-space: normal; }
+.pkg .box { width: 16px; height: 16px; border: 1.5px solid var(--ink); border-radius: 3px; display: inline-block; }
+.pkg-cl { margin: 0; padding: 0; list-style: none; columns: 2 260px; font-size: 13px; } .pkg-cl span { color: var(--muted); }
+.pkg-ovr { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.pkg-sign { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+.pkg-sign .ln { display: block; border-bottom: 1.5px solid var(--ink); height: 30px; margin-bottom: 4px; }
+@media print {
+  body * { visibility: hidden; }
+  .pkg, .pkg * { visibility: visible; }
+  .pkg { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; box-shadow: none; }
+}
 @media (max-width: 640px) {
   .week { min-height: 96px; }
   .day { padding: 4px; }
@@ -261,6 +319,7 @@ button.acard:hover { border-color: var(--muted); }
       <a href="#jobs" data-view="jobs">Jobs</a>
       <a href="#loadouts" data-view="loadouts">Load-outs</a>
       <a href="#board" data-view="board">Asset status</a>
+      <a href="#personnel" data-view="personnel">Personnel</a>
       <a href="#assets" data-view="assets">Assets</a>
     </nav>
     <div class="who">
@@ -293,7 +352,7 @@ button.acard:hover { border-color: var(--muted); }
    Everything runs in the browser; changes are kept in this browser only.
    ===================================================================== */
 const TODAY = '2026-11-17';               // fixed "today" so the demo data always lines up
-const STORE_KEY = 'load-out-planner-demo-v3-spira';
+const STORE_KEY = 'load-out-planner-demo-v4-prep';
 
 // ---------- date helpers (ISO yyyy-mm-dd strings, UTC) ----------
 const D = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -315,7 +374,7 @@ function seed() {
   // Sample data only. Columns mirror the SPIRA Job list; customers, people and ticket numbers are invented.
   const J = (id, campaign, client, field, well, loc, desc, serviceType, branch, sales, engineer, mainAsset, start, end, actStart, actEnd, status) =>
     ({ id, campaign, client, bu: 'Cementing', field, well, site: `${field} · ${well}`, loc, desc, serviceType, branch, sales, supervisor: engineer, mainAsset, start, end, actStart, actEnd, status });
-  return {
+  const d = {
     branches: ['San Fernando', 'Belle Vue'],
     clients: ['Atlantic Gulf Energy', 'Paria Petroleum Co.', 'Central Range Oil & Gas'],
     campaigns: [
@@ -360,14 +419,80 @@ function seed() {
       ['CN-901', 'Offshore container 20 ft (DNV)', 'Containers', 'Reserved', '2027-07-14']
     ].map(([id, name, cat, status, cert]) => ({ id, name, cat, status, cert }))
   };
+  return seedExtras(d);
 }
+
+// Load-out checklist template. [item, who ticks it]. Function declarations so seed() can use them.
+function checklistFor(loc, done, by, at) {
+  const common = [
+    ['Job ticket and cementing program received from SPIRA', 'Planner'],
+    ['Slurry design and additives confirmed with the lab', 'Planner'],
+    ['Pre-job inspection done on pumping and mixing units', 'Yard'],
+    ['Pressure-test charts attached for treating iron', 'Yard'],
+    ['Certificates printed for lifted and pressure items', 'Yard'],
+    ['Load plan agreed and load secured', 'Yard']
+  ];
+  const extra = loc === 'Offshore'
+    ? [['Cargo manifest sent to the marine base', 'Planner'], ['DNV lifting certificates and tags checked', 'Yard'],
+       ['Dangerous goods declaration prepared', 'Planner'], ['Crew BOSIET and offshore medicals verified', 'Planner']]
+    : [['Journey management plan approved', 'Planner'], ['Road permits for oversize loads (if needed)', 'Planner']];
+  return common.concat(extra).map(([label, owner]) => ({ label, owner, done: !!done, by: done ? by : null, at: done ? at : null }));
+}
+// Sample personnel, crew, rental POs and checklist progress.
+function seedExtras(d) {
+  const P = (id, name, role, branch, certs, leave) => ({ id, name, role, branch, certs, leave: leave || [] });
+  const off = (h, b, m) => ({ 'H2S': h, 'BOSIET': b, 'Offshore medical': m });
+  d.personnel = [
+    P('P01', 'Marc Ramdial', 'Service Engineer', 'Belle Vue', off('2027-06-30', '2027-09-14', '2027-03-02')),
+    P('P02', 'Michael Hosein', 'Service Engineer', 'Belle Vue', off('2027-04-11', '2026-12-12', '2027-01-20')),
+    P('P03', 'Reece Charles', 'Service Engineer', 'San Fernando', { 'H2S': '2027-02-19' }),
+    P('P04', 'Kevin Ramsaran', 'Cementing Operator', 'Belle Vue', off('2027-05-05', '2027-08-01', '2027-05-05')),
+    P('P05', 'Jason Mohammed', 'Cementing Operator', 'Belle Vue', off('2027-03-03', '2026-10-30', '2027-02-02')),
+    P('P06', 'Darren Lezama', 'Cementing Operator', 'San Fernando', off('2027-01-15', '2027-04-09', '2027-04-09')),
+    P('P07', 'Shiva Maharaj', 'Cementing Operator', 'Belle Vue', off('2027-07-07', '2027-06-06', '2027-06-06'), [{ from: '2026-11-28', to: '2026-12-08', reason: 'Annual leave' }]),
+    P('P12', 'Anthony Joseph', 'Cementing Operator', 'San Fernando', off('2026-11-30', '2027-05-10', '2027-05-10')),
+    P('P13', 'Kyle Ali', 'Cementing Operator', 'Belle Vue', off('2027-09-09', '2027-09-09', '2027-09-09')),
+    P('P08', 'Curtis Phillip', 'Pump Operator', 'San Fernando', { 'H2S': '2027-02-02' }),
+    P('P09', 'Akeem Baptiste', 'Pump Operator', 'San Fernando', { 'H2S': '2027-08-18' }),
+    P('P10', 'Nigel Rampersad', 'Bulk Operator', 'Belle Vue', off('2027-03-30', '2027-03-30', '2027-03-30')),
+    P('P11', 'Ryan Seecharan', 'Bulk Operator', 'Belle Vue', off('2027-01-09', '2027-10-10', '2027-10-10'), [{ from: '2026-12-14', to: '2026-12-20', reason: 'Training, Point Lisas' }])
+  ];
+  const crew = { JTKT00034105: { 'Service Engineer': ['P03'], 'Cementing Operator': ['P06'], 'Pump Operator': ['P08'] },
+                 JTKT00033620: { 'Service Engineer': ['P01'], 'Cementing Operator': ['P04', null], 'Bulk Operator': ['P10'] },
+                 JTKT00034217: { 'Service Engineer': ['P02'] } };
+  d.jobs.forEach(j => { j.crew = crew[j.id] || {}; });
+  d.slPOs = [
+    { po: 'PO-SL-24518', desc: 'Offshore cargo basket 6 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00033620', cert: '2027-02-01', linkedTo: 'LO-33620-1' },
+    { po: 'PO-SL-24531', desc: 'Coflex hose 3" 15K × 30 ft', vendor: 'Gulf Tool Hire Ltd', qty: 2, job: 'JTKT00033620', cert: '2026-12-20', linkedTo: 'LO-33620-1' },
+    { po: 'PO-SL-24540', desc: 'Top and bottom cement plug set 9-5/8"', vendor: 'Gulf Tool Hire Ltd', qty: 2, job: 'JTKT00033620', cert: null, linkedTo: null },
+    { po: 'PO-SL-24544', desc: 'Bow-spring centralizers 9-5/8"', vendor: 'Caribbean Oilfield Rentals', qty: 40, job: 'JTKT00033620', cert: null, linkedTo: null },
+    { po: 'PO-SL-24552', desc: 'Offshore cargo basket 4 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00034217', cert: '2027-01-12', linkedTo: null },
+    { po: 'PO-SL-24560', desc: 'Chiksan swivel joints 2" 15K', vendor: 'Gulf Tool Hire Ltd', qty: 6, job: null, cert: '2026-11-10', linkedTo: null }
+  ];
+  d.loadouts.forEach(lo => {
+    const j = d.jobs.find(x => x.id === lo.job), planned = lo.status === 'Planned';
+    lo.checklist = checklistFor(j.loc, !planned, 'Kerwin Joseph', lo.date);
+    lo.rentals = [];
+    lo.package = planned ? { status: 'Draft' } : { status: 'Released', builtAt: '2026-11-08', builtBy: 'Ravi Ramdass', releasedAt: '2026-11-08' };
+  });
+  const tick = (loId, idx, by) => { const lo = d.loadouts.find(l => l.id === loId); idx.forEach(i => Object.assign(lo.checklist[i], { done: true, by, at: '2026-11-16' })); return lo; };
+  const lo1 = tick('LO-33620-1', [0, 1, 2, 5], 'Ravi Ramdass');
+  tick('LO-34217-1', [0, 1], 'Ravi Ramdass');
+  lo1.rentals = [
+    { id: 'R-0001', desc: 'Offshore cargo basket 6 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', source: 'Dynamics SL', ref: 'PO-SL-24518', qty: 1, onHire: '2026-11-18', offHire: '2026-12-06', cert: '2027-02-01', status: 'Received' },
+    { id: 'R-0002', desc: 'Coflex hose 3" 15K × 30 ft', vendor: 'Gulf Tool Hire Ltd', source: 'Dynamics SL', ref: 'PO-SL-24531', qty: 2, onHire: '2026-11-18', offHire: '2026-12-06', cert: '2026-12-20', status: 'Confirmed' },
+    { id: 'R-0003', desc: 'Air-driven pressure test pump', vendor: 'Caribbean Oilfield Rentals', source: 'Manual', ref: 'Quote CR-1187', qty: 1, onHire: '2026-11-18', offHire: '2026-12-06', cert: null, status: 'Requested' }
+  ];
+  return d;
+}
+
 
 // ---------- state ----------
 function loadStore() { try { const s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ data: S, role: ui.role })); } catch (e) { /* storage unavailable: demo still works in memory */ } }
 const stored = loadStore();
 let S = stored && stored.data ? stored.data : seed();
-const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, role: (stored && stored.role) || 'Planner', openJob: null };
+const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, pRole: 'all', prepLo: null, prepStep: 'assets', role: (stored && stored.role) || 'Planner', openJob: null };
 
 const job = id => S.jobs.find(j => j.id === id);
 const camp = id => S.campaigns.find(c => c.id === id);
@@ -386,7 +511,7 @@ const PILL = {
   'Available': 'good', 'Reserved': 'info', 'Loaded Out': 'info', 'On Job': 'info', 'Returned – Awaiting Inspection': 'warn',
   'In Maintenance': 'warn', 'Out of Service': 'bad', 'Retired': 'neutral',
   'Planned': 'neutral', 'Loading': 'info', 'Mobilized': 'info', 'Completed': 'good', 'Cancelled': 'bad',
-  'Scheduled': 'neutral', 'Active Job': 'info', 'Loaded': 'info', 'Delivered': 'info', 'Returned': 'good', 'Active': 'info', 'Complete': 'good', 'Overdue': 'bad'
+  'Draft': 'neutral', 'Built': 'info', 'Released': 'good', 'Requested': 'neutral', 'Confirmed': 'info', 'Received': 'good', 'Scheduled': 'neutral', 'Active Job': 'info', 'Loaded': 'info', 'Delivered': 'info', 'Returned': 'good', 'Active': 'info', 'Complete': 'good', 'Overdue': 'bad'
 };
 const pill = s => `<span class="pill ${PILL[s] || 'neutral'}">${esc(s)}</span>`;
 const truckIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>';
@@ -625,15 +750,16 @@ function timeline() {
 function loadoutTable(los) {
   if (!los.length) return `<div class="empty">No load-outs here yet.</div>`;
   return `<div class="tbl-wrap"><table>
-    <thead><tr><th>Date</th><th>Load-out</th><th>Job</th><th>Campaign</th><th>Truck / trailer</th><th>Driver</th><th>Assets</th><th>Status</th></tr></thead>
-    <tbody>${los.map(l => { const j = job(l.job), c = j.campaign && camp(j.campaign); return `<tr>
+    <thead><tr><th>Date</th><th>Load-out</th><th>Job</th><th>Campaign</th><th>Truck / trailer</th><th>Driver</th><th>Assets</th><th>Rentals</th><th>Readiness</th><th>Status</th></tr></thead>
+    <tbody>${los.map(l => { ensureLo(l); const j = job(l.job), c = j.campaign && camp(j.campaign); return `<tr>
       <td class="num">${fmtDay(l.date)}</td>
-      <td class="mono">${esc(l.id)}</td>
+      <td><a class="mono" href="#prep-${esc(l.id)}" title="Prepare ${esc(l.id)}">${esc(l.id)}</a></td>
       <td><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button> <span class="muted">${esc(j.site)}</span></td>
       <td>${c ? `<span class="row c${c.color}"><i class="sw"></i>${esc(c.name)}</span>` : '<span class="muted">Standalone</span>'}</td>
       <td class="mono">${esc(l.truck)} · ${esc(l.trailer)}</td>
       <td>${esc(l.driver)}</td>
-      <td class="num">${l.assets.length}</td>
+      <td class="num">${l.assets.length}</td><td class="num">${l.rentals.length}</td>
+      <td>${l.status === 'Planned' ? `<span class="row" style="flex-wrap:nowrap;gap:6px">${readyDots(l)}<span class="pill ${PILL[l.package.status]}">${esc(l.package.status)}</span></span>` : '<span class="muted">Released</span>'}</td>
       <td>${pill(l.status)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
@@ -703,7 +829,7 @@ function viewJobs() {
 function viewLoadouts() {
   const los = S.loadouts.filter(l => jobVisible(job(l.job))).sort((a, b) => a.date.localeCompare(b.date));
   return `<div class="page-head">
-      <div><h1>Load-outs</h1><p>Every load-out belongs to a job. Assets are booked from the load date to the job end date.</p></div>
+      <div><h1>Load-outs</h1><p>Every load-out belongs to a job. Click a load-out to prepare it. Readiness dots: assets, personnel, checklist, rental equipment.</p></div>
       <div class="row">${filterControls()}${can.plan() ? `<button class="btn pri" data-act="newLo">+ New load-out</button>` : ''}</div>
     </div>
     <section class="panel">${loadoutTable(los)}</section>`;
@@ -803,6 +929,396 @@ function viewBoard() {
 }
 
 const VIEWS = { calendar: viewCalendar, campaigns: viewCampaigns, jobs: viewJobs, loadouts: viewLoadouts, board: viewBoard, assets: viewAssets };
+VIEWS.personnel = () => viewPersonnel();
+VIEWS.prep = () => viewPrep();
+
+// =====================================================================
+// LOAD-OUT PREPARATION
+// 1 assets · 2 personnel · 3 checklist · 4 rental equipment · 5 package
+// =====================================================================
+const REQUIRED_CREW = {
+  Land: [['Service Engineer', 1], ['Cementing Operator', 1], ['Pump Operator', 1]],
+  Offshore: [['Service Engineer', 1], ['Cementing Operator', 2], ['Bulk Operator', 1]]
+};
+const CERTS_FOR = loc => (loc === 'Offshore' ? ['H2S', 'BOSIET', 'Offshore medical'] : ['H2S']);
+const STEP_KEYS = ['assets', 'crew', 'checklist', 'rentals'];
+const STEP_LABEL = { assets: 'Assets', crew: 'Personnel', checklist: 'Checklist', rentals: 'Rental equipment', pkg: 'Package' };
+const STATE_ICON = { ok: '✓', warn: '!', issue: '✕', none: '•' };
+const person = id => (S.personnel || []).find(p => p.id === id);
+const getLo = id => S.loadouts.find(l => l.id === id);
+const userName = () => { const o = $('#role').options[$('#role').selectedIndex]; return o ? o.text.split(' · ')[0] : ui.role; };
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const worst = states => (states.includes('issue') ? 'issue' : states.includes('warn') ? 'warn' : 'ok');
+
+// Make sure a load-out has its checklist, rentals and package record (older saved data may not).
+function ensureLo(lo) {
+  const j = job(lo.job);
+  if (!lo.checklist) lo.checklist = checklistFor(j.loc, lo.status !== 'Planned', 'System', lo.date);
+  if (!lo.rentals) lo.rentals = [];
+  if (!lo.package) lo.package = lo.status === 'Planned' ? { status: 'Draft' } : { status: 'Released', builtAt: lo.date, builtBy: 'System', releasedAt: lo.date };
+  if (!j.crew) j.crew = {};
+  return lo;
+}
+// A built or released package goes back to draft when what it lists changes.
+function backToDraft(los) {
+  let n = 0;
+  los.forEach(lo => { if (lo.status === 'Planned' && lo.package && lo.package.status !== 'Draft') { lo.package = { status: 'Draft' }; n++; } });
+  return n ? ' The package went back to draft; rebuild it.' : '';
+}
+function nextRentalId() {
+  const n = S.loadouts.flatMap(l => l.rentals || []).reduce((m, r) => Math.max(m, parseInt(r.id.slice(2), 10) || 0), 0) + 1;
+  return 'R-' + String(n).padStart(4, '0');
+}
+
+// ---------- personnel availability ----------
+// Crew is assigned to the job; they are tied up from the first load-out (or the day before the job) to the job end.
+function crewWindow(j) {
+  const los = loadoutsOf(j.id);
+  const from = los.length ? minD(los[0].date, j.start) : addDays(j.start, -1);
+  return { from, to: isOverdue(j) ? maxD(j.end, TODAY) : j.end };
+}
+const onCrew = (j, pid) => Object.values(j.crew || {}).some(arr => (arr || []).includes(pid));
+function checkPerson(p, j) {
+  const { from, to } = crewWindow(j), r = { block: null, busy: null, warn: null };
+  const add = (k, m) => { r[k] = r[k] ? r[k] + ' · ' + m : m; };
+  (p.leave || []).forEach(l => { if (overlaps(from, to, l.from, l.to)) add('busy', `${l.reason} ${fmt(l.from)} – ${fmt(l.to)}`); });
+  S.jobs.forEach(o => {
+    if (o.id === j.id || closed(o) || !onCrew(o, p.id)) return;
+    const w = crewWindow(o);
+    if (overlaps(from, to, w.from, w.to)) add('busy', `On ${o.id} (${o.field}) ${fmt(w.from)} – ${fmt(w.to)}`);
+    else if (isOverdue(o)) add('warn', `Still out on overdue ${o.id}`);
+  });
+  CERTS_FOR(j.loc).forEach(c => {
+    const d = p.certs[c];
+    if (!d) add('block', `No ${c}`);
+    else if (d < from) add('block', `${c} expired ${fmtY(d)}`);
+    else if (d < to) add('warn', `${c} expires ${fmt(d)}`);
+  });
+  return r;
+}
+function personDay(p, d, curJob) {
+  const lv = (p.leave || []).find(l => d >= l.from && d <= l.to);
+  if (lv) return { cls: 'leave', t: lv.reason };
+  const o = S.jobs.filter(x => !closed(x) && onCrew(x, p.id)).find(x => { const w = crewWindow(x); return d >= w.from && d <= w.to; });
+  if (o) return { cls: o.id === curJob ? 'this' : 'job', t: `${o.id} · ${o.field}` };
+  return { cls: '', t: 'Free' };
+}
+function strip(p, from, n, curJob, win) {
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const d = addDays(from, i), s = personDay(p, d, curJob);
+    h += `<i class="${s.cls} ${win && d >= win.from && d <= win.to ? 'win' : ''} ${d === TODAY ? 'now' : ''}" title="${esc(`${fmtDay(d)}: ${s.t}`)}"></i>`;
+  }
+  return `<span class="strip" style="grid-template-columns:repeat(${n}, minmax(8px, 1fr))">${h}</span>`;
+}
+function stripHead(from, n) {
+  let h = '';
+  for (let i = 0; i < n; i++) { const d = addDays(from, i); h += `<span>${i === 0 || D(d).getUTCDay() === 1 ? fmt(d) : ''}</span>`; }
+  return `<span class="strip head" style="grid-template-columns:repeat(${n}, minmax(8px, 1fr))">${h}</span>`;
+}
+function stripLegend(win) {
+  return `<div class="legend" style="padding:10px 0 0">
+    ${win ? '<span><i class="sw" style="background:var(--accent)"></i>This job</span>' : ''}
+    <span><i class="sw" style="background:var(--info)"></i>${win ? 'Other job' : 'On a job'}</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(135deg, var(--neutral-bg) 0 3px, var(--surface) 3px 6px);outline:1px solid var(--neutral)"></i>Leave / training</span>
+    <span><i class="sw" style="background:var(--surface-2);outline:1px solid var(--line)"></i>Free</span>
+    ${win ? '<span><i class="sw" style="background:transparent;box-shadow:0 3px 0 -1px var(--ink)"></i>Job window</span>' : ''}
+  </div>`;
+}
+function certChips(p, need) {
+  const names = [...new Set(Object.keys(p.certs).concat(need || []))];
+  return names.map(c => {
+    const d = p.certs[c];
+    if (!d) return `<span class="flag bad">No ${esc(c)}</span>`;
+    const left = diff(TODAY, d), cls = left < 0 ? 'bad' : left <= 30 ? 'warn' : 'ok';
+    return `<span class="flag ${cls}" title="${esc(`${c} valid to ${fmtY(d)}`)}">${esc(c)} ${left < 0 ? 'expired' : D(d).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })}</span>`;
+  }).join(' ');
+}
+
+// ---------- readiness of one load-out ----------
+function readiness(lo) {
+  ensureLo(lo);
+  const j = job(lo.job);
+  // 1. owned assets
+  const assetRows = lo.assets.map(id => {
+    const a = asset(id), r = a ? checkAsset(a, lo.date, j.end, lo.id) : { block: 'Unknown asset' }, ov = lo.overrides && lo.overrides[id];
+    let st = 'ok', note = 'Available for the whole job';
+    if (r.conflict) { st = 'issue'; note = r.conflict; }
+    else if (r.block) { st = ov ? 'warn' : 'issue'; note = r.block + (ov ? ` · Admin override: ${ov}` : ''); }
+    else if (r.warn) { st = 'warn'; note = r.warn; }
+    return { id, a, st, note };
+  });
+  const mainMissing = j.mainAsset && !loadoutsOf(j.id).some(l => l.assets.includes(j.mainAsset)) ? j.mainAsset : null;
+  const nI = assetRows.filter(r => r.st === 'issue').length, nW = assetRows.filter(r => r.st === 'warn').length;
+  // 2. personnel
+  const slots = [];
+  (REQUIRED_CREW[j.loc] || []).forEach(([role, n]) => {
+    for (let i = 0; i < n; i++) {
+      const pid = (j.crew[role] || [])[i] || null, p = pid ? person(pid) : null, chk = p ? checkPerson(p, j) : null;
+      const st = !p ? 'issue' : chk.busy || chk.block ? 'issue' : chk.warn ? 'warn' : 'ok';
+      slots.push({ role, i, p, chk, st, note: !p ? 'Not assigned' : [chk.block, chk.busy, chk.warn].filter(Boolean).join(' · ') || 'Available, certificates valid' });
+    }
+  });
+  // 3. checklist
+  const done = lo.checklist.filter(c => c.done).length, total = lo.checklist.length;
+  // 4. rental equipment
+  const rRows = lo.rentals.map(x => {
+    let st = 'ok', note = '';
+    if (x.cert && x.cert < lo.date) { st = 'issue'; note = `Cert expired ${fmtY(x.cert)}`; }
+    else if (x.status !== 'Received') { st = 'warn'; note = x.status === 'Requested' ? 'Not confirmed by vendor yet' : 'Not received at base yet'; }
+    else if (x.cert && x.cert < j.end) { st = 'warn'; note = `Cert expires ${fmt(x.cert)}, before job end`; }
+    return { x, st, note };
+  });
+  const received = lo.rentals.filter(x => x.status === 'Received').length;
+  return {
+    j,
+    assets: { state: worst(assetRows.map(r => r.st).concat(mainMissing || !assetRows.length ? ['issue'] : [])), rows: assetRows, mainMissing,
+      msg: !assetRows.length ? 'No assets yet' : `${assetRows.length} assets${nI ? ` · ${nI} blocked` : ''}${nW ? ` · ${nW} warning${nW > 1 ? 's' : ''}` : ''}${mainMissing ? ' · main asset missing' : ''}` },
+    crew: { state: worst(slots.map(s => s.st)), slots, msg: `${slots.filter(s => s.p).length} of ${slots.length} roles filled${slots.some(s => s.p && s.st === 'issue') ? ' · conflicts' : ''}` },
+    checklist: { state: done === total ? 'ok' : 'issue', done, total, msg: `${done} of ${total} done` },
+    rentals: { state: worst(rRows.map(r => r.st)), rows: rRows, msg: lo.rentals.length ? `${lo.rentals.length} items · ${received} received` : 'None needed' }
+  };
+}
+function readyDots(lo) {
+  const r = readiness(lo);
+  return `<span class="dots" role="img" aria-label="${esc(STEP_KEYS.map(k => `${STEP_LABEL[k]}: ${r[k].msg}`).join('; '))}">${STEP_KEYS.map(k =>
+    `<i class="dot ${r[k].state}" title="${esc(`${STEP_LABEL[k]}: ${r[k].msg}`)}">${STATE_ICON[r[k].state]}</i>`).join('')}</span>`;
+}
+
+// ---------- the preparation page ----------
+function viewPrep() {
+  const lo = getLo(ui.prepLo);
+  if (!lo) return `<div class="panel empty">That load-out no longer exists. <a href="#loadouts">Back to load-outs</a></div>`;
+  const r = readiness(lo), j = r.j, c = j.campaign && camp(j.campaign), pk = lo.package, edit = lo.status === 'Planned';
+  const pkState = pk.status === 'Released' ? 'ok' : pk.status === 'Built' ? 'warn' : 'none';
+  const steps = STEP_KEYS.map(k => [k, r[k].state, r[k].msg]).concat([['pkg', pkState,
+    pk.status === 'Released' ? `Released ${fmt(pk.releasedAt || lo.date)}` : pk.status === 'Built' ? 'Built · not released yet' : 'Not built yet']]);
+  const body = { assets: prepAssets, crew: prepCrew, checklist: prepChecklist, rentals: prepRentals, pkg: prepPackage }[ui.prepStep] || prepAssets;
+  return `<div class="page-head">
+      <div><a href="#loadouts" style="font-size:14px">← Load-outs</a>
+        <h1>Prepare ${esc(lo.id)}</h1>
+        <p><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button> · ${esc(j.client)} · ${esc(j.site)} · ${esc(j.loc)}${c ? ` · ${esc(c.name)}` : ''}<br>
+        Loads ${fmtDay(lo.date)} from ${esc(j.branch)} · ${esc(lo.truck)} · ${esc(lo.trailer)} · ${esc(lo.driver)}</p></div>
+      <div class="row">${pill(lo.status)}<span class="pill ${PILL[pk.status]}">Package: ${esc(pk.status)}</span></div>
+    </div>
+    ${edit ? '' : `<div class="callout">This load-out is ${esc(lo.status.toLowerCase())}, so its preparation is read-only.</div>`}
+    <ol class="steps" aria-label="Load-out preparation steps">${steps.map(([k, st, msg], i) => `<li>
+      <button class="step" data-act="prepStep" data-v="${k}" aria-current="${ui.prepStep === k ? 'step' : 'false'}">
+        <span class="dot ${st}" aria-hidden="true">${STATE_ICON[st]}</span>
+        <span class="txt"><b>${i + 1}. ${STEP_LABEL[k]}</b><small>${esc(msg)}</small></span></button></li>`).join('')}</ol>
+    <section class="panel prep">${body(lo, r, edit)}</section>`;
+}
+
+function prepAssets(lo, r, edit) {
+  const j = r.j, canEdit = edit && can.plan();
+  const options = canEdit ? S.assets.filter(a => !lo.assets.includes(a.id)).map(a => ({ a, c: checkAsset(a, lo.date, j.end, lo.id) }))
+    .filter(x => !x.c.block && !x.c.conflict).sort((x, y) => (y.a.id === r.assets.mainMissing) - (x.a.id === r.assets.mainMissing)) : [];
+  return `<div class="prep-head"><h2>1. Check availability of assets</h2>
+      <p class="muted">Each asset is checked for double-booking, status and certification from ${fmt(lo.date)} to the job end on ${fmt(j.end)}.</p></div>
+    ${r.assets.mainMissing ? `<div class="callout bad">The job's main asset <span class="mono">${esc(r.assets.mainMissing)}</span> is not on any load-out for this job.</div>` : ''}
+    <div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Asset</th><th>Category</th><th>Cert due</th><th>Check</th>${canEdit ? '<th></th>' : ''}</tr></thead><tbody>
+    ${r.assets.rows.map(x => `<tr><td class="mono" style="font-weight:600">${esc(x.id)}${x.id === j.mainAsset ? ' <span class="pill neutral">Main</span>' : ''}</td>
+      <td>${esc(x.a ? x.a.name : '')}</td><td class="muted">${esc(x.a ? x.a.cat : '')}</td><td class="num">${x.a && x.a.cert ? fmtY(x.a.cert) : '—'}</td>
+      <td><span class="chk ${x.st}">${STATE_ICON[x.st]} ${esc(x.note)}</span></td>
+      ${canEdit ? `<td><button class="btn sm ghost" data-act="loRemoveAsset" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Remove</button></td>` : ''}</tr>`).join('')
+      || `<tr><td colspan="6" class="empty">No assets on this load-out yet.</td></tr>`}
+    </tbody></table></div>
+    ${options.length ? `<div class="row" style="align-items:flex-end">
+      <label class="fld" style="flex:1 1 300px">Add an available asset<select id="prep-add">${options.map(x =>
+        `<option value="${esc(x.a.id)}">${esc(x.a.id)} · ${esc(x.a.name)}${x.a.id === r.assets.mainMissing ? ' (main asset)' : ''}${x.c.warn ? ' · ' + esc(x.c.warn) : ''}</option>`).join('')}</select></label>
+      <button class="btn" data-act="loAddAsset" data-id="${esc(lo.id)}">Add asset</button></div>` : ''}`;
+}
+
+function prepCrew(lo, r, edit) {
+  const j = r.j, w = crewWindow(j), need = CERTS_FOR(j.loc), canEdit = edit && can.plan() && !closed(j);
+  const roles = [...new Set((REQUIRED_CREW[j.loc] || []).map(x => x[0]))];
+  const from = addDays(w.from, -2), n = Math.min(Math.max(diff(w.from, w.to) + 6, 14), 28);
+  const option = (s, p) => {
+    const c = checkPerson(p, j), mine = s.p && s.p.id === p.id, taken = !mine && onCrew(j, p.id), bad = c.block || c.busy;
+    const why = taken ? 'already on this crew' : bad ? (c.busy || c.block) : c.warn ? 'available, ' + c.warn : 'available';
+    return `<option value="${esc(p.id)}" ${mine ? 'selected' : ''} ${(taken || bad) && !mine ? 'disabled' : ''}>${esc(p.name)} — ${esc(why)}</option>`;
+  };
+  return `<div class="prep-head"><h2>2. Check availability of personnel</h2>
+      <p class="muted">Crew is booked for the whole job, ${fmt(w.from)} – ${fmt(w.to)}. ${esc(j.loc)} work needs ${need.join(', ')} valid for the job. People on leave or on another job are greyed out.</p></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Person</th><th>Certificates</th><th>Check</th></tr></thead><tbody>
+    ${r.crew.slots.map(s => `<tr><td>${esc(s.role)}</td>
+      <td>${canEdit ? `<select data-crew-role="${esc(s.role)}" data-crew-idx="${s.i}" aria-label="${esc(s.role)} ${s.i + 1}">
+          <option value="">— Unassigned —</option>${S.personnel.filter(p => p.role === s.role).map(p => option(s, p)).join('')}</select>`
+        : esc(s.p ? s.p.name : 'Unassigned')}</td>
+      <td>${s.p ? certChips(s.p, need) : ''}</td>
+      <td><span class="chk ${s.st}">${STATE_ICON[s.st]} ${esc(s.note)}</span></td></tr>`).join('')}
+    </tbody></table></div>
+    <h3 class="sub">Who's free</h3>
+    <div class="tbl-wrap"><table class="ptable"><thead><tr><th>Name</th><th>Role</th><th style="min-width:320px">${stripHead(from, n)}</th></tr></thead><tbody>
+    ${S.personnel.filter(p => roles.includes(p.role)).map(p => `<tr><td>${esc(p.name)}</td><td class="muted">${esc(p.role)}</td><td>${strip(p, from, n, j.id, w)}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${stripLegend(true)}`;
+}
+
+function prepChecklist(lo, r, edit) {
+  const pct = r.checklist.total ? Math.round((r.checklist.done / r.checklist.total) * 100) : 0;
+  return `<div class="prep-head"><h2>3. Check completion of checklists</h2>
+      <p class="muted">${esc(r.j.loc)} load-out checklist. The planner ticks Planner items and the yard ticks Yard items. Every item must be done before the package is built.</p></div>
+    <div class="row"><span class="meter" role="img" aria-label="${r.checklist.done} of ${r.checklist.total} done"><i style="width:${pct}%"></i></span><span class="num">${r.checklist.done} of ${r.checklist.total} done</span></div>
+    <ul class="cl">${lo.checklist.map((c, i) => {
+      const mine = c.owner === 'Planner' ? can.plan() : can.yard();
+      return `<li><label class="${c.done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" data-lo="${esc(lo.id)}" ${c.done ? 'checked' : ''} ${edit && mine ? '' : 'disabled'}><span class="t">${esc(c.label)}</span></label>
+        <span class="pill ${c.owner === 'Yard' ? 'warn' : 'info'}">${esc(c.owner)}</span><span class="muted by">${c.done ? `${esc(c.by)} · ${fmt(c.at)}` : ''}</span></li>`;
+    }).join('')}</ul>`;
+}
+
+function prepRentals(lo, r, edit) {
+  const canPlan = edit && can.plan(), canYard = edit && can.yard();
+  return `<div class="prep-head row spread" style="align-items:flex-start">
+      <div><h2>4. Rental equipment</h2><p class="muted">Third-party equipment hired for this load-out. It is not in the asset register: it is tracked here and off-hired after the job.</p></div>
+      ${canPlan ? `<div class="row"><button class="btn" data-act="slImport" data-id="${esc(lo.id)}">Import from Dynamics SL</button><button class="btn" data-act="rentalManual" data-id="${esc(lo.id)}">+ Add manually</button></div>` : ''}</div>
+    ${lo.rentals.length ? `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Source</th><th>Qty</th><th>On hire</th><th>Off hire</th><th>Cert due</th><th>Status</th><th>Check</th><th></th></tr></thead><tbody>
+    ${r.rentals.rows.map(({ x, st, note }) => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td>
+      <td>${x.source === 'Dynamics SL' ? '<span class="pill info">Dynamics SL</span>' : '<span class="pill neutral">Manual</span>'}${x.ref ? ` <span class="mono">${esc(x.ref)}</span>` : ''}</td>
+      <td class="num">${x.qty}</td><td class="num">${fmt(x.onHire)}</td><td class="num">${fmt(x.offHire)}</td><td class="num">${x.cert ? fmtY(x.cert) : '—'}</td>
+      <td>${pill(x.status)}</td><td>${note ? `<span class="chk ${st}">${STATE_ICON[st]} ${esc(note)}</span>` : '<span class="chk ok">✓ Ready</span>'}</td>
+      <td><div class="row" style="flex-wrap:nowrap">
+        ${x.status === 'Requested' && canPlan ? `<button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Mark confirmed</button>` : ''}
+        ${x.status === 'Confirmed' && canYard ? `<button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Mark received</button>` : ''}
+        ${canPlan ? `<button class="btn sm ghost" data-act="rentalRemove" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Remove</button>` : ''}</div></td></tr>`).join('')}
+    </tbody></table></div>` : '<div class="empty">No rental equipment on this load-out. Import a rental PO from Dynamics SL or add an item by hand.</div>'}`;
+}
+
+function prepPackage(lo, r, edit) {
+  const pk = lo.package, canPlan = edit && can.plan();
+  const gaps = STEP_KEYS.filter(k => r[k].state === 'issue'), warns = STEP_KEYS.filter(k => r[k].state === 'warn');
+  let actions = '';
+  if (canPlan && pk.status === 'Draft') {
+    if (!gaps.length) actions = `<button class="btn pri" data-act="buildPkg" data-id="${esc(lo.id)}">Build load-out package</button>${warns.length ? '<span class="muted">Warnings are printed on the package.</span>' : ''}`;
+    else if (can.override()) actions = `<label class="fld" style="flex:1 1 320px">Admin override reason (needed to build with gaps)<textarea id="pkg-reason" placeholder="e.g. Second operator confirmed by phone; name to be added before sail-away"></textarea></label>
+      <button class="btn danger" data-act="buildPkg" data-id="${esc(lo.id)}" style="align-self:flex-end">Build with override</button>`;
+    else actions = `<span class="t-bad">Fix ${gaps.map(k => STEP_LABEL[k].toLowerCase()).join(', ')} before building the package. An Admin can override.</span>`;
+  } else if (canPlan && pk.status === 'Built') {
+    actions = `<button class="btn pri" data-act="releasePkg" data-id="${esc(lo.id)}">Release to Yard</button><button class="btn" data-act="reopenPkg" data-id="${esc(lo.id)}">Reopen as draft</button>`;
+  } else if (pk.status === 'Released') {
+    actions = `<span class="chk ok">✓ Released to the Yard${pk.releasedAt ? ' on ' + fmt(pk.releasedAt) : ''}. The Yard can now confirm the load.</span>`;
+  }
+  if (!inFrame) actions += ' <button class="btn" data-act="printPkg">Print package</button>';
+  return `<div class="prep-head"><h2>5. Build load-out package</h2><p class="muted">Everything the yard, the driver or vessel and the site need, in one document.</p></div>
+    <ul class="ready">${STEP_KEYS.map(k => `<li><span class="dot ${r[k].state}" aria-hidden="true">${STATE_ICON[r[k].state]}</span>
+      <button class="linkbtn" data-act="prepStep" data-v="${k}">${STEP_LABEL[k]}</button><span class="muted">${esc(r[k].msg)}</span></li>`).join('')}</ul>
+    <div class="row" style="align-items:flex-end">${actions}</div>
+    ${packageDoc(lo, r)}`;
+}
+
+function packageDoc(lo, r) {
+  const j = r.j, pk = lo.package, logo = ($('.logo-plate img') || {}).src || '';
+  const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<article class="pkg" aria-label="Load-out package">
+    ${pk.status === 'Draft' ? '<div class="pkg-draft">Draft · not yet built</div>' : ''}
+    <header class="pkg-head">${logo ? `<img src="${logo}" alt="Tucker Energy Services">` : ''}
+      <div><h3>Load-out package PKG-${esc(lo.id.slice(3))}</h3>
+      <p>${pk.status === 'Draft' ? 'Draft' : `Built ${fmtY(pk.builtAt)} by ${esc(pk.builtBy)}`}${pk.status === 'Released' && pk.releasedAt ? ` · Released ${fmtY(pk.releasedAt)}` : ''}</p></div></header>
+    <dl class="pkg-kv">
+      ${kv('Load-out', `<span class="mono">${esc(lo.id)}</span>`)}${kv('Job ticket', `<span class="mono">${esc(j.id)}</span>`)}
+      ${kv('Customer', esc(j.client))}${kv('Field / well', `${esc(j.field)} · ${esc(j.well)}`)}
+      ${kv('Location', esc(j.loc))}${kv('Branch office', esc(j.branch))}
+      ${kv('Service', `${esc(j.serviceType)} · ${esc(j.desc)}`)}${kv('Service engineer', esc(j.supervisor))}
+      ${kv('Load date', fmtDay(lo.date))}${kv('Job dates', `${fmt(j.start)} – ${fmt(j.end)}`)}
+      ${kv('Truck / vessel', `${esc(lo.truck)} · ${esc(lo.trailer)}`)}${kv('Driver / master', esc(lo.driver))}
+    </dl>
+    <h4>Crew</h4>
+    <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Name</th><th>Certificates valid to</th></tr></thead><tbody>
+    ${r.crew.slots.map(s => `<tr><td>${esc(s.role)}</td><td>${s.p ? esc(s.p.name) : '<span class="t-bad">Not assigned</span>'}</td>
+      <td>${s.p ? CERTS_FOR(j.loc).map(c => `${esc(c)} ${s.p.certs[c] ? fmtY(s.p.certs[c]) : '—'}`).join(' · ') : ''}</td></tr>`).join('')}</tbody></table></div>
+    <h4>Owned equipment (${lo.assets.length})</h4>
+    <div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Description</th><th>Cert due</th><th>Notes</th><th>Out</th><th>Back</th></tr></thead><tbody>
+    ${r.assets.rows.map(x => `<tr><td class="mono">${esc(x.id)}${x.id === j.mainAsset ? ' (main)' : ''}</td><td>${esc(x.a ? x.a.name : '')}</td>
+      <td>${x.a && x.a.cert ? fmtY(x.a.cert) : '—'}</td><td>${x.st === 'ok' ? '' : esc(x.note)}</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>`).join('')}</tbody></table></div>
+    <h4>Rental equipment (${lo.rentals.length})</h4>
+    ${lo.rentals.length ? `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Ref</th><th>Qty</th><th>Hire</th><th>Cert due</th><th>Out</th><th>Back</th></tr></thead><tbody>
+    ${lo.rentals.map(x => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td><td class="mono">${esc(x.ref || '—')}</td><td>${x.qty}</td>
+      <td>${fmt(x.onHire)} – ${fmt(x.offHire)}</td><td>${x.cert ? fmtY(x.cert) : '—'}</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>`).join('')}</tbody></table></div>` : '<p style="margin:0">None.</p>'}
+    <h4>Checklist</h4>
+    <ul class="pkg-cl">${lo.checklist.map(c => `<li>${c.done ? '✓' : '○'} ${esc(c.label)}${c.done ? ` <span>(${esc(c.by)}, ${fmt(c.at)})</span>` : ''}</li>`).join('')}</ul>
+    ${pk.override ? `<p class="pkg-ovr">Built with Admin override by ${esc(pk.builtBy)}: ${esc(pk.override)}</p>` : ''}
+    <div class="pkg-sign">${['Prepared by (Planner)', 'Loaded by (Yard)', 'Checked by (Yard)', 'Received by (site / vessel)'].map(t =>
+      `<div><span class="ln"></span>${t}<br>Name, signature, date</div>`).join('')}</div>
+  </article>`;
+}
+
+// ---------- personnel overview ----------
+function viewPersonnel() {
+  const roles = [...new Set(S.personnel.map(p => p.role))];
+  const list = S.personnel.filter(p => ui.pRole === 'all' || p.role === ui.pRole);
+  const n = 21, from = TODAY;
+  const next = p => {
+    const a = S.jobs.filter(o => !closed(o) && onCrew(o, p.id)).map(o => ({ o, w: crewWindow(o) })).filter(x => x.w.to >= TODAY)
+      .sort((x, y) => x.w.from.localeCompare(y.w.from))[0];
+    return a ? `<button class="linkbtn mono" data-act="openJob" data-id="${esc(a.o.id)}">${esc(a.o.id)}</button> <span class="muted">${esc(a.o.field)} · ${fmt(a.w.from)} – ${fmt(a.w.to)}</span>` : '<span class="muted">Not assigned</span>';
+  };
+  return `<div class="page-head">
+      <div><h1>Personnel</h1><p>Crew availability for the next three weeks and certificate status. Assign crew in a load-out's Personnel step.</p></div>
+      <select id="f-prole" aria-label="Filter by role"><option value="all">All roles</option>${roles.map(r => `<option ${ui.pRole === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
+    </div>
+    <section class="panel" style="padding-bottom:12px"><div class="tbl-wrap"><table class="ptable">
+      <thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Certificates</th><th style="min-width:320px">${stripHead(from, n)}</th><th>Next assignment</th></tr></thead>
+      <tbody>${list.map(p => `<tr><td style="font-weight:600">${esc(p.name)}</td><td>${esc(p.role)}</td><td class="muted">${esc(p.branch)}</td>
+        <td><span class="row" style="gap:4px">${certChips(p)}</span></td><td>${strip(p, from, n, null, null)}</td><td>${next(p)}</td></tr>`).join('')}</tbody>
+    </table></div><div style="padding:0 14px">${stripLegend(false)}</div></section>`;
+}
+
+// ---------- rental forms ----------
+function formSLImport(lo) {
+  const j = job(lo.job);
+  const open = S.slPOs.filter(p => !p.linkedTo).sort((a, b) => (b.job === j.id) - (a.job === j.id));
+  openModal(`<h2 id="m-title">Import rental POs from Dynamics SL</h2>
+    <p class="muted" style="margin:0">Open rental purchase orders not yet linked to a load-out. This demo uses a sample SL extract; the live app would read Dynamics SL directly or from a scheduled export.</p>
+    <form id="f" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <div class="pick">${open.map(p => `<label class="pick-row"><input type="checkbox" data-po="${esc(p.po)}">
+        <span class="nm"><span><span class="mono" style="font-weight:600">${esc(p.po)}</span> ${esc(p.desc)} × ${p.qty}</span>
+        <span class="note muted">${esc(p.vendor)} · ${p.job ? (p.job === j.id ? '<strong>For this job</strong>' : 'For ' + esc(p.job)) : 'No job reference'}${p.cert ? ' · cert ' + fmtY(p.cert) : ''}</span></span></label>`).join('')
+        || '<div class="empty">No open rental POs in Dynamics SL.</div>'}</div>
+      <p class="err" id="sl-err"></p>
+      <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Add selected</button></div>
+    </form>`, () => {
+    $('#f').addEventListener('submit', e => {
+      e.preventDefault();
+      const picked = [...document.querySelectorAll('#f [data-po]:checked')].map(x => x.dataset.po);
+      if (!picked.length) { $('#sl-err').textContent = 'Select at least one PO.'; return; }
+      picked.forEach(po => {
+        const p = S.slPOs.find(x => x.po === po);
+        p.linkedTo = lo.id;
+        lo.rentals.push({ id: nextRentalId(), desc: p.desc, vendor: p.vendor, source: 'Dynamics SL', ref: p.po, qty: p.qty, onHire: addDays(lo.date, -1), offHire: addDays(j.end, 2), cert: p.cert, status: 'Confirmed' });
+      });
+      closeModal();
+      commit(`${picked.length} rental item${picked.length > 1 ? 's' : ''} imported from Dynamics SL.` + backToDraft([lo]));
+    });
+  });
+}
+function formRental(lo) {
+  const j = job(lo.job);
+  openModal(`<h2 id="m-title">Add rental equipment</h2>
+    <form id="f" class="grid2" novalidate>
+      <label class="fld" style="grid-column:1/-1">Item<input type="text" id="r-desc" placeholder="e.g. Chiksan swivel joints 2&quot; 15K"></label>
+      <label class="fld">Vendor<input type="text" id="r-vendor" placeholder="Rental company"></label>
+      <label class="fld">Quantity<input type="number" id="r-qty" min="1" value="1"></label>
+      <label class="fld">Reference (quote, PO or ticket)<input type="text" id="r-ref" placeholder="Optional"></label>
+      <label class="fld">Status<select id="r-status"><option>Requested</option><option>Confirmed</option><option>Received</option></select></label>
+      <label class="fld">On hire<input type="date" id="r-on" value="${addDays(lo.date, -1)}"></label>
+      <label class="fld">Off hire<input type="date" id="r-off" value="${addDays(j.end, 2)}"></label>
+      <label class="fld">Certificate due (if any)<input type="date" id="r-cert"></label>
+      <p class="err" id="r-err" style="grid-column:1/-1"></p>
+      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Add item</button></div>
+    </form>`, () => {
+    $('#f').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = id => $(id).value.trim(), err = $('#r-err'), qty = parseInt(v('#r-qty'), 10);
+      if (!v('#r-desc')) { err.textContent = 'Describe the rental item.'; return; }
+      if (!v('#r-vendor')) { err.textContent = 'Enter the vendor.'; return; }
+      if (!(qty >= 1)) { err.textContent = 'Quantity must be at least 1.'; return; }
+      if (!v('#r-on') || !v('#r-off') || v('#r-off') < v('#r-on')) { err.textContent = 'The off-hire date must be on or after the on-hire date.'; return; }
+      lo.rentals.push({ id: nextRentalId(), desc: v('#r-desc'), vendor: v('#r-vendor'), source: 'Manual', ref: v('#r-ref'), qty, onHire: v('#r-on'), offHire: v('#r-off'), cert: v('#r-cert') || null, status: v('#r-status') });
+      closeModal();
+      commit('Rental item added.' + backToDraft([lo]));
+    });
+  });
+}
 
 // =====================================================================
 // JOB DRAWER
@@ -824,14 +1340,16 @@ function renderDrawer() {
         <button class="btn sm" data-act="openJob" data-id="${esc(js[i + 1] ? js[i + 1].id : '')}" ${i < js.length - 1 ? '' : 'disabled'}>${i < js.length - 1 ? esc(js[i + 1].id) : 'Last job'} →</button>
       </div></div>`;
   }
-  const loCards = los.map(l => `<div class="lo-card">
+  const loCards = los.map(l => ensureLo(l) && `<div class="lo-card">
       <div class="row spread"><span class="row"><span class="mono" style="font-weight:600">${esc(l.id)}</span>${pill(l.status)}</span><span class="muted num">${fmtDay(l.date)}</span></div>
       <div class="muted"><span class="mono">${esc(l.truck)} · ${esc(l.trailer)}</span> · ${esc(l.driver)}</div>
       <ul>${l.assets.map(id => { const a = asset(id); const chk = a ? checkAsset(a, l.date, j.end, l.id) : {}; return `<li><span class="mono" style="font-weight:600">${esc(id)}</span><span>${esc(a ? a.name : '')}</span>
         ${l.overrides && l.overrides[id] ? `<span class="t-bad">Admin override: ${esc(l.overrides[id])}</span>` : ''}
         ${l.status === 'Planned' && chk.warn ? `<span class="t-warn">${esc(chk.warn)}</span>` : ''}</li>`; }).join('')}</ul>
       <div class="row">
-        ${NEXT_STEP[l.status] && can.yard() && !closed(j) ? `<button class="btn sm pri" data-act="advance" data-id="${esc(l.id)}">${NEXT_STEP[l.status]}</button>` : ''}
+        ${l.status === 'Planned' ? `<a class="btn sm" href="#prep-${esc(l.id)}">Prepare load-out</a>${readyDots(l)}<span class="pill ${PILL[l.package.status]}">Package: ${esc(l.package.status)}</span>` : ''}
+        ${NEXT_STEP[l.status] && can.yard() && !closed(j) && (l.status !== 'Planned' || l.package.status === 'Released') ? `<button class="btn sm pri" data-act="advance" data-id="${esc(l.id)}">${NEXT_STEP[l.status]}</button>` : ''}
+        ${l.status === 'Planned' && l.package.status !== 'Released' && can.yard() ? '<span class="muted" style="font-size:12px">Loading opens once the package is released.</span>' : ''}
         ${l.status === 'Planned' && can.plan() ? `<button class="btn sm danger" data-act="removeLo" data-id="${esc(l.id)}">Remove</button>` : ''}
       </div>
     </div>`).join('');
@@ -1047,9 +1565,11 @@ function formLoadout(jobId) {
       blocked.forEach(id => lo.overrides[id] = reason);
       S.loadouts.push(lo);
       lo.assets.forEach(id => { const a = asset(id); if (a && a.status === 'Available') a.status = 'Reserved'; });
-      commit(`${lo.id} created with ${lo.assets.length} assets. Assets are now reserved.`);
+      ensureLo(lo);
       closeModal();
-      ui.openJob = j.id; renderDrawer();
+      ui.openJob = null; ui.pendingStep = 'crew';
+      commit(`${lo.id} created with ${lo.assets.length} assets. Next: check personnel.`);
+      location.hash = '#prep-' + lo.id;
     });
   });
 }
@@ -1058,7 +1578,8 @@ function formLoadout(jobId) {
 // ACTIONS
 // =====================================================================
 function advance(loId) {
-  const lo = S.loadouts.find(l => l.id === loId), j = job(lo.job);
+  const lo = ensureLo(S.loadouts.find(l => l.id === loId)), j = job(lo.job);
+  if (lo.status === 'Planned' && lo.package.status !== 'Released') { toast('Release the load-out package before loading.'); return; }
   if (lo.status === 'Planned') {
     lo.status = 'Loaded'; setAssetStatus(lo.assets, 'Loaded Out');
     if (j.status === 'Scheduled') j.status = 'Active Job';
@@ -1078,7 +1599,7 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('#toast-root').innerHTML = ''; }, 3200);
 }
 function render() {
-  document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.view === ui.view ? 'page' : 'false'));
+  document.querySelectorAll('.nav a').forEach(a => a.setAttribute('aria-current', a.dataset.view === (ui.view === 'prep' ? 'loadouts' : ui.view) ? 'page' : 'false'));
   $('#view').innerHTML = VIEWS[ui.view]();
   renderDrawer();
 }
@@ -1093,6 +1614,47 @@ document.addEventListener('click', e => {
     case 'next': ui.month = monthStart(addDays(monthEnd(ui.month), 1)); render(); break;
     case 'today': ui.month = monthStart(TODAY); render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
+    case 'prepStep': ui.prepStep = el.dataset.v; render(); break;
+    case 'loAddAsset': {
+      const lo = getLo(id), aid = $('#prep-add').value, a = asset(aid);
+      lo.assets.push(aid); if (a.status === 'Available') a.status = 'Reserved';
+      commit(`${aid} added to ${id}.` + backToDraft([lo])); break;
+    }
+    case 'loRemoveAsset': {
+      const lo = getLo(id), aid = el.dataset.v;
+      lo.assets = lo.assets.filter(x => x !== aid); if (lo.overrides) delete lo.overrides[aid]; releaseAssets([aid]);
+      commit(`${aid} removed from ${id}.` + backToDraft([lo])); break;
+    }
+    case 'slImport': formSLImport(getLo(id)); break;
+    case 'rentalManual': formRental(getLo(id)); break;
+    case 'rentalNext': {
+      const x = getLo(id).rentals.find(r => r.id === el.dataset.v);
+      x.status = x.status === 'Requested' ? 'Confirmed' : 'Received';
+      commit(`${x.desc}: marked ${x.status.toLowerCase()}.`); break;
+    }
+    case 'rentalRemove': {
+      const lo = getLo(id), x = lo.rentals.find(r => r.id === el.dataset.v), po = S.slPOs.find(q => q.po === x.ref);
+      lo.rentals = lo.rentals.filter(r => r !== x); if (po) po.linkedTo = null;
+      commit(`${x.desc} removed${po ? '; its Dynamics SL PO is open again' : ''}.` + backToDraft([lo])); break;
+    }
+    case 'buildPkg': {
+      const lo = getLo(id), r = readiness(lo), gaps = STEP_KEYS.filter(k => r[k].state === 'issue');
+      const pkg = { status: 'Built', builtAt: TODAY, builtBy: userName() };
+      if (gaps.length) {
+        const reason = (($('#pkg-reason') || {}).value || '').trim();
+        if (!can.override()) { toast('Only an Admin can build a package with gaps.'); break; }
+        if (reason.length < 5) { toast('Enter an override reason first.'); break; }
+        pkg.override = `${reason} (gaps: ${gaps.map(k => STEP_LABEL[k].toLowerCase()).join(', ')})`;
+      }
+      lo.package = pkg;
+      commit(`Package PKG-${id.slice(3)} built. Release it to the Yard when ready.`); break;
+    }
+    case 'releasePkg': {
+      const lo = getLo(id); lo.package.status = 'Released'; lo.package.releasedAt = TODAY;
+      commit(`Package PKG-${id.slice(3)} released. The Yard has been emailed.`); break;
+    }
+    case 'reopenPkg': getLo(id).package = { status: 'Draft' }; commit('Package reopened as a draft.'); break;
+    case 'printPkg': window.print(); break;
     case 'bStatus': ui.bStatus = ui.bStatus === el.dataset.v ? 'all' : el.dataset.v; render(); break;
     case 'bAttn': ui.bAttn = !ui.bAttn; render(); break;
     case 'group': ui.group = el.dataset.v; render(); break;
@@ -1127,6 +1689,19 @@ document.addEventListener('change', e => {
   if (e.target.id === 'f-campaign') { ui.fCampaign = e.target.value; render(); }
   if (e.target.id === 'f-client') { ui.fClient = e.target.value; render(); }
   if (e.target.id === 'f-bcat') { ui.bCat = e.target.value; render(); }
+  if (e.target.id === 'f-prole') { ui.pRole = e.target.value; render(); }
+  if (e.target.dataset.crewRole) {
+    const j = job(getLo(ui.prepLo).job), role = e.target.dataset.crewRole, i = +e.target.dataset.crewIdx;
+    const arr = j.crew[role] || (j.crew[role] = []);
+    while (arr.length <= i) arr.push(null);
+    arr[i] = e.target.value || null;
+    commit(`${role} ${e.target.value ? 'set to ' + person(e.target.value).name : 'cleared'}.` + backToDraft(loadoutsOf(j.id)));
+  }
+  if (e.target.dataset.chk !== undefined) {
+    const lo = getLo(e.target.dataset.lo), c = lo.checklist[+e.target.dataset.chk];
+    c.done = e.target.checked; c.by = c.done ? userName() : null; c.at = c.done ? TODAY : null;
+    commit(c.done ? 'Checklist item done.' : 'Checklist item reopened.' + backToDraft([lo]));
+  }
   if (e.target.id === 'f-field') { ui.fField = e.target.value; render(); }
   if (e.target.id === 'f-loc') { ui.fLoc = e.target.value; render(); }
   if (e.target.id === 'role') { ui.role = e.target.value; saveStore(); render(); toast(`Now viewing as ${e.target.options[e.target.selectedIndex].text}.`); }
@@ -1136,8 +1711,16 @@ document.addEventListener('keydown', e => {
   if ($('#modal-root').innerHTML) closeModal();
   else if (ui.openJob) { ui.openJob = null; renderDrawer(); }
 });
-function route() { const v = location.hash.slice(1); ui.view = VIEWS[v] ? v : 'calendar'; render(); }
+function route() {
+  const v = location.hash.slice(1);
+  if (v.startsWith('prep-') && getLo(v.slice(5))) {
+    if (ui.prepLo !== v.slice(5) || ui.pendingStep) { ui.prepLo = v.slice(5); ui.prepStep = ui.pendingStep || 'assets'; ui.pendingStep = null; }
+    ui.view = 'prep'; ui.openJob = null;
+  } else ui.view = VIEWS[v] && v !== 'prep' ? v : 'calendar';
+  render(); window.scrollTo(0, 0);
+}
 window.addEventListener('hashchange', route);
 $('#role').value = ui.role;
+S.loadouts.forEach(ensureLo);
 route();
 </script>
