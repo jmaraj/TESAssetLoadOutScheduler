@@ -355,6 +355,10 @@ button.acard:hover { border-color: var(--muted); }
 .drop-here { align-self: flex-start; margin-top: auto; }
 .gy-job { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 /* Load-out list and stages */
+.queue ul { margin: 0; padding: 8px 14px 14px 32px; display: flex; flex-direction: column; gap: 6px; }
+.flow { padding: 4px 10px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral); font-size: 12px; font-weight: 600; }
+.flow.done { background: var(--good-bg); color: var(--good); }
+.flow.cur { background: var(--info-bg); color: var(--info); box-shadow: inset 0 0 0 1.5px var(--info); }
 .lol { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
 .lol.issue { border-color: var(--bad); }
 .lol-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -399,7 +403,9 @@ button.acard:hover { border-color: var(--muted); }
       <label for="role">Signed in as</label>
       <select id="role">
         <option value="Admin">Andrea Mohammed · Admin</option>
-        <option value="Planner">Ravi Ramdass · Planner</option>
+        <option value="Desk Engineer">Nadia Khan · Desk Engineer</option>
+        <option value="Team Lead">Ravi Ramdass · Team Lead</option>
+        <option value="Equipment Manager">Sean Alexander · Equipment Manager</option>
         <option value="Yard">Kerwin Joseph · Yard</option>
         <option value="Viewer">Natalie Charles · Viewer</option>
       </select>
@@ -425,7 +431,7 @@ button.acard:hover { border-color: var(--muted); }
    Everything runs in the browser; changes are kept in this browser only.
    ===================================================================== */
 const TODAY = '2026-11-17';               // fixed "today" so the demo data always lines up
-const STORE_KEY = 'load-out-planner-demo-v5-wireline';
+const STORE_KEY = 'load-out-planner-demo-v6-roles';
 
 // ---------- date helpers (ISO yyyy-mm-dd strings, UTC) ----------
 const D = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -560,7 +566,7 @@ function seed() {
   d.jobs.forEach(j => { j.crew = crew[j.id] || {}; });
   const req = items => items.map(([type, qty]) => ({ type, qty }));
   const LO = (id, job, date, truck, trailer, driver, status, assets, items, poc) =>
-    ({ id, job, date, truck, trailer, driver, status, assets, overrides: {}, rentals: [], request: { items: req(items), poc: poc || '', pocPhone: poc ? '+1 868 555 0142' : '', notes: '' } });
+    ({ id, job, date, truck, trailer, driver, status, assets, overrides: {}, rentals: [], request: { items: req(items), poc: poc || '', pocPhone: poc ? '+1 868 555 0142' : '', notes: '', by: 'Nadia Khan', status: 'Submitted', sentAt: addDays(date, -7) } });
   d.loadouts = [
     LO('LO-34330-1', 'JTKT00034330', '2026-11-09', 'T-09 Boom truck', 'To Point Lisas supply base', 'Dexter Ali', 'Delivered', ['EL-U01', 'PC-202', 'PC-211', 'TS-301', 'GN-501'],
       [['E-Line unit (offshore skid)', 1], ['Lubricator 4-1/16" 10K', 1], ['Wireline valve (BOP)', 1], ['CCL/GR toolstring', 1], ['Generator', 1]], 'Company man, Teak A'),
@@ -580,17 +586,19 @@ function seed() {
     lo.stages = {};
     lo.preJob = {}; lo.packed = {};
     if (out) {
-      STAGES.forEach(s => { lo.stages[s] = done('Ravi Ramdass', lo.date); });
+      const BY = { request: 'Ravi Ramdass', list: 'Sean Alexander', prepare: 'Kerwin Joseph', packing: 'Kerwin Joseph', mobilization: 'Kerwin Joseph' };
+      STAGES.forEach(s => { lo.stages[s] = done(BY[s], lo.date); });
       lo.assets.forEach(a => { lo.preJob[a] = { by: 'Kerwin Joseph', at: lo.date }; lo.packed[a] = { by: 'Kerwin Joseph', at: lo.date }; });
       lo.signoff = { by: 'Kerwin Joseph', at: lo.date };
-      lo.dn = { no: 'DN-' + lo.id.slice(3), by: 'Ravi Ramdass', at: lo.date };
+      lo.dn = { no: 'DN-' + lo.id.slice(3), by: 'Sean Alexander', at: lo.date };
       lo.trucking = { haulier: 'Tucker fleet', vehicle: lo.truck, pickup: lo.date, time: '06:00', from: j.branch + ' base', to: lo.trailer.replace('To ', ''), loads: 1, weight: 12, status: 'Confirmed' };
     }
   });
   const lo401 = d.loadouts.find(l => l.id === 'LO-34401-1');
-  lo401.stages.request = done('Ravi Ramdass', '2026-11-12'); lo401.stages.list = done('Ravi Ramdass', '2026-11-14');
+  lo401.stages.request = done('Ravi Ramdass', '2026-11-12'); lo401.stages.list = done('Sean Alexander', '2026-11-14');
   ['SL-U12', 'PC-204', 'ST-405'].forEach(a => { lo401.preJob[a] = { by: 'Kerwin Joseph', at: '2026-11-16' }; });
-  [0, 1, 4].forEach(i => Object.assign(lo401.checklist[i], { done: true, by: i ? 'Kerwin Joseph' : 'Ravi Ramdass', at: '2026-11-16' }));
+  [0, 1, 4].forEach(i => Object.assign(lo401.checklist[i], { done: true, by: i ? 'Kerwin Joseph' : 'Nadia Khan', at: '2026-11-16' }));
+  d.loadouts.find(l => l.id === 'LO-34310-1').request.status = 'Draft';
   const lo301 = d.loadouts.find(l => l.id === 'LO-34301-1');
   lo301.stages.request = done('Ravi Ramdass', '2026-11-13');
   return d;
@@ -599,16 +607,16 @@ function seed() {
 // Load-out checklist template: [item, who ticks it]. A function declaration, so seed() can use it.
 function checklistFor(loc, done, by, at) {
   const common = [
-    ['Job program and well data received from SPIRA', 'Planner'],
+    ['Job program and well data received from SPIRA', 'Desk Engineer'],
     ['Pressure control equipment pressure-tested, charts attached', 'Yard'],
     ['Toolstring function-tested', 'Yard'],
     ['Cable or wire inspected and logged', 'Yard'],
     ['Certificates printed for lifted and pressure items', 'Yard'],
-    ['Explosives permit and magazine booking (perforating only)', 'Planner']
+    ['Explosives permit and magazine booking (perforating only)', 'Team Lead']
   ];
   const extra = loc === 'Offshore'
-    ? [['Cargo manifest sent to the marine base', 'Planner'], ['DNV lifting certificates and tags checked', 'Yard'], ['Crew BOSIET and offshore medicals verified', 'Planner']]
-    : [['Journey management plan approved', 'Planner'], ['Site access and permits confirmed', 'Planner']];
+    ? [['Cargo manifest sent to the marine base', 'Equipment Manager'], ['DNV lifting certificates and tags checked', 'Yard'], ['Crew BOSIET and offshore medicals verified', 'Team Lead']]
+    : [['Journey management plan approved', 'Equipment Manager'], ['Site access and permits confirmed', 'Team Lead']];
   return common.concat(extra).map(([label, owner]) => ({ label, owner, done: !!done, by: done ? by : null, at: done ? at : null }));
 }
 
@@ -617,7 +625,7 @@ function loadStore() { try { const s = localStorage.getItem(STORE_KEY); return s
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ data: S, role: ui.role })); } catch (e) { /* storage unavailable: demo still works in memory */ } }
 const stored = loadStore();
 let S = stored && stored.data ? stored.data : seed();
-const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, pRole: 'all', prepLo: null, prepStep: null, sel: null, drag: null, role: (stored && stored.role) || 'Planner', openJob: null };
+const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, pRole: 'all', prepLo: null, prepStep: null, sel: null, drag: null, role: (stored && stored.role) || 'Equipment Manager', openJob: null };
 
 const job = id => S.jobs.find(j => j.id === id);
 const camp = id => S.campaigns.find(c => c.id === id);
@@ -626,11 +634,19 @@ const loadoutsOf = jobId => S.loadouts.filter(l => l.job === jobId).sort((a, b) 
 const jobsOf = campId => S.jobs.filter(j => j.campaign === campId).sort((a, b) => a.start.localeCompare(b.start));
 const colorOf = j => 'c' + (j && j.campaign && camp(j.campaign) ? camp(j.campaign).color : 0);
 const closed = j => j.status === 'Completed' || j.status === 'Cancelled';
+// Who can do what. Desk Engineers draft requests for the Team Lead; Team Leads submit them to the
+// Equipment Manager, who plans and assigns equipment; the Yard prepares, packs and mobilizes.
 const can = {
-  plan: () => ui.role === 'Admin' || ui.role === 'Planner',
-  yard: () => ui.role === 'Admin' || ui.role === 'Yard',
+  jobs: () => ['Admin', 'Desk Engineer', 'Team Lead'].includes(ui.role),
+  request: () => ['Admin', 'Desk Engineer', 'Team Lead'].includes(ui.role),
+  submit: () => ['Admin', 'Team Lead'].includes(ui.role),
+  equip: () => ['Admin', 'Equipment Manager'].includes(ui.role),
+  crew: () => ['Admin', 'Team Lead', 'Equipment Manager'].includes(ui.role),
+  plan: () => ['Admin', 'Desk Engineer', 'Team Lead', 'Equipment Manager'].includes(ui.role),
+  yard: () => ['Admin', 'Yard'].includes(ui.role),
   override: () => ui.role === 'Admin'
 };
+const mayTick = owner => ui.role === 'Admin' || ui.role === owner;
 
 const PILL = {
   'Available': 'good', 'Reserved': 'info', 'Loaded Out': 'info', 'On Job': 'info', 'Returned – Awaiting Inspection': 'warn',
@@ -745,7 +761,7 @@ function viewCalendar() {
   return `
   <div class="page-head">
     <div><h1>Calendar</h1><p>Jobs, campaigns and load-outs. Today is ${fmtDay(TODAY)}.</p></div>
-    ${can.plan() ? `<div class="row"><button class="btn" data-act="newJob">+ Job</button><button class="btn pri" data-act="newLo">+ Load-out</button></div>` : ''}
+    <div class="row">${can.jobs() ? '<button class="btn" data-act="newJob">+ Job</button>' : ''}${can.request() ? '<button class="btn pri" data-act="newLo">+ Load-out request</button>' : ''}</div>
   </div>
   <section class="panel" aria-label="Calendar">
     <div class="toolbar">
@@ -913,13 +929,13 @@ function viewCampaigns() {
           <div class="row"><div class="prog" role="img" aria-label="${done} of ${js.length} jobs completed"><i style="width:${js.length ? (done / js.length) * 100 : 0}%"></i></div><span class="muted num">${done}/${js.length} done</span></div>
         </div>
       </div>
-      <div class="seq">${seq}${can.plan() ? `${js.length ? '<span class="seq-arrow" aria-hidden="true">→</span>' : ''}<button class="seq-add" data-act="newJob" data-camp="${esc(c.id)}">+ Add next job</button>` : ''}</div>
+      <div class="seq">${seq}${can.jobs() ? `${js.length ? '<span class="seq-arrow" aria-hidden="true">→</span>' : ''}<button class="seq-add" data-act="newJob" data-camp="${esc(c.id)}">+ Add next job</button>` : ''}</div>
     </article>`;
   }).join('');
   const solo = S.jobs.filter(j => !j.campaign).sort((a, b) => a.start.localeCompare(b.start));
   return `<div class="page-head">
       <div><h1>Campaigns</h1><p>A campaign is a series of jobs for one client. Equipment can carry over from one job to the next.</p></div>
-      ${can.plan() ? `<button class="btn pri" data-act="newCamp">+ New campaign</button>` : ''}
+      ${can.jobs() ? `<button class="btn pri" data-act="newCamp">+ New campaign</button>` : ''}
     </div>
     ${cards || '<div class="panel empty">No campaigns yet.</div>'}
     <section class="panel camp c0">
@@ -935,7 +951,7 @@ function viewJobs() {
   const js = S.jobs.filter(jobVisible).sort((a, b) => a.start.localeCompare(b.start));
   return `<div class="page-head">
       <div><h1>Jobs</h1><p>${js.length} jobs · columns follow the SPIRA Job list</p></div>
-      <div class="row">${filterControls()}${can.plan() ? `<button class="btn pri" data-act="newJob">+ New job</button>` : ''}</div>
+      <div class="row">${filterControls()}${can.jobs() ? `<button class="btn pri" data-act="newJob">+ New job</button>` : ''}</div>
     </div>
     <section class="panel"><div class="tbl-wrap"><table>
       <thead><tr><th>Ticket</th><th>Field</th><th>Well</th><th>Location</th><th>Customer</th><th>Job description</th><th>Service type</th><th>Branch office</th><th>Scheduled</th><th>Actual</th><th>Service engineer</th><th>Main asset</th><th>Campaign</th><th>Load-outs</th><th>Job state</th></tr></thead>
@@ -955,7 +971,7 @@ function viewLoadouts() {
   const los = S.loadouts.filter(l => jobVisible(job(l.job))).sort((a, b) => a.date.localeCompare(b.date));
   return `<div class="page-head">
       <div><h1>Load-outs</h1><p>Every load-out belongs to a job and moves through five stages: request, load-out list, prepare, packing list, mobilization. Click one to open it.</p></div>
-      <div class="row">${filterControls()}${can.plan() ? `<button class="btn pri" data-act="newLo">+ New load-out</button>` : ''}</div>
+      <div class="row">${filterControls()}${can.request() ? `<button class="btn pri" data-act="newLo">+ Load-out request</button>` : ''}</div>
     </div>
     <section class="panel">${loadoutTable(los)}</section>`;
 }
@@ -1097,6 +1113,7 @@ function reopenFrom(lo, stage) {
   if (lo.status !== 'Planned') return '';
   const i = STAGES.indexOf(stage);
   const was = STAGES.slice(i).filter(s => stageDone(lo, s));
+  if (i === 0 && lo.request && lo.request.status === 'Submitted') lo.request.status = 'With Team Lead';
   was.forEach(s => { delete lo.stages[s]; });
   if (STAGES.indexOf('prepare') >= i) lo.signoff = null;
   if (STAGES.indexOf('mobilization') >= i && lo.trucking && lo.trucking.status !== 'Draft') lo.trucking.status = 'Draft';
@@ -1264,8 +1281,8 @@ const stageLabelOf = lo => (lo.status !== 'Planned' ? lo.status : currentStage(l
 
 // ---------- the load-out page ----------
 const STAGE_RULE = {
-  request: { who: 'plan', btn: 'Submit load-out request' },
-  list: { who: 'plan', btn: 'Confirm load-out list', override: true },
+  request: { who: 'submit', btn: 'Submit to Equipment Manager' },
+  list: { who: 'equip', btn: 'Confirm load-out list', override: true },
   prepare: { who: 'yard', btn: 'Sign off preparation', override: true },
   packing: { who: 'yard', btn: 'Packing list complete' },
   mobilization: { who: 'yard', btn: 'Mobilize' }
@@ -1294,15 +1311,16 @@ function viewPrep() {
 function stageBar(lo, e, s) {
   if (lo.status !== 'Planned') return '';
   const rule = STAGE_RULE[s], i = STAGES.indexOf(s), prevOpen = STAGES.slice(0, i).find(x => !stageDone(lo, x));
-  const mine = rule.who === 'plan' ? can.plan() : can.yard();
+  const mine = { submit: can.submit, equip: can.equip, yard: can.yard }[rule.who]();
+  const mayReopen = s === 'request' ? can.submit() : s === 'list' ? can.equip() : can.yard() || can.equip();
   if (stageDone(lo, s)) {
     const st = lo.stages[s];
     return `<div class="stagebar ok"><span class="chk ok">✓ ${STAGE_LABEL[s]} done by ${esc(st.by)} on ${fmt(st.at)}${st.override ? ` · Admin override: ${esc(st.override)}` : ''}</span>
-      ${can.plan() ? `<button class="btn sm" data-act="reopenStage" data-id="${esc(lo.id)}" data-v="${s}">Reopen</button>` : ''}</div>`;
+      ${mayReopen ? `<button class="btn sm" data-act="reopenStage" data-id="${esc(lo.id)}" data-v="${s}">Reopen</button>` : ''}</div>`;
   }
   if (prevOpen) return `<div class="stagebar"><span class="muted">Complete ${STAGE_LABEL[prevOpen].toLowerCase()} first.</span></div>`;
   const st = e[s].state;
-  if (!mine) return `<div class="stagebar"><span class="muted">${rule.who === 'plan' ? 'A Planner' : 'The Yard'} completes this stage.</span></div>`;
+  if (!mine) return `<div class="stagebar"><span class="muted">${{ submit: 'The Team Lead', equip: 'The Equipment Manager', yard: 'The Yard' }[rule.who]} completes this stage.</span></div>`;
   if (st !== 'issue') return `<div class="stagebar"><button class="btn pri" data-act="completeStage" data-id="${esc(lo.id)}" data-v="${s}">${rule.btn}</button>
     ${st === 'warn' ? '<span class="muted">Warnings will be printed on the documents.</span>' : ''}</div>`;
   if (rule.override && can.override()) return `<div class="stagebar"><label class="fld" style="flex:1 1 320px">Admin override reason (needed to complete with open issues)
@@ -1312,9 +1330,17 @@ function stageBar(lo, e, s) {
 }
 
 function panelRequest(lo, e, edit) {
-  const j = job(lo.job), rq = lo.request, ed = edit && can.plan();
+  const j = job(lo.job), rq = lo.request, ed = edit && can.request();
+  const flowAt = stageDone(lo, 'request') ? 3 : rq.status === 'With Team Lead' ? 1 : 0;
+  const flow = ['Desk Engineer drafts', 'Team Lead submits', 'Equipment Manager plans'].map((t, i) =>
+    `<span class="flow ${i < flowAt ? 'done' : i === flowAt ? 'cur' : ''}">${i < flowAt ? '✓ ' : ''}${t}</span>`).join('<span class="muted" aria-hidden="true">→</span>');
+  const where = stageDone(lo, 'request') ? `Submitted by ${esc(lo.stages.request.by)} on ${fmt(lo.stages.request.at)}${rq.by ? `; drafted by ${esc(rq.by)}` : ''}.`
+    : rq.status === 'With Team Lead' ? `Drafted by ${esc(rq.by || 'the Desk Engineer')}, with the Team Lead since ${fmt(rq.sentAt || TODAY)}.` : `Draft${rq.by ? ' by ' + esc(rq.by) : ''}, not sent to the Team Lead yet.`;
+  const send = edit && can.request() && !can.submit() && !stageDone(lo, 'request')
+    ? (rq.status === 'With Team Lead' ? '<span class="muted">Waiting for the Team Lead to submit it.</span>' : `<button class="btn pri" data-act="sendTL" data-id="${esc(lo.id)}">Send to Team Lead</button>`) : '';
   const dis = ed ? '' : 'disabled';
-  return `<div class="prep-head"><h2>1. Load-out request</h2><p class="muted">What the job needs. A request appears on the lookahead as soon as it is saved.</p></div>
+  return `<div class="prep-head"><h2>1. Load-out request</h2><p class="muted">The job requirements. The Desk Engineer drafts them, the Team Lead submits them, and the Equipment Manager uses them to schedule and assign assets. The request shows on the lookahead as soon as it exists.</p></div>
+    <div class="row">${flow}</div><div class="row"><span>${where}</span>${send}</div>
     <div class="grid2">
       <label class="fld">Date of load-out<input type="date" data-req="date" data-lo="${esc(lo.id)}" value="${esc(lo.date)}" ${dis}></label>
       <div class="fld">Duration of job<span class="ro">${fmt(j.start)} – ${fmt(j.end)} · ${plural(diff(j.start, j.end) + 1, 'day')}</span></div>
@@ -1334,7 +1360,7 @@ function panelRequest(lo, e, edit) {
 }
 
 function panelList(lo, e, edit) {
-  const j = job(lo.job), ed = edit && can.plan(), L = e.list;
+  const j = job(lo.job), ed = edit && can.equip(), L = e.list;
   const prev = j.campaign ? (() => { const js = jobsOf(j.campaign), i = js.findIndex(x => x.id === j.id); return js[i - 1]; })() : null;
   const prevIds = prev ? [...new Set(loadoutsOf(prev.id).flatMap(l => l.assets))].filter(id => !lo.assets.includes(id)) : [];
   const itemRow = a => `<li><span class="mono" style="font-weight:600">${esc(a.kind === 'asset' ? a.key : a.r.ref || 'Rental')}</span><span>${esc(a.name)}</span>
@@ -1366,7 +1392,7 @@ function panelList(lo, e, edit) {
     ${lo.rentals.length ? `<h3 class="sub">Rentals and CCUs</h3>${rentalTable(lo, edit)}` : ''}`;
 }
 function rentalTable(lo, edit) {
-  const canPlan = edit && can.plan(), canYard = edit && can.yard();
+  const canPlan = edit && can.equip(), canYard = edit && can.yard();
   return `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Source</th><th>Qty</th><th>Hire</th><th>Cert due</th><th>Status</th><th></th></tr></thead><tbody>
     ${lo.rentals.map(x => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td>
       <td>${x.source === 'Dynamics SL' ? '<span class="pill info">Dynamics SL</span>' : '<span class="pill neutral">Manual</span>'}${x.ref ? ` <span class="mono">${esc(x.ref)}</span>` : ''}</td>
@@ -1392,7 +1418,7 @@ function panelPrepare(lo, e, edit) {
     <h3 class="sub">Checklist</h3>
     <div class="row"><span class="meter" role="img" aria-label="${P.cDone} of ${P.cTot} done"><i style="width:${P.cTot ? (P.cDone / P.cTot) * 100 : 0}%"></i></span><span class="num">${P.cDone} of ${P.cTot} done</span></div>
     <ul class="cl">${lo.checklist.map((c, i) => {
-      const mine = c.owner === 'Planner' ? can.plan() : can.yard();
+      const mine = mayTick(c.owner);
       return `<li><label class="${c.done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" data-lo="${esc(lo.id)}" ${c.done ? 'checked' : ''} ${edit && mine && !lo.signoff ? '' : 'disabled'}><span class="t">${esc(c.label)}</span></label>
         <span class="pill ${c.owner === 'Yard' ? 'warn' : 'info'}">${esc(c.owner)}</span><span class="muted by">${c.done ? `${esc(c.by)} · ${fmt(c.at)}` : ''}</span></li>`;
     }).join('')}</ul>
@@ -1438,7 +1464,7 @@ function defaultTruck(lo) {
 }
 const VEHICLES = ['Flatbed', 'Boom truck', 'Lowboy', 'Pickup'];
 function panelMobilization(lo, e, edit) {
-  const j = job(lo.job), M = e.mobilization, canPlan = edit && can.plan(), yard = edit && can.yard();
+  const j = job(lo.job), M = e.mobilization, canPlan = edit && can.equip(), crewEd = edit && can.crew(), yard = edit && can.yard();
   const tr = lo.trucking || defaultTruck(lo);
   const trEd = canPlan && tr.status === 'Draft', dis = trEd ? '' : 'disabled', f = (k, v) => `data-truck="${k}" data-lo="${esc(lo.id)}" ${dis} value="${esc(v)}"`;
   const need = CERTS_FOR(j.loc);
@@ -1446,7 +1472,7 @@ function panelMobilization(lo, e, edit) {
     <h3 class="sub">Crew <a href="#crew" style="font-size:13px;font-weight:500">Open Crew board</a></h3>
     <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Person</th><th>Certificates</th><th>Check</th></tr></thead><tbody>
     ${M.crew.map(s => `<tr><td>${esc(s.role)}</td>
-      <td>${canPlan ? `<select data-crew-role="${esc(s.role)}" data-crew-idx="${s.i}" data-job="${esc(j.id)}" aria-label="${esc(s.role)} ${s.i + 1}"><option value="">— Unassigned —</option>${S.personnel.filter(p => p.role === s.role).map(p => {
+      <td>${crewEd ? `<select data-crew-role="${esc(s.role)}" data-crew-idx="${s.i}" data-job="${esc(j.id)}" aria-label="${esc(s.role)} ${s.i + 1}"><option value="">— Unassigned —</option>${S.personnel.filter(p => p.role === s.role).sort((a, b) => a.name.localeCompare(b.name)).map(p => {
         const c = checkPerson(p, j), mine = s.p && s.p.id === p.id, taken = !mine && onCrew(j, p.id), bad = c.block || c.busy;
         return `<option value="${esc(p.id)}" ${mine ? 'selected' : ''} ${(taken || bad) && !mine ? 'disabled' : ''}>${esc(p.name)} — ${esc(taken ? 'already on this crew' : bad ? (c.busy || c.block) : c.warn ? 'available, ' + c.warn : 'available')}</option>`;
       }).join('')}</select>` : esc(s.p ? s.p.name : 'Unassigned')}</td>
@@ -1472,7 +1498,7 @@ function panelMobilization(lo, e, edit) {
     </div>
     <h3 class="sub">Delivery note</h3>
     <div class="row">${lo.dn ? `<span class="chk ok">✓ ${esc(lo.dn.no)} issued by ${esc(lo.dn.by)} on ${fmt(lo.dn.at)}</span>`
-      : canPlan ? `<button class="btn" data-act="issueDN" data-id="${esc(lo.id)}">Issue delivery note</button>` : '<span class="muted">A Planner issues the delivery note.</span>'}
+      : canPlan ? `<button class="btn" data-act="issueDN" data-id="${esc(lo.id)}">Issue delivery note</button>` : '<span class="muted">The Equipment Manager issues the delivery note.</span>'}
       ${!inFrame ? '<button class="btn" data-act="printPkg">Print delivery note</button>' : ''}</div>
     <article class="pkg" aria-label="Delivery note">
       ${lo.dn ? '' : '<div class="pkg-draft">Draft · not issued</div>'}
@@ -1499,6 +1525,34 @@ function jobStage(j) {
   return c === 'done' ? 'mobilization' : c;
 }
 const JOB_STAGE_LABEL = { none: 'Needs load-out request', request: 'Load-out request', list: 'Load-out list', prepare: 'Prepare', packing: 'Packing list', mobilization: 'Mobilization', out: 'Mobilized / on job', done: 'Completed' };
+// What is waiting for the signed-in role.
+function myQueue() {
+  const r = ui.role, out = [], los = S.loadouts.filter(l => l.status === 'Planned').map(ensureLo);
+  const is = (...rs) => r === 'Admin' || rs.includes(r);
+  const lnk = l => `<a class="mono" href="#prep-${esc(l.id)}">${esc(l.id)}</a>`;
+  const jb = j => `<button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button>`;
+  if (r === 'Viewer') return '';
+  if (is('Desk Engineer', 'Team Lead')) {
+    S.jobs.filter(j => !closed(j) && !loadoutsOf(j.id).length && j.start <= addDays(TODAY, 14)).forEach(j => out.push(`${jb(j)} · ${esc(slotName(j))} starts ${fmt(j.start)} and has no load-out request.`));
+    los.filter(l => !stageDone(l, 'request') && l.request.status === 'Draft').forEach(l => out.push(`${lnk(l)} · request is still a draft${r === 'Desk Engineer' ? '; send it to the Team Lead' : ''}.`));
+  }
+  if (is('Team Lead')) los.filter(l => !stageDone(l, 'request') && l.request.status === 'With Team Lead').forEach(l => out.push(`${lnk(l)} · request from ${esc(l.request.by)} is waiting for you to submit it to the Equipment Manager.`));
+  if (is('Team Lead', 'Equipment Manager')) S.jobs.filter(j => !closed(j) && j.start <= addDays(TODAY, 14) && j.end >= TODAY).forEach(j => {
+    const miss = crewSlots(j).filter(x => !x.p); if (miss.length) out.push(`${jb(j)} · ${esc(slotName(j))} needs ${esc(miss.map(m => m.role).join(', '))}.`); });
+  if (is('Equipment Manager')) {
+    los.filter(l => stageDone(l, 'request') && !stageDone(l, 'list')).forEach(l => out.push(`${lnk(l)} · new request: build the load-out list (${esc(evalLo(l).list.msg)}).`));
+    los.filter(l => currentStage(l) === 'mobilization').forEach(l => {
+      if (!l.trucking || l.trucking.status === 'Draft') out.push(`${lnk(l)} · needs a trucking request.`);
+      if (!l.dn) out.push(`${lnk(l)} · needs its delivery note issued.`); });
+  }
+  if (is('Yard')) {
+    los.filter(l => ['prepare', 'packing'].includes(currentStage(l))).forEach(l => out.push(`${lnk(l)} · ${STAGE_LABEL[currentStage(l)].toLowerCase()}: ${esc(evalLo(l)[currentStage(l)].msg)}.`));
+    los.filter(l => l.trucking && l.trucking.status === 'Submitted').forEach(l => out.push(`${lnk(l)} · trucking request waiting for you to confirm the truck.`));
+    los.filter(l => currentStage(l) === 'mobilization' && evalLo(l).mobilization.state !== 'issue').forEach(l => out.push(`${lnk(l)} · ready to mobilize.`));
+  }
+  return `<section class="panel queue"><h2 class="section-title">Waiting for you · ${esc(r)}</h2>
+    ${out.length ? `<ul>${out.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="muted" style="padding:6px 14px 14px;margin:0">Nothing is waiting for you.</p>'}</section>`;
+}
 function viewLookahead() {
   const start = addDays(TODAY, -((D(TODAY).getUTCDay() + 6) % 7) - 7), N = 42, end = addDays(start, N - 1);
   const pos = (a, b) => { const s = maxD(a, start), e = minD(b, end); return s > e ? null : `left:${(diff(start, s) / N) * 100}%;width:${((diff(s, e) + 1) / N) * 100}%`; };
@@ -1520,8 +1574,9 @@ function viewLookahead() {
   const needs = S.jobs.filter(j => !closed(j) && !loadoutsOf(j.id).length && j.start <= addDays(TODAY, 21)).sort((a, b) => a.start.localeCompare(b.start));
   return `<div class="page-head">
       <div><h1>Lookahead</h1><p>Six weeks of jobs by board slot. Load-out requests fill this in; colours show how far each load-out has got.</p></div>
-      ${can.plan() ? '<button class="btn pri" data-act="newLo">+ Load-out request</button>' : ''}
+      ${can.request() ? '<button class="btn pri" data-act="newLo">+ Load-out request</button>' : ''}
     </div>
+    ${myQueue()}
     <section class="panel la">
       <div class="la-row la-head"><div class="la-name"></div><div class="la-track">${weeks.map(w => `<span style="left:${(diff(start, w) / N) * 100}%">${fmt(w)}</span>`).join('')}</div></div>
       <div class="la-body"><div class="la-now" style="${now}" title="Today, ${fmtDay(TODAY)}"></div>${rows}</div>
@@ -1531,7 +1586,7 @@ function viewLookahead() {
     ${needs.length ? `<section class="panel"><h2 class="section-title">Jobs in the next three weeks without a load-out request</h2><div class="tbl-wrap"><table>
       <thead><tr><th>Ticket</th><th>Slot</th><th>Client</th><th>Well</th><th>Starts</th><th></th></tr></thead><tbody>
       ${needs.map(j => `<tr><td><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button></td><td>${esc(slotName(j))}</td><td>${esc(j.client)}</td><td class="mono">${esc(j.well)}</td><td class="num">${fmtDay(j.start)}</td>
-        <td>${can.plan() ? `<button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
+        <td>${can.request() ? `<button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
 }
 
 // ---------- allocation boards (equipment and crew) ----------
@@ -1586,7 +1641,7 @@ function viewEquipBoard() {
     <div class="bd-cell line-gy" data-drop="slot:GY">${gy.map(j => { const lo = loadoutsOf(j.id)[0]; return `<div class="gy-job">
       <button class="bd-job" data-act="openJob" data-id="${esc(j.id)}"><span class="mono">${esc(j.id.slice(-5))}</span> ${esc(j.well)}<span>${fmt(j.start)} – ${fmt(j.end)}</span></button>
       ${lo ? `<a href="#prep-${esc(lo.id)}" class="row" style="gap:6px;text-decoration:none">${stageDots(lo)}<span style="font-size:12px">${esc(stageLabelOf(lo))}</span></a>`
-        : `<span class="bd-stage st-none">Needs load-out request</span>${can.plan() ? ` <button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}`}
+        : `<span class="bd-stage st-none">Needs load-out request</span>${can.request() ? ` <button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}`}
       <div class="bd-chips">${lo ? lo.assets.map(id => chipAsset(asset(id), 'slot:GY', lo.status !== 'Planned')).join('') : ''}</div></div>`; }).join('') || '<p class="bd-idle">No Guyana jobs</p>'}
       ${gy.length ? dropBtn('slot:GY') : ''}</div>
     <h2 class="bd-band line-av">Available Assets</h2>
@@ -1609,7 +1664,10 @@ function viewCrewBoard() {
       const slots = crewSlots(cur), missing = slots.filter(x => !x.p);
       body = `<button class="bd-job" data-act="openJob" data-id="${esc(cur.id)}"><span class="mono">${esc(cur.id.slice(-5))}</span> ${esc(cur.well)}<span>${fmt(cur.start)} – ${fmt(cur.end)}</span></button>
         <div class="bd-chips">${slots.filter(x => x.p).map(x => chipPerson(x.p, zone, x.st === 'issue' ? '✕' : '')).join('')}</div>
-        ${missing.length ? `<p class="t-bad" style="font-size:12px;margin:0">Needs ${missing.map(m => m.role).join(', ')}</p>` : ''}`;
+        ${missing.length ? `<p class="t-bad" style="font-size:12px;margin:0">Needs ${missing.map(m => m.role).join(', ')}</p>
+          <p class="bd-next">Free for this job: ${[...new Set(missing.map(m => m.role))].map(role => {
+            const ok = S.personnel.filter(p => p.role === role && !onCrew(cur, p.id)).filter(p => { const c = checkPerson(p, cur); return !c.block && !c.busy; }).map(p => p.name).sort();
+            return `${esc(role)}: ${ok.length ? esc(ok.join(', ')) : 'nobody'}`; }).join(' · ')}</p>` : ''}`;
     }
     return `<div class="bd-cell ${s.line === 'E-Line' ? 'line-el' : 'line-sl'}" data-drop="${esc(zone)}"><h3>${esc(s.name)}</h3>${body}${cur ? dropBtn(zone) : ''}</div>`;
   };
@@ -1625,13 +1683,15 @@ function viewCrewBoard() {
     <div class="bd-cell line-av pool" data-drop="pool:shop"><div class="bd-chips">${shop.map(p => chipPerson(p, 'pool:shop', '')).join('') || '<p class="bd-idle">Everyone is assigned</p>'}</div>${dropBtn('pool:shop')}</div>
     <h2 class="bd-band line-lv">Leave</h2>
     <div class="bd-cell line-lv pool" data-drop="pool:leave"><div class="bd-chips">${leave.map(p => { const l = onLeave(p); return chipPerson(p, 'pool:leave', `${l.reason} to ${fmt(l.to)}`); }).join('') || '<p class="bd-idle">Nobody on leave today</p>'}</div>${dropBtn('pool:leave')}</div>`;
-  return boardShell('Crew Assignment', `Crew for each slot's current or next job, as of ${fmtDay(TODAY)}. Drag people between slots, Shop and Leave, or tap a name and then Move here. Moves are checked for leave, clashes and BOSIET/H2S/medicals.`, cell, side);
+  return boardShell('Crew Assignment', `Crew for each slot's current or next job, as of ${fmtDay(TODAY)}. Drag people between slots, Shop and Leave, or tap a name and then Move here. Moves are checked for leave, clashes and BOSIET/H2S/medicals. Where a slot is short, the people free for that job are listed alphabetically; there is no selection rule yet.`, cell, side);
 }
 // Apply a drag or tap move on either board.
 function performDrop(drag, zone) {
   if (!drag || !zone) return;
   const [kind, id, from] = drag.split('~');
   if (from === zone) return;
+  if (kind === 'asset' && !can.equip()) { toast('Only the Equipment Manager can allocate equipment.'); return; }
+  if (kind === 'person' && !can.crew()) { toast('Only a Team Lead or the Equipment Manager can assign crew.'); return; }
   const slotJob = z => (z.startsWith('slot:') ? (z === 'slot:GY' ? S.jobs.filter(j => j.slot === 'GY' && !closed(j)).sort((a, b) => a.start.localeCompare(b.start))[0] : boardJob(z.slice(5)).cur) : null);
   if (kind === 'asset') {
     const a = asset(id), srcJob = slotJob(from), dstJob = slotJob(zone);
@@ -1795,7 +1855,7 @@ function renderDrawer() {
       <ul>${l.assets.map(id => { const a = asset(id); return `<li><span class="mono" style="font-weight:600">${esc(id)}</span><span>${esc(a ? a.name : '')}</span></li>`; }).join('')}${l.rentals.map(r => `<li><span class="mono" style="font-weight:600">${esc(r.ref || 'Rental')}</span><span>${esc(r.desc)} (rental)</span></li>`).join('')}</ul>
       <div class="row"><a class="btn sm" href="#prep-${esc(l.id)}">Open load-out</a>${stageDots(l)}
         ${l.status !== 'Planned' && NEXT_STEP[l.status] && can.yard() && !closed(j) ? `<button class="btn sm pri" data-act="advance" data-id="${esc(l.id)}">${NEXT_STEP[l.status]}</button>` : ''}
-        ${l.status === 'Planned' && can.plan() ? `<button class="btn sm danger" data-act="removeLo" data-id="${esc(l.id)}">Remove</button>` : ''}
+        ${l.status === 'Planned' && (can.request() || can.equip()) ? `<button class="btn sm danger" data-act="removeLo" data-id="${esc(l.id)}">Remove</button>` : ''}
       </div>
     </div>`).join('');
   const allReturned = los.length > 0 && los.every(l => l.status === 'Returned');
@@ -1822,9 +1882,9 @@ function renderDrawer() {
           <dt>Sales person</dt><dd>${esc(j.sales)}</dd>
           <dt>Job state</dt><dd>${esc(j.status)}${isOverdue(j) ? ' · <span class="t-bad">return overdue</span>' : ''}</dd>
         </dl>
-        <div class="row spread"><h3 style="font-size:16px">Load-outs (${los.length})</h3>${can.plan() && !closed(j) ? `<button class="btn sm pri" data-act="newLo" data-job="${esc(j.id)}">+ Load-out</button>` : ''}</div>
+        <div class="row spread"><h3 style="font-size:16px">Load-outs (${los.length})</h3>${can.request() && !closed(j) ? `<button class="btn sm pri" data-act="newLo" data-job="${esc(j.id)}">+ Load-out</button>` : ''}</div>
         ${loCards || '<p class="muted" style="margin:0">No load-outs yet for this job.</p>'}
-        ${can.plan() && !closed(j) ? `<div class="row" style="border-top:1px solid var(--line);padding-top:14px">
+        ${can.jobs() && !closed(j) ? `<div class="row" style="border-top:1px solid var(--line);padding-top:14px">
           <button class="btn sm" data-act="completeJob" data-id="${esc(j.id)}" ${allReturned ? '' : 'disabled'} title="${allReturned ? '' : 'All load-outs must be returned first'}">Mark job completed</button>
           ${j.status === 'Scheduled' ? `<button class="btn sm danger" data-act="cancelJob" data-id="${esc(j.id)}">Cancel job</button>` : ''}
         </div>` : ''}
@@ -1949,7 +2009,7 @@ function formLoadout(jobId) {
         <div id="l-items"></div>
         <button type="button" class="btn sm" id="l-add" style="align-self:flex-start">+ Add line</button></div>
       <p class="err" id="l-err" style="grid-column:1/-1"></p>
-      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Submit request</button></div>
+      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">${can.submit() ? 'Submit to Equipment Manager' : 'Send to Team Lead'}</button></div>
     </form>`, () => {
     const cur = () => job($('#l-job').value);
     const draw = () => {
@@ -1985,10 +2045,11 @@ function formLoadout(jobId) {
       const lo = ensureLo({ id: `LO-${num}-${k}`, job: j.id, date, truck: 'TBC', trailer: 'TBC', driver: 'TBC', status: 'Planned', assets: [], rentals: [], overrides: {},
         request: { items, poc, pocPhone: $('#l-phone').value.trim(), notes: '' } });
       lo.checklist = checklistFor(j.loc, false);
-      lo.stages.request = { done: true, by: userName(), at: TODAY };
+      Object.assign(lo.request, { by: userName(), sentAt: TODAY, status: can.submit() ? 'Submitted' : 'With Team Lead' });
+      if (can.submit()) lo.stages.request = { done: true, by: userName(), at: TODAY };
       S.loadouts.push(lo);
-      closeModal(); ui.openJob = null; ui.pendingStep = 'list';
-      commit(`${lo.id} requested for ${j.id}. It is on the lookahead; next, build the load-out list.`);
+      closeModal(); ui.openJob = null; ui.pendingStep = can.submit() ? 'list' : 'request';
+      commit(can.submit() ? `${lo.id} submitted to the Equipment Manager. It is on the lookahead.` : `${lo.id} sent to the Team Lead for review. It is on the lookahead.`);
       location.hash = '#prep-' + lo.id;
     });
   });
@@ -2003,7 +2064,7 @@ function advance(loId) {
   if (lo.status === 'Planned') {
     lo.status = 'Loaded'; setAssetStatus(lo.assets, 'Loaded Out');
     if (j.status === 'Scheduled') j.status = 'Active Job';
-    commit(`${lo.id} signed off as loaded. Planner notified by email.`);
+    commit(`${lo.id} signed off as loaded. The Team Lead has been emailed.`);
   } else if (lo.status === 'Loaded') {
     lo.status = 'Delivered'; setAssetStatus(lo.assets, 'On Job'); j.status = 'Active Job'; if (!j.actStart) j.actStart = TODAY;
     commit(`${lo.id} delivered. ${j.id} is on site; actual start recorded.`);
@@ -2044,16 +2105,23 @@ document.addEventListener('click', e => {
         rec.override = reason;
       }
       lo.stages[st] = rec;
+      if (st === 'request') lo.request.status = 'Submitted';
       if (st === 'mobilization') {
         const j = job(lo.job), tr = lo.trucking;
         lo.status = 'Loaded'; setAssetStatus(lo.assets, 'Loaded Out'); if (j.status === 'Scheduled') j.status = 'Active Job';
         lo.truck = `${tr.haulier} · ${tr.vehicle}`; lo.trailer = tr.to; lo.driver = tr.driver || 'TBC';
       }
       const nx = STAGES[STAGES.indexOf(st) + 1]; ui.prepStep = nx || st;
-      commit(st === 'mobilization' ? `${lo.id} mobilized. Assets are Loaded Out and the Planner has been emailed.` : `${STAGE_LABEL[st]} complete.${nx ? ' Next: ' + STAGE_LABEL[nx].toLowerCase() + '.' : ''}`);
+      commit(st === 'request' ? `${lo.id} submitted to the Equipment Manager (Sean Alexander), who will build the load-out list.` : st === 'mobilization' ? `${lo.id} mobilized. Assets are Loaded Out; the Team Lead and Equipment Manager have been emailed.` : `${STAGE_LABEL[st]} complete.${nx ? ' Next: ' + STAGE_LABEL[nx].toLowerCase() + '.' : ''}`);
       break;
     }
     case 'reopenStage': { const lo = getLo(id), note = reopenFrom(lo, el.dataset.v); ui.prepStep = el.dataset.v; commit(note.trim() || 'Reopened.'); break; }
+    case 'sendTL': {
+      const lo = getLo(id), ev = evalLo(lo);
+      if (ev.request.state === 'issue') { toast('Complete the request first: ' + ev.request.msg + '.'); break; }
+      Object.assign(lo.request, { status: 'With Team Lead', by: userName(), sentAt: TODAY });
+      commit('Request sent to the Team Lead (Ravi Ramdass) for review.'); break;
+    }
     case 'reqAdd': { const lo = getLo(id); lo.request.items.push({ type: EQUIP_TYPES[0], qty: 1 }); commit('Equipment line added.' + reopenFrom(lo, 'request')); break; }
     case 'reqRemove': { const lo = getLo(id); lo.request.items.splice(+el.dataset.v, 1); commit('Equipment line removed.' + reopenFrom(lo, 'request')); break; }
     case 'allocate': {
@@ -2094,7 +2162,11 @@ document.addEventListener('click', e => {
     case 'truckEdit': { getLo(id).trucking.status = 'Draft'; commit('Trucking request is a draft again.'); break; }
     case 'issueDN': { const lo = getLo(id); lo.dn = { no: 'DN-' + lo.id.slice(3), by: userName(), at: TODAY }; commit(`Delivery note ${lo.dn.no} issued.`); break; }
     case 'printPkg': window.print(); break;
-    case 'pick': ui.sel = ui.sel === el.dataset.v ? null : el.dataset.v; render(); break;
+    case 'pick': {
+      const k = el.dataset.v.split('~')[0];
+      if (k === 'asset' ? !can.equip() : !can.crew()) { toast(k === 'asset' ? 'Only the Equipment Manager can allocate equipment.' : 'Only a Team Lead or the Equipment Manager can assign crew.'); break; }
+      ui.sel = ui.sel === el.dataset.v ? null : el.dataset.v; render(); break;
+    }
     case 'cancelSel': ui.sel = null; render(); break;
     case 'dropHere': { const d = ui.sel; ui.sel = null; performDrop(d, el.dataset.drop); render(); break; }
     case 'bStatus': ui.bStatus = ui.bStatus === el.dataset.v ? 'all' : el.dataset.v; render(); break;
