@@ -297,6 +297,76 @@ button.acard:hover { border-color: var(--muted); }
   .pkg, .pkg * { visibility: visible; }
   .pkg { position: absolute; inset: 0 auto auto 0; width: 100%; border: 0; box-shadow: none; }
 }
+
+/* Service-line colours from the process deck */
+:root { --el: #165E80; --sl: #1B6B2C; --gy: #B85A12; --av: #4E8A1F; --lv: #C8102E; --el-ink: #165E80; --sl-ink: #1B6B2C; --gy-ink: #9A4A0E; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --el-ink: #8CC8E8; --sl-ink: #8FD6A0; --gy-ink: #F2B27A; } }
+:root[data-theme="dark"] { --el-ink: #8CC8E8; --sl-ink: #8FD6A0; --gy-ink: #F2B27A; }
+/* Lookahead */
+.la { overflow-x: auto; }
+.la-row { display: grid; grid-template-columns: 150px minmax(620px, 1fr); align-items: center; min-height: 34px; border-bottom: 1px solid var(--line); }
+.la-name { padding: 6px 12px; font-size: 13px; font-weight: 600; position: sticky; left: 0; background: var(--surface); z-index: 4; height: 100%; display: flex; align-items: center; }
+.la-track { position: relative; height: 34px; }
+.la-head .la-track span { position: absolute; top: 0; height: 34px; padding: 9px 0 0 5px; font-size: 12px; font-weight: 600; color: var(--muted); border-left: 1px solid var(--line); white-space: nowrap; }
+.la-body { position: relative; min-width: 770px; }
+.la-now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); z-index: 3; pointer-events: none; }
+.la-now::before { content: ""; position: absolute; top: -1px; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--bad); }
+.la-group { padding: 6px 12px; font-family: var(--f-display); font-weight: 700; font-size: 13px; letter-spacing: 0.06em; color: #FFFFFF; text-transform: uppercase; }
+.la-group.line-el, .bd-band.line-el { background: var(--el); } .la-group.line-sl, .bd-band.line-sl { background: var(--sl); }
+.la-group.line-gy, .bd-band.line-gy { background: var(--gy); } .bd-band.line-av { background: var(--av); } .bd-band.line-lv { background: var(--lv); }
+.la-bar { position: absolute; top: 5px; height: 24px; border-radius: 6px; border: 0; padding: 0 8px; font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; z-index: 1; }
+.la-lo { position: absolute; top: 0; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--ink); transform: translateX(-5px); z-index: 2; pointer-events: none; }
+.sw.la-lo-key { background: transparent; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid var(--ink); border-radius: 0; }
+.st-none { background: var(--surface); color: var(--muted); outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
+.st-request { background: var(--neutral-bg); color: var(--neutral); }
+.st-list { background: var(--info-bg); color: var(--info); }
+.st-prepare { background: var(--warn-bg); color: var(--warn); }
+.st-packing { background: var(--c3-bg); color: var(--c3); }
+.st-mob { background: var(--c4-bg); color: var(--c4); }
+.st-out { background: var(--good-bg); color: var(--good); }
+.st-done { background: var(--neutral-bg); color: var(--muted); }
+.la-bar.late, .bd-stage.late { outline: 2px solid var(--bad); outline-offset: -2px; }
+/* Allocation boards */
+.bd { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(250px, 2fr); gap: 16px; align-items: start; }
+@media (max-width: 1150px) { .bd { grid-template-columns: 1fr; } }
+.bd-col, .bd-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bd-band { margin: 0; padding: 9px 14px; color: #FFFFFF; font-size: 16px; font-weight: 700; letter-spacing: 0.03em; text-align: center; border-radius: 4px; }
+.bd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 640px) { .bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bd-cell { background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 10px; min-height: 150px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bd-cell.line-el { border-color: var(--el); } .bd-cell.line-sl { border-color: var(--sl); } .bd-cell.line-gy { border-color: var(--gy); }
+.bd-cell.line-av { border-color: var(--av); } .bd-cell.line-lv { border-color: var(--lv); }
+.bd-cell.empty { background: var(--surface-2); border-color: var(--line); }
+.bd-cell h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; margin: 0; }
+.bd-cell.line-el h3 { color: var(--el-ink); } .bd-cell.line-sl h3 { color: var(--sl-ink); }
+.bd-cell.drop-on { box-shadow: 0 0 0 3px var(--focus); }
+.bd-job { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; color: var(--ink); font-size: 13px; font-weight: 600; display: flex; flex-direction: column; }
+.bd-job span { font-weight: 400; color: var(--muted); font-size: 12px; }
+.bd-stage { align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.bd-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip-a, .chip-p { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 12px; text-align: left; cursor: grab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 30px; }
+.chip-a.locked, .chip-a.rental { cursor: default; }
+.chip-a.sel, .chip-p.sel { outline: 2px solid var(--focus); background: var(--info-bg); }
+.chip-p b { font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+.chip-p.r-eng b { background: var(--el); color: #FFFFFF; } .chip-p.r-sup b { background: var(--sl); color: #FFFFFF; } .chip-p.r-op b { background: var(--neutral-bg); color: var(--neutral); }
+.bd-idle, .bd-next { margin: 0; color: var(--muted); font-size: 12px; }
+.bd-cell.pool { min-height: 90px; }
+.bd-cell.pool h4 { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.drop-here { align-self: flex-start; margin-top: auto; }
+.gy-job { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+/* Load-out list and stages */
+.lol { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.lol.issue { border-color: var(--bad); }
+.lol-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lol-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.lol-items li { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lol-add select { flex: 1 1 260px; min-width: 0; }
+.clash { margin: 0; font-size: 12px; color: var(--muted); }
+.stagebar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ro { font-size: 14px; color: var(--ink); font-weight: 400; min-height: 38px; display: flex; align-items: center; }
+.tick { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
+.tick input, .pk { width: 18px; height: 18px; accent-color: var(--good); }
+.dot.cur { box-shadow: 0 0 0 2px var(--ink); }
 @media (max-width: 640px) {
   .week { min-height: 96px; }
   .day { padding: 4px; }
@@ -309,18 +379,21 @@ button.acard:hover { border-color: var(--muted); }
 
 <header class="top">
   <div class="top-in wrap">
-    <a class="brand" href="#calendar" aria-label="Tucker Energy Services Load Out Planner, home">
+    <a class="brand" href="#lookahead" aria-label="Tucker Energy Services Load Out Planner, home">
       <span class="logo-plate"><img src="data:image/png;base64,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" alt="Tucker Energy Services" width="106" height="36"></span>
-      <span class="app"><b>Load Out Planner</b><small>Cementing · Trinidad &amp; Tobago</small></span>
+      <span class="app"><b>Load Out Planner</b><small>E-Line · Slickline · Trinidad &amp; Tobago · Guyana</small></span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#calendar" data-view="calendar">Calendar</a>
-      <a href="#campaigns" data-view="campaigns">Campaigns</a>
-      <a href="#jobs" data-view="jobs">Jobs</a>
+      <a href="#lookahead" data-view="lookahead">Lookahead</a>
+      <a href="#equip" data-view="equip">Equipment board</a>
+      <a href="#crew" data-view="crew">Crew board</a>
       <a href="#loadouts" data-view="loadouts">Load-outs</a>
+      <a href="#jobs" data-view="jobs">Jobs</a>
+      <a href="#campaigns" data-view="campaigns">Campaigns</a>
+      <a href="#calendar" data-view="calendar">Calendar</a>
       <a href="#board" data-view="board">Asset status</a>
-      <a href="#personnel" data-view="personnel">Personnel</a>
       <a href="#assets" data-view="assets">Assets</a>
+      <a href="#personnel" data-view="personnel">Personnel</a>
     </nav>
     <div class="who">
       <label for="role">Signed in as</label>
@@ -338,7 +411,7 @@ button.acard:hover { border-color: var(--muted); }
 <main id="view" class="wrap" aria-live="polite"></main>
 <footer class="foot wrap">
   <span>Tucker Energy Services · Load Out Planner demo</span>
-  <span>Branch offices: San Fernando · Belle Vue</span>
+  <span>Bases: Belle Vue · San Fernando · Georgetown (Guyana)</span>
   <span>Customers, people, tickets and equipment shown are sample data.</span>
 </footer>
 <div id="drawer-root"></div>
@@ -352,7 +425,7 @@ button.acard:hover { border-color: var(--muted); }
    Everything runs in the browser; changes are kept in this browser only.
    ===================================================================== */
 const TODAY = '2026-11-17';               // fixed "today" so the demo data always lines up
-const STORE_KEY = 'load-out-planner-demo-v4-prep';
+const STORE_KEY = 'load-out-planner-demo-v5-wireline';
 
 // ---------- date helpers (ISO yyyy-mm-dd strings, UTC) ----------
 const D = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -370,129 +443,181 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const $ = sel => document.querySelector(sel);
 
 // ---------- sample data ----------
+// Board slots, as on the whiteboard: service line × client rig / kit. Guyana is its own area.
+const SLOTS = [
+  { id: 'EL-BPTT-R1', line: 'E-Line', name: 'BPTT Rig #1' }, { id: 'EL-BPTT-R2', line: 'E-Line', name: 'BPTT Rig #2' }, { id: 'EL-BPTT-NR', line: 'E-Line', name: 'BPTT Non-rig' },
+  { id: 'EL-EOG-R', line: 'E-Line', name: 'EOG Rig' }, null, { id: 'EL-HER-R', line: 'E-Line', name: 'Heritage Rig' },
+  { id: 'EL-PER-R1', line: 'E-Line', name: 'Perenco Rig #1' }, { id: 'EL-PER-R2', line: 'E-Line', name: 'Perenco Rig #2' }, null,
+  { id: 'SL-BPTT-R1', line: 'Slickline', name: 'BPTT Rig #1' }, { id: 'SL-BPTT-R2', line: 'Slickline', name: 'BPTT Rig #2' }, { id: 'SL-BPTT-NR', line: 'Slickline', name: 'BPTT Non-rig' },
+  { id: 'SL-EOG-R', line: 'Slickline', name: 'EOG Rig' }, { id: 'SL-HER-NR', line: 'Slickline', name: 'Heritage Non-rig' }, { id: 'SL-HER-R', line: 'Slickline', name: 'Heritage Rig' },
+  { id: 'SL-PER-K1', line: 'Slickline', name: 'Perenco Kit #1' }, { id: 'SL-PER-K2', line: 'Slickline', name: 'Perenco Kit #2' }, { id: 'SL-PER-K3', line: 'Slickline', name: 'Perenco Kit #3' },
+  { id: 'GY', line: 'Guyana', name: 'Guyana' }
+].map(s => s);
+const slotById = id => SLOTS.find(s => s && s.id === id);
+// The five load-out stages from the process deck.
+const STAGES = ['request', 'list', 'prepare', 'packing', 'mobilization'];
+const STAGE_LABEL = { request: 'Load-out request', list: 'Load-out list', prepare: 'Prepare', packing: 'Packing list', mobilization: 'Mobilization' };
+const EQUIP_TYPES = ['E-Line unit (offshore skid)', 'E-Line truck', 'Slickline unit (offshore skid)', 'Slickline truck', 'Lubricator 4-1/16" 10K', 'Lubricator 3" 5K',
+  'Wireline valve (BOP)', 'Grease injection head', 'Stuffing box', 'CCL/GR toolstring', 'CBL tool', 'Setting tool', 'Slickline toolstring', 'Gauge cutter & bailer set',
+  'Kickover tool set', 'Memory gauges', 'Generator', 'CCU (container/basket)', 'Lifting set'];
+
 function seed() {
-  // Sample data only. Columns mirror the SPIRA Job list; customers, people and ticket numbers are invented.
-  const J = (id, campaign, client, field, well, loc, desc, serviceType, branch, sales, engineer, mainAsset, start, end, actStart, actEnd, status) =>
-    ({ id, campaign, client, bu: 'Cementing', field, well, site: `${field} · ${well}`, loc, desc, serviceType, branch, sales, supervisor: engineer, mainAsset, start, end, actStart, actEnd, status });
+  // Sample data only: board slots follow the whiteboard; tickets, wells, people and equipment are invented.
+  const J = (id, slot, campaign, client, field, well, loc, desc, serviceType, branch, sales, engineer, mainAsset, start, end, actStart, status) => {
+    const sl = slotById(slot);
+    return { id, slot, campaign, client, bu: sl.line === 'Guyana' ? 'Slickline' : sl.line, field, well, site: `${field} · ${well}`, loc, desc, serviceType, branch, sales,
+      supervisor: engineer, mainAsset, start, end, actStart, actEnd: null, status };
+  };
   const d = {
-    branches: ['San Fernando', 'Belle Vue'],
-    clients: ['Atlantic Gulf Energy', 'Paria Petroleum Co.', 'Central Range Oil & Gas'],
+    branches: ['Belle Vue', 'San Fernando', 'Georgetown'],
+    clients: ['BPTT', 'EOG', 'Heritage', 'Perenco', 'Guyana client'],
     campaigns: [
-      { id: 'CMP-01', name: 'Angelin Development', client: 'Atlantic Gulf Energy', color: 1, notes: 'Offshore drilling and completions cementing across three Angelin wells. Equipment moves well to well.' },
-      { id: 'CMP-02', name: 'East Soldado Hitches', client: 'Paria Petroleum Co.', color: 2, notes: 'Offshore cementing hitches on East Soldado wells.' }
+      { id: 'CMP-01', name: 'BPTT Angelin E-Line program', client: 'BPTT', color: 1, notes: 'Bond logging, perforating and plug setting on Angelin wells from BPTT Rig #1. Equipment stays on the rig between jobs.' },
+      { id: 'CMP-02', name: 'Heritage gas-lift program', client: 'Heritage', color: 2, notes: 'Gas-lift valve change-outs on Forest Reserve wells, slickline, land.' }
     ],
     jobs: [
-      J('JTKT00034105', null, 'Central Range Oil & Gas', 'Catshill', 'CO 182', 'Land', '9 5/8" casing', 'Cement Casing', 'San Fernando', 'Kamal Juman', 'Reece Charles', 'CU-P42', '2026-11-10', '2026-11-15', '2026-11-10', null, 'Active Job'),
-      J('JTKT00033620', 'CMP-01', 'Atlantic Gulf Energy', 'Angelin', 'ANG1_A_06B01', 'Offshore', 'Drilling', 'Cement Services', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', 'CU-S12', '2026-11-20', '2026-12-04', null, null, 'Scheduled'),
-      J('JTKT00034217', 'CMP-02', 'Paria Petroleum Co.', 'East Soldado', 'S-934-X-FU', 'Offshore', 'Hitch #1', 'Cement Services', 'Belle Vue', 'Andre Deonarine', 'Michael Hosein', 'CU-S15', '2026-11-26', '2026-12-10', null, null, 'Scheduled'),
-      J('JTKT00034230', null, 'Central Range Oil & Gas', 'Penal', 'PEN-512', 'Land', '7" liner', 'Cement Casing', 'San Fernando', 'Kamal Juman', 'Reece Charles', 'CU-P45', '2026-12-01', '2026-12-05', null, null, 'Scheduled'),
-      J('JTKT00033621', 'CMP-01', 'Atlantic Gulf Energy', 'Angelin', 'ANG1_A_02_B01', 'Offshore', 'Completions', 'Cement Services', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', 'CU-S12', '2026-12-06', '2026-12-16', null, null, 'Scheduled'),
-      J('JTKT00034218', 'CMP-02', 'Paria Petroleum Co.', 'East Soldado', 'S-831 FU', 'Offshore', 'Hitch #2', 'Cement Services', 'Belle Vue', 'Andre Deonarine', 'Michael Hosein', 'CU-S15', '2026-12-14', '2026-12-23', null, null, 'Scheduled'),
-      J('JTKT00033622', 'CMP-01', 'Atlantic Gulf Energy', 'Angelin', 'ANG1_A_01_B02', 'Offshore', 'Completions', 'Cement Services', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', 'CU-S12', '2026-12-18', '2026-12-30', null, null, 'Scheduled')
-    ],
-    loadouts: [
-      { id: 'LO-34105-1', job: 'JTKT00034105', date: '2026-11-09', truck: 'T-09 Mack Granite', trailer: 'BK-210 Bulk trailer', driver: 'Dexter Ali', status: 'Delivered', assets: ['CU-P42', 'BK-210', 'HP-501'], overrides: {} },
-      { id: 'LO-33620-1', job: 'JTKT00033620', date: '2026-11-19', truck: 'M/V Caroni Star', trailer: 'Deck bay 2', driver: 'Capt. R. Sookdeo', status: 'Planned', assets: ['CU-S12', 'BM-302', 'HD-401', 'LF-701', 'GN-801'], overrides: {} },
-      { id: 'LO-33620-2', job: 'JTKT00033620', date: '2026-11-23', truck: 'M/V Caroni Star', trailer: 'Deck bay 4', driver: 'Capt. R. Sookdeo', status: 'Planned', assets: ['BK-102', 'CN-901'], overrides: {} },
-      { id: 'LO-34217-1', job: 'JTKT00034217', date: '2026-11-24', truck: 'M/V Gulf Tern', trailer: 'Deck bay 1', driver: 'Capt. K. Ali', status: 'Planned', assets: ['CU-S15', 'BM-301', 'HD-402', 'HP-502'], overrides: {} }
+      J('JTKT00034330', 'EL-PER-R1', null, 'Perenco', 'Teak', 'TK-24', 'Offshore', 'Cased-hole logging', 'Cased-hole logging', 'Belle Vue', 'Andre Deonarine', 'Michael Hosein', 'EL-U01', '2026-11-10', '2026-11-15', '2026-11-10', 'Active Job'),
+      J('JTKT00034420', 'SL-PER-K1', null, 'Perenco', 'Samaan', 'SA-12', 'Offshore', 'Plug and prong', 'Slickline services', 'Belle Vue', 'Andre Deonarine', 'Darren Lezama', 'SL-U11', '2026-11-12', '2026-12-20', '2026-11-12', 'Active Job'),
+      J('JTKT00034401', 'SL-BPTT-NR', null, 'BPTT', 'Cassia', 'CB-07', 'Offshore', 'Gauge run', 'Slickline services', 'Belle Vue', 'Andre Deonarine', 'Kevin Ramsaran', 'SL-U12', '2026-11-19', '2026-11-23', null, 'Scheduled'),
+      J('JTKT00034301', 'EL-BPTT-R1', 'CMP-01', 'BPTT', 'Angelin', 'ANG1_A_06B01', 'Offshore', 'Cement bond log', 'Cased-hole logging', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', null, '2026-11-20', '2026-11-27', null, 'Scheduled'),
+      J('JTKT00034310', 'EL-EOG-R', null, 'EOG', 'Sercan', 'SC-3', 'Offshore', 'Production logging', 'Cased-hole logging', 'Belle Vue', 'Andre Deonarine', 'Reece Charles', null, '2026-11-24', '2026-11-29', null, 'Scheduled'),
+      J('JTKT00034410', 'SL-HER-NR', 'CMP-02', 'Heritage', 'Forest Reserve', 'FR-1488', 'Land', 'Gas-lift valve change', 'Slickline services', 'San Fernando', 'Kamal Juman', 'Kevin Ramsaran', 'SL-U13', '2026-11-26', '2026-12-03', null, 'Scheduled'),
+      J('JTKT00034421', 'SL-PER-K2', null, 'Perenco', 'Poui', 'P-7', 'Offshore', 'Bailing', 'Slickline services', 'Belle Vue', 'Andre Deonarine', 'Darren Lezama', null, '2026-11-28', '2026-12-18', null, 'Scheduled'),
+      J('JTKT00034302', 'EL-BPTT-R1', 'CMP-01', 'BPTT', 'Angelin', 'ANG1_A_02_B01', 'Offshore', 'Perforating', 'Perforating', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', null, '2026-11-30', '2026-12-06', null, 'Scheduled'),
+      J('JTKT00034320', 'EL-HER-R', null, 'Heritage', 'Soldado', 'S-831 FU', 'Offshore', 'Perforating', 'Perforating', 'Belle Vue', 'Kamal Juman', 'Reece Charles', null, '2026-12-02', '2026-12-08', null, 'Scheduled'),
+      J('JTKT00034501', 'GY', null, 'Guyana client', 'Offshore Guyana', 'GY-ST-04', 'Offshore', 'Gauge run', 'Slickline services', 'Georgetown', 'Andre Deonarine', 'Anil Persad', null, '2026-12-04', '2026-12-18', null, 'Scheduled'),
+      J('JTKT00034411', 'SL-HER-NR', 'CMP-02', 'Heritage', 'Forest Reserve', 'FR-1502', 'Land', 'Gas-lift valve change', 'Slickline services', 'San Fernando', 'Kamal Juman', 'Kevin Ramsaran', 'SL-U13', '2026-12-07', '2026-12-12', null, 'Scheduled'),
+      J('JTKT00034303', 'EL-BPTT-R1', 'CMP-01', 'BPTT', 'Angelin', 'ANG1_A_01_B02', 'Offshore', 'Plug setting', 'Plug setting', 'Belle Vue', 'Andre Deonarine', 'Marc Ramdial', null, '2026-12-09', '2026-12-14', null, 'Scheduled')
     ],
     assets: [
-      ['CU-P42', 'Truck-mounted single pumping unit (P42)', 'Cementing Units', 'On Job', '2027-03-01'],
-      ['CU-P45', 'Truck-mounted single pumping unit (P45)', 'Cementing Units', 'Available', '2027-05-12'],
-      ['CU-P31', 'Truck-mounted single pumping unit (P31)', 'Cementing Units', 'Retired', null],
-      ['CU-S12', 'Skid twin cementing unit – offshore (S12)', 'Cementing Units', 'Reserved', '2027-02-10'],
-      ['CU-S14', 'Skid twin cementing unit – offshore (S14)', 'Cementing Units', 'In Maintenance', '2027-01-15'],
-      ['CU-S15', 'Skid twin cementing unit – offshore (S15)', 'Cementing Units', 'Reserved', '2027-04-22'],
-      ['BK-101', 'Bulk cement tank 1,000 ft³', 'Bulk', 'Available', '2027-06-01'],
-      ['BK-102', 'Bulk cement tank 1,000 ft³', 'Bulk', 'Reserved', '2027-06-01'],
-      ['BK-210', 'Pneumatic bulk trailer 1,100 ft³', 'Bulk', 'On Job', '2027-03-18'],
-      ['BM-301', 'Batch mixer 50 bbl', 'Mixing', 'Reserved', '2027-02-28'],
-      ['BM-302', 'Batch mixer 100 bbl – offshore', 'Mixing', 'Reserved', '2027-05-05'],
-      ['HD-401', 'Cement head 9-5/8" quick-latch', 'Cement Heads', 'Reserved', '2026-12-02'],
-      ['HD-402', 'Cement head 13-3/8" quick-latch', 'Cement Heads', 'Reserved', '2027-03-09'],
-      ['HP-501', 'Treating iron 2" 15K set', 'Iron', 'On Job', '2027-01-20'],
-      ['HP-502', 'Treating iron 2" 15K set', 'Iron', 'Reserved', '2027-04-30'],
-      ['HP-503', 'Treating iron 2" 15K set', 'Iron', 'Returned – Awaiting Inspection', '2026-12-15'],
-      ['LF-701', 'Offshore lifting frame 10 t (DNV 2.7-1)', 'Lifting', 'Reserved', '2026-12-09'],
-      ['LF-702', 'Chain sling 4-leg 11 t', 'Lifting', 'Out of Service', '2026-11-08'],
-      ['GN-801', 'Generator 100 kVA – Zone 2', 'Power', 'Reserved', '2026-12-11'],
-      ['CN-901', 'Offshore container 20 ft (DNV)', 'Containers', 'Reserved', '2027-07-14']
-    ].map(([id, name, cat, status, cert]) => ({ id, name, cat, status, cert }))
+      ['EL-U01', 'E-Line unit – offshore skid', 'E-Line Units', 'E-Line unit (offshore skid)', 'On Job', '2027-03-01'],
+      ['EL-U02', 'E-Line truck', 'E-Line Units', 'E-Line truck', 'Available', '2027-05-12'],
+      ['EL-U03', 'E-Line unit – offshore skid', 'E-Line Units', 'E-Line unit (offshore skid)', 'In Maintenance', '2027-01-15'],
+      ['EL-U04', 'E-Line truck', 'E-Line Units', 'E-Line truck', 'Retired', null],
+      ['SL-U11', 'Slickline unit – offshore skid', 'Slickline Units', 'Slickline unit (offshore skid)', 'On Job', '2027-02-10'],
+      ['SL-U12', 'Slickline unit – offshore skid', 'Slickline Units', 'Slickline unit (offshore skid)', 'Reserved', '2027-04-22'],
+      ['SL-U13', 'Slickline truck', 'Slickline Units', 'Slickline truck', 'Available', '2027-06-01'],
+      ['SL-U14', 'Slickline unit – offshore skid', 'Slickline Units', 'Slickline unit (offshore skid)', 'Available', '2027-07-20'],
+      ['PC-201', 'Lubricator 4-1/16" 10K (3 × 8 ft)', 'Pressure Control', 'Lubricator 4-1/16" 10K', 'Reserved', '2026-12-02'],
+      ['PC-202', 'Lubricator 4-1/16" 10K (3 × 8 ft)', 'Pressure Control', 'Lubricator 4-1/16" 10K', 'On Job', '2027-03-18'],
+      ['PC-203', 'Lubricator 3" 5K (3 × 8 ft)', 'Pressure Control', 'Lubricator 3" 5K', 'On Job', '2027-02-28'],
+      ['PC-204', 'Lubricator 3" 5K (3 × 8 ft)', 'Pressure Control', 'Lubricator 3" 5K', 'Reserved', '2027-05-05'],
+      ['PC-205', 'Lubricator 3" 5K (3 × 8 ft)', 'Pressure Control', 'Lubricator 3" 5K', 'Available', '2027-06-11'],
+      ['PC-211', 'Wireline valve 4-1/16" 10K dual ram', 'Pressure Control', 'Wireline valve (BOP)', 'On Job', '2027-01-20'],
+      ['PC-212', 'Wireline valve 3" 5K single ram', 'Pressure Control', 'Wireline valve (BOP)', 'Out of Service', '2026-11-08'],
+      ['PC-213', 'Wireline valve 3" 5K dual ram', 'Pressure Control', 'Wireline valve (BOP)', 'Available', '2027-04-30'],
+      ['PC-221', 'Grease injection head 7/32"', 'Pressure Control', 'Grease injection head', 'Reserved', '2027-03-09'],
+      ['PC-222', 'Stuffing box 0.108" / 0.125"', 'Pressure Control', 'Stuffing box', 'On Job', '2027-04-30'],
+      ['PC-223', 'Stuffing box 0.108" / 0.125"', 'Pressure Control', 'Stuffing box', 'Reserved', '2027-02-14'],
+      ['TS-301', 'CCL / gamma-ray toolstring', 'Toolstrings', 'CCL/GR toolstring', 'On Job', '2027-01-31'],
+      ['TS-302', 'Cement bond log tool (CBL/VDL)', 'Toolstrings', 'CBL tool', 'Reserved', '2027-02-15'],
+      ['TS-303', 'Setting tool #20', 'Toolstrings', 'Setting tool', 'Available', '2027-05-20'],
+      ['ST-401', 'Slickline toolstring – jars, stem, knuckle', 'Slickline Tools', 'Slickline toolstring', 'On Job', null],
+      ['ST-402', 'Gauge cutter and bailer set', 'Slickline Tools', 'Gauge cutter & bailer set', 'On Job', null],
+      ['ST-403', 'Kickover tool set (gas lift)', 'Slickline Tools', 'Kickover tool set', 'Available', null],
+      ['ST-404', 'Memory P/T gauges (pair)', 'Slickline Tools', 'Memory gauges', 'Returned – Awaiting Inspection', '2026-12-15'],
+      ['ST-405', 'Slickline toolstring – jars, stem, knuckle', 'Slickline Tools', 'Slickline toolstring', 'Reserved', null],
+      ['GN-501', 'Generator 45 kVA – Zone 2', 'Power', 'Generator', 'On Job', '2027-03-30'],
+      ['GN-502', 'Generator 45 kVA – Zone 2', 'Power', 'Generator', 'Reserved', '2026-12-11'],
+      ['CC-601', 'Offshore container 10 ft (DNV 2.7-1)', 'CCU', 'CCU (container/basket)', 'Reserved', '2026-12-09'],
+      ['CC-602', 'Offshore cargo basket 6 m (DNV 2.7-1)', 'CCU', 'CCU (container/basket)', 'On Job', '2027-02-01'],
+      ['CC-603', 'Offshore cargo basket 4 m (DNV 2.7-1)', 'CCU', 'CCU (container/basket)', 'Available', '2027-05-15'],
+      ['LF-701', 'Lifting set – 4-leg sling 5 t', 'Lifting', 'Lifting set', 'Available', '2027-01-10'],
+      ['LF-702', 'Lifting set – 4-leg sling 11 t', 'Lifting', 'Lifting set', 'Out of Service', '2026-11-08']
+    ].map(([id, name, cat, type, status, cert]) => ({ id, name, cat, type, status, cert })),
+    personnel: [
+      ['P01', 'Marc Ramdial', 'E-Line Engineer', 'Belle Vue', ['2027-06-30', '2027-09-14', '2027-03-02']],
+      ['P02', 'Michael Hosein', 'E-Line Engineer', 'Belle Vue', ['2027-04-11', '2026-12-12', '2027-01-20']],
+      ['P03', 'Reece Charles', 'E-Line Engineer', 'San Fernando', ['2027-02-19', '2027-05-30', '2027-05-30']],
+      ['P04', 'Kevin Ramsaran', 'Slickline Supervisor', 'Belle Vue', ['2027-05-05', '2027-08-01', '2027-05-05']],
+      ['P05', 'Darren Lezama', 'Slickline Supervisor', 'Belle Vue', ['2027-01-15', '2027-04-09', '2027-04-09']],
+      ['P06', 'Anil Persad', 'Slickline Supervisor', 'Georgetown', ['2027-03-21', '2027-03-21', '2027-03-21']],
+      ['P07', 'Jason Mohammed', 'Operator', 'Belle Vue', ['2027-03-03', '2026-10-30', '2027-02-02']],
+      ['P08', 'Shiva Maharaj', 'Operator', 'Belle Vue', ['2027-07-07', '2027-06-06', '2027-06-06'], [{ from: '2026-11-28', to: '2026-12-08', reason: 'Vacation' }]],
+      ['P09', 'Anthony Joseph', 'Operator', 'San Fernando', ['2026-11-30', '2027-05-10', '2027-05-10']],
+      ['P10', 'Kyle Ali', 'Operator', 'Belle Vue', ['2027-09-09', '2027-09-09', '2027-09-09']],
+      ['P11', 'Curtis Phillip', 'Operator', 'San Fernando', ['2027-02-02', null, null], [{ from: '2026-11-16', to: '2026-11-19', reason: 'Sick leave' }]],
+      ['P12', 'Akeem Baptiste', 'Operator', 'San Fernando', ['2027-08-18', '2027-08-18', '2027-08-18']],
+      ['P13', 'Nigel Rampersad', 'Operator', 'Belle Vue', ['2027-03-30', '2027-03-30', '2027-03-30']],
+      ['P14', 'Ryan Seecharan', 'Operator', 'Belle Vue', ['2027-01-09', '2027-10-10', '2027-10-10'], [{ from: '2026-12-14', to: '2026-12-20', reason: 'Training' }]]
+    ].map(([id, name, role, branch, c, leave]) => ({ id, name, role, branch, leave: leave || [],
+      certs: Object.fromEntries([['H2S', c[0]], ['BOSIET', c[1]], ['Offshore medical', c[2]]].filter(x => x[1])) })),
+    slPOs: [
+      { po: 'PO-SL-24618', desc: 'E-Line unit – offshore skid (rental)', type: 'E-Line unit (offshore skid)', vendor: 'Caribbean Wireline Rentals', qty: 1, job: 'JTKT00034301', cert: '2027-04-01', linkedTo: null },
+      { po: 'PO-SL-24622', desc: 'Offshore container 10 ft (DNV 2.7-1)', type: 'CCU (container/basket)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00034310', cert: '2027-02-01', linkedTo: null },
+      { po: 'PO-SL-24630', desc: 'Wireline valve 4-1/16" 10K dual (rental)', type: 'Wireline valve (BOP)', vendor: 'Gulf Tool Hire Ltd', qty: 1, job: null, cert: '2026-11-10', linkedTo: null },
+      { po: 'PO-SL-24641', desc: 'Generator 45 kVA – Zone 2 (rental)', type: 'Generator', vendor: 'Gulf Tool Hire Ltd', qty: 1, job: 'JTKT00034501', cert: '2027-03-03', linkedTo: null },
+      { po: 'PO-SL-24650', desc: 'Offshore cargo basket 6 m (DNV 2.7-1)', type: 'CCU (container/basket)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00034501', cert: '2027-05-01', linkedTo: null }
+    ]
   };
-  return seedExtras(d);
-}
-
-// Load-out checklist template. [item, who ticks it]. Function declarations so seed() can use them.
-function checklistFor(loc, done, by, at) {
-  const common = [
-    ['Job ticket and cementing program received from SPIRA', 'Planner'],
-    ['Slurry design and additives confirmed with the lab', 'Planner'],
-    ['Pre-job inspection done on pumping and mixing units', 'Yard'],
-    ['Pressure-test charts attached for treating iron', 'Yard'],
-    ['Certificates printed for lifted and pressure items', 'Yard'],
-    ['Load plan agreed and load secured', 'Yard']
-  ];
-  const extra = loc === 'Offshore'
-    ? [['Cargo manifest sent to the marine base', 'Planner'], ['DNV lifting certificates and tags checked', 'Yard'],
-       ['Dangerous goods declaration prepared', 'Planner'], ['Crew BOSIET and offshore medicals verified', 'Planner']]
-    : [['Journey management plan approved', 'Planner'], ['Road permits for oversize loads (if needed)', 'Planner']];
-  return common.concat(extra).map(([label, owner]) => ({ label, owner, done: !!done, by: done ? by : null, at: done ? at : null }));
-}
-// Sample personnel, crew, rental POs and checklist progress.
-function seedExtras(d) {
-  const P = (id, name, role, branch, certs, leave) => ({ id, name, role, branch, certs, leave: leave || [] });
-  const off = (h, b, m) => ({ 'H2S': h, 'BOSIET': b, 'Offshore medical': m });
-  d.personnel = [
-    P('P01', 'Marc Ramdial', 'Service Engineer', 'Belle Vue', off('2027-06-30', '2027-09-14', '2027-03-02')),
-    P('P02', 'Michael Hosein', 'Service Engineer', 'Belle Vue', off('2027-04-11', '2026-12-12', '2027-01-20')),
-    P('P03', 'Reece Charles', 'Service Engineer', 'San Fernando', { 'H2S': '2027-02-19' }),
-    P('P04', 'Kevin Ramsaran', 'Cementing Operator', 'Belle Vue', off('2027-05-05', '2027-08-01', '2027-05-05')),
-    P('P05', 'Jason Mohammed', 'Cementing Operator', 'Belle Vue', off('2027-03-03', '2026-10-30', '2027-02-02')),
-    P('P06', 'Darren Lezama', 'Cementing Operator', 'San Fernando', off('2027-01-15', '2027-04-09', '2027-04-09')),
-    P('P07', 'Shiva Maharaj', 'Cementing Operator', 'Belle Vue', off('2027-07-07', '2027-06-06', '2027-06-06'), [{ from: '2026-11-28', to: '2026-12-08', reason: 'Annual leave' }]),
-    P('P12', 'Anthony Joseph', 'Cementing Operator', 'San Fernando', off('2026-11-30', '2027-05-10', '2027-05-10')),
-    P('P13', 'Kyle Ali', 'Cementing Operator', 'Belle Vue', off('2027-09-09', '2027-09-09', '2027-09-09')),
-    P('P08', 'Curtis Phillip', 'Pump Operator', 'San Fernando', { 'H2S': '2027-02-02' }),
-    P('P09', 'Akeem Baptiste', 'Pump Operator', 'San Fernando', { 'H2S': '2027-08-18' }),
-    P('P10', 'Nigel Rampersad', 'Bulk Operator', 'Belle Vue', off('2027-03-30', '2027-03-30', '2027-03-30')),
-    P('P11', 'Ryan Seecharan', 'Bulk Operator', 'Belle Vue', off('2027-01-09', '2027-10-10', '2027-10-10'), [{ from: '2026-12-14', to: '2026-12-20', reason: 'Training, Point Lisas' }])
-  ];
-  const crew = { JTKT00034105: { 'Service Engineer': ['P03'], 'Cementing Operator': ['P06'], 'Pump Operator': ['P08'] },
-                 JTKT00033620: { 'Service Engineer': ['P01'], 'Cementing Operator': ['P04', null], 'Bulk Operator': ['P10'] },
-                 JTKT00034217: { 'Service Engineer': ['P02'] } };
+  const crew = {
+    JTKT00034330: { 'E-Line Engineer': ['P02'], 'Operator': ['P12', 'P13'] },
+    JTKT00034420: { 'Slickline Supervisor': ['P05'], 'Operator': ['P10'] },
+    JTKT00034401: { 'Slickline Supervisor': ['P04'], 'Operator': ['P14'] },
+    JTKT00034301: { 'E-Line Engineer': ['P01'], 'Operator': ['P09', null] },
+    JTKT00034501: { 'Slickline Supervisor': ['P06'] }
+  };
   d.jobs.forEach(j => { j.crew = crew[j.id] || {}; });
-  d.slPOs = [
-    { po: 'PO-SL-24518', desc: 'Offshore cargo basket 6 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00033620', cert: '2027-02-01', linkedTo: 'LO-33620-1' },
-    { po: 'PO-SL-24531', desc: 'Coflex hose 3" 15K × 30 ft', vendor: 'Gulf Tool Hire Ltd', qty: 2, job: 'JTKT00033620', cert: '2026-12-20', linkedTo: 'LO-33620-1' },
-    { po: 'PO-SL-24540', desc: 'Top and bottom cement plug set 9-5/8"', vendor: 'Gulf Tool Hire Ltd', qty: 2, job: 'JTKT00033620', cert: null, linkedTo: null },
-    { po: 'PO-SL-24544', desc: 'Bow-spring centralizers 9-5/8"', vendor: 'Caribbean Oilfield Rentals', qty: 40, job: 'JTKT00033620', cert: null, linkedTo: null },
-    { po: 'PO-SL-24552', desc: 'Offshore cargo basket 4 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', qty: 1, job: 'JTKT00034217', cert: '2027-01-12', linkedTo: null },
-    { po: 'PO-SL-24560', desc: 'Chiksan swivel joints 2" 15K', vendor: 'Gulf Tool Hire Ltd', qty: 6, job: null, cert: '2026-11-10', linkedTo: null }
+  const req = items => items.map(([type, qty]) => ({ type, qty }));
+  const LO = (id, job, date, truck, trailer, driver, status, assets, items, poc) =>
+    ({ id, job, date, truck, trailer, driver, status, assets, overrides: {}, rentals: [], request: { items: req(items), poc: poc || '', pocPhone: poc ? '+1 868 555 0142' : '', notes: '' } });
+  d.loadouts = [
+    LO('LO-34330-1', 'JTKT00034330', '2026-11-09', 'T-09 Boom truck', 'To Point Lisas supply base', 'Dexter Ali', 'Delivered', ['EL-U01', 'PC-202', 'PC-211', 'TS-301', 'GN-501'],
+      [['E-Line unit (offshore skid)', 1], ['Lubricator 4-1/16" 10K', 1], ['Wireline valve (BOP)', 1], ['CCL/GR toolstring', 1], ['Generator', 1]], 'Company man, Teak A'),
+    LO('LO-34420-1', 'JTKT00034420', '2026-11-11', 'T-12 Flatbed', 'To Point Lisas supply base', 'Rondell George', 'Delivered', ['SL-U11', 'PC-203', 'PC-222', 'ST-401', 'ST-402', 'CC-602'],
+      [['Slickline unit (offshore skid)', 1], ['Lubricator 3" 5K', 1], ['Stuffing box', 1], ['Slickline toolstring', 1], ['Gauge cutter & bailer set', 1], ['CCU (container/basket)', 1]], 'OIM, Samaan platform'),
+    LO('LO-34401-1', 'JTKT00034401', '2026-11-18', 'T-12 Flatbed', 'Deck space, M/V Caroni Star', 'Rondell George', 'Planned', ['SL-U12', 'PC-204', 'PC-223', 'ST-405', 'ST-404'],
+      [['Slickline unit (offshore skid)', 1], ['Lubricator 3" 5K', 1], ['Stuffing box', 1], ['Slickline toolstring', 1], ['Memory gauges', 1]], 'Wellsite lead, Cassia B'),
+    LO('LO-34301-1', 'JTKT00034301', '2026-11-19', 'T-09 Boom truck', 'To Point Lisas supply base', 'Dexter Ali', 'Planned', ['PC-201', 'PC-221', 'TS-302', 'GN-502', 'CC-601'],
+      [['E-Line unit (offshore skid)', 1], ['Lubricator 4-1/16" 10K', 1], ['Wireline valve (BOP)', 1], ['Grease injection head', 1], ['CBL tool', 1], ['Generator', 1], ['CCU (container/basket)', 1]], 'Drilling supervisor, BPTT Rig #1'),
+    LO('LO-34310-1', 'JTKT00034310', '2026-11-23', 'TBC', 'TBC', 'TBC', 'Planned', [],
+      [['E-Line unit (offshore skid)', 1], ['CCL/GR toolstring', 1], ['Lubricator 4-1/16" 10K', 1], ['Generator', 1]], '')
   ];
+  const done = (by, at) => ({ done: true, by, at });
   d.loadouts.forEach(lo => {
-    const j = d.jobs.find(x => x.id === lo.job), planned = lo.status === 'Planned';
-    lo.checklist = checklistFor(j.loc, !planned, 'Kerwin Joseph', lo.date);
-    lo.rentals = [];
-    lo.package = planned ? { status: 'Draft' } : { status: 'Released', builtAt: '2026-11-08', builtBy: 'Ravi Ramdass', releasedAt: '2026-11-08' };
+    const j = d.jobs.find(x => x.id === lo.job), out = lo.status !== 'Planned';
+    lo.checklist = checklistFor(j.loc, out, 'Kerwin Joseph', lo.date);
+    lo.stages = {};
+    lo.preJob = {}; lo.packed = {};
+    if (out) {
+      STAGES.forEach(s => { lo.stages[s] = done('Ravi Ramdass', lo.date); });
+      lo.assets.forEach(a => { lo.preJob[a] = { by: 'Kerwin Joseph', at: lo.date }; lo.packed[a] = { by: 'Kerwin Joseph', at: lo.date }; });
+      lo.signoff = { by: 'Kerwin Joseph', at: lo.date };
+      lo.dn = { no: 'DN-' + lo.id.slice(3), by: 'Ravi Ramdass', at: lo.date };
+      lo.trucking = { haulier: 'Tucker fleet', vehicle: lo.truck, pickup: lo.date, time: '06:00', from: j.branch + ' base', to: lo.trailer.replace('To ', ''), loads: 1, weight: 12, status: 'Confirmed' };
+    }
   });
-  const tick = (loId, idx, by) => { const lo = d.loadouts.find(l => l.id === loId); idx.forEach(i => Object.assign(lo.checklist[i], { done: true, by, at: '2026-11-16' })); return lo; };
-  const lo1 = tick('LO-33620-1', [0, 1, 2, 5], 'Ravi Ramdass');
-  tick('LO-34217-1', [0, 1], 'Ravi Ramdass');
-  lo1.rentals = [
-    { id: 'R-0001', desc: 'Offshore cargo basket 6 m (DNV 2.7-1)', vendor: 'Paria Lift & Marine', source: 'Dynamics SL', ref: 'PO-SL-24518', qty: 1, onHire: '2026-11-18', offHire: '2026-12-06', cert: '2027-02-01', status: 'Received' },
-    { id: 'R-0002', desc: 'Coflex hose 3" 15K × 30 ft', vendor: 'Gulf Tool Hire Ltd', source: 'Dynamics SL', ref: 'PO-SL-24531', qty: 2, onHire: '2026-11-18', offHire: '2026-12-06', cert: '2026-12-20', status: 'Confirmed' },
-    { id: 'R-0003', desc: 'Air-driven pressure test pump', vendor: 'Caribbean Oilfield Rentals', source: 'Manual', ref: 'Quote CR-1187', qty: 1, onHire: '2026-11-18', offHire: '2026-12-06', cert: null, status: 'Requested' }
-  ];
+  const lo401 = d.loadouts.find(l => l.id === 'LO-34401-1');
+  lo401.stages.request = done('Ravi Ramdass', '2026-11-12'); lo401.stages.list = done('Ravi Ramdass', '2026-11-14');
+  ['SL-U12', 'PC-204', 'ST-405'].forEach(a => { lo401.preJob[a] = { by: 'Kerwin Joseph', at: '2026-11-16' }; });
+  [0, 1, 4].forEach(i => Object.assign(lo401.checklist[i], { done: true, by: i ? 'Kerwin Joseph' : 'Ravi Ramdass', at: '2026-11-16' }));
+  const lo301 = d.loadouts.find(l => l.id === 'LO-34301-1');
+  lo301.stages.request = done('Ravi Ramdass', '2026-11-13');
   return d;
 }
 
+// Load-out checklist template: [item, who ticks it]. A function declaration, so seed() can use it.
+function checklistFor(loc, done, by, at) {
+  const common = [
+    ['Job program and well data received from SPIRA', 'Planner'],
+    ['Pressure control equipment pressure-tested, charts attached', 'Yard'],
+    ['Toolstring function-tested', 'Yard'],
+    ['Cable or wire inspected and logged', 'Yard'],
+    ['Certificates printed for lifted and pressure items', 'Yard'],
+    ['Explosives permit and magazine booking (perforating only)', 'Planner']
+  ];
+  const extra = loc === 'Offshore'
+    ? [['Cargo manifest sent to the marine base', 'Planner'], ['DNV lifting certificates and tags checked', 'Yard'], ['Crew BOSIET and offshore medicals verified', 'Planner']]
+    : [['Journey management plan approved', 'Planner'], ['Site access and permits confirmed', 'Planner']];
+  return common.concat(extra).map(([label, owner]) => ({ label, owner, done: !!done, by: done ? by : null, at: done ? at : null }));
+}
 
 // ---------- state ----------
 function loadStore() { try { const s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ data: S, role: ui.role })); } catch (e) { /* storage unavailable: demo still works in memory */ } }
 const stored = loadStore();
 let S = stored && stored.data ? stored.data : seed();
-const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, pRole: 'all', prepLo: null, prepStep: 'assets', role: (stored && stored.role) || 'Planner', openJob: null };
+const ui = { view: 'calendar', month: monthStart(TODAY), mode: 'month', group: 'campaign', fCampaign: 'all', fClient: 'all', fField: 'all', fLoc: 'all', bCat: 'all', bStatus: 'all', bAttn: false, pRole: 'all', prepLo: null, prepStep: null, sel: null, drag: null, role: (stored && stored.role) || 'Planner', openJob: null };
 
 const job = id => S.jobs.find(j => j.id === id);
 const camp = id => S.campaigns.find(c => c.id === id);
@@ -750,7 +875,7 @@ function timeline() {
 function loadoutTable(los) {
   if (!los.length) return `<div class="empty">No load-outs here yet.</div>`;
   return `<div class="tbl-wrap"><table>
-    <thead><tr><th>Date</th><th>Load-out</th><th>Job</th><th>Campaign</th><th>Truck / trailer</th><th>Driver</th><th>Assets</th><th>Rentals</th><th>Readiness</th><th>Status</th></tr></thead>
+    <thead><tr><th>Date</th><th>Load-out</th><th>Job</th><th>Campaign</th><th>Transport</th><th>Driver</th><th>Assets</th><th>Rentals</th><th>Stage</th><th>Status</th></tr></thead>
     <tbody>${los.map(l => { ensureLo(l); const j = job(l.job), c = j.campaign && camp(j.campaign); return `<tr>
       <td class="num">${fmtDay(l.date)}</td>
       <td><a class="mono" href="#prep-${esc(l.id)}" title="Prepare ${esc(l.id)}">${esc(l.id)}</a></td>
@@ -759,7 +884,7 @@ function loadoutTable(los) {
       <td class="mono">${esc(l.truck)} · ${esc(l.trailer)}</td>
       <td>${esc(l.driver)}</td>
       <td class="num">${l.assets.length}</td><td class="num">${l.rentals.length}</td>
-      <td>${l.status === 'Planned' ? `<span class="row" style="flex-wrap:nowrap;gap:6px">${readyDots(l)}<span class="pill ${PILL[l.package.status]}">${esc(l.package.status)}</span></span>` : '<span class="muted">Released</span>'}</td>
+      <td><span class="row" style="flex-wrap:nowrap;gap:6px">${stageDots(l)}<span style="font-size:12px">${esc(stageLabelOf(l))}</span></span></td>
       <td>${pill(l.status)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
@@ -829,7 +954,7 @@ function viewJobs() {
 function viewLoadouts() {
   const los = S.loadouts.filter(l => jobVisible(job(l.job))).sort((a, b) => a.date.localeCompare(b.date));
   return `<div class="page-head">
-      <div><h1>Load-outs</h1><p>Every load-out belongs to a job. Click a load-out to prepare it. Readiness dots: assets, personnel, checklist, rental equipment.</p></div>
+      <div><h1>Load-outs</h1><p>Every load-out belongs to a job and moves through five stages: request, load-out list, prepare, packing list, mobilization. Click one to open it.</p></div>
       <div class="row">${filterControls()}${can.plan() ? `<button class="btn pri" data-act="newLo">+ New load-out</button>` : ''}</div>
     </div>
     <section class="panel">${loadoutTable(los)}</section>`;
@@ -930,48 +1055,65 @@ function viewBoard() {
 
 const VIEWS = { calendar: viewCalendar, campaigns: viewCampaigns, jobs: viewJobs, loadouts: viewLoadouts, board: viewBoard, assets: viewAssets };
 VIEWS.personnel = () => viewPersonnel();
+VIEWS.lookahead = () => viewLookahead();
+VIEWS.equip = () => viewEquipBoard();
+VIEWS.crew = () => viewCrewBoard();
 VIEWS.prep = () => viewPrep();
 
 // =====================================================================
-// LOAD-OUT PREPARATION
-// 1 assets · 2 personnel · 3 checklist · 4 rental equipment · 5 package
+// LOAD-OUT PROCESS (from the process deck)
+// Load-out request → Load-out list → Prepare → Packing list → Mobilization
 // =====================================================================
 const REQUIRED_CREW = {
-  Land: [['Service Engineer', 1], ['Cementing Operator', 1], ['Pump Operator', 1]],
-  Offshore: [['Service Engineer', 1], ['Cementing Operator', 2], ['Bulk Operator', 1]]
+  'E-Line': [['E-Line Engineer', 1], ['Operator', 2]],
+  'Slickline': [['Slickline Supervisor', 1], ['Operator', 1]]
 };
 const CERTS_FOR = loc => (loc === 'Offshore' ? ['H2S', 'BOSIET', 'Offshore medical'] : ['H2S']);
-const STEP_KEYS = ['assets', 'crew', 'checklist', 'rentals'];
-const STEP_LABEL = { assets: 'Assets', crew: 'Personnel', checklist: 'Checklist', rentals: 'Rental equipment', pkg: 'Package' };
-const STATE_ICON = { ok: '✓', warn: '!', issue: '✕', none: '•' };
+const STATE_ICON = { ok: '✓', warn: '!', issue: '✕', none: '•', done: '✓' };
 const person = id => (S.personnel || []).find(p => p.id === id);
 const getLo = id => S.loadouts.find(l => l.id === id);
 const userName = () => { const o = $('#role').options[$('#role').selectedIndex]; return o ? o.text.split(' · ')[0] : ui.role; };
 const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 const worst = states => (states.includes('issue') ? 'issue' : states.includes('warn') ? 'warn' : 'ok');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
-// Make sure a load-out has its checklist, rentals and package record (older saved data may not).
+// Fill in any missing parts of a load-out record (new or older saved data).
 function ensureLo(lo) {
   const j = job(lo.job);
-  if (!lo.checklist) lo.checklist = checklistFor(j.loc, lo.status !== 'Planned', 'System', lo.date);
+  if (!lo.checklist) lo.checklist = checklistFor(j.loc, false);
   if (!lo.rentals) lo.rentals = [];
-  if (!lo.package) lo.package = lo.status === 'Planned' ? { status: 'Draft' } : { status: 'Released', builtAt: lo.date, builtBy: 'System', releasedAt: lo.date };
+  if (!lo.request) lo.request = { items: [], poc: '', pocPhone: '', notes: '' };
+  if (!lo.stages) lo.stages = {};
+  if (!lo.preJob) lo.preJob = {};
+  if (!lo.packed) lo.packed = {};
+  if (!lo.overrides) lo.overrides = {};
   if (!j.crew) j.crew = {};
   return lo;
 }
-// A built or released package goes back to draft when what it lists changes.
-function backToDraft(los) {
-  let n = 0;
-  los.forEach(lo => { if (lo.status === 'Planned' && lo.package && lo.package.status !== 'Draft') { lo.package = { status: 'Draft' }; n++; } });
-  return n ? ' The package went back to draft; rebuild it.' : '';
+const stageDone = (lo, s) => !!(lo.stages[s] && lo.stages[s].done);
+function currentStage(lo) { return STAGES.find(s => !stageDone(lo, s)) || 'done'; }
+// Re-open a stage and every stage after it (only while the load-out is still in the yard).
+function reopenFrom(lo, stage) {
+  if (lo.status !== 'Planned') return '';
+  const i = STAGES.indexOf(stage);
+  const was = STAGES.slice(i).filter(s => stageDone(lo, s));
+  was.forEach(s => { delete lo.stages[s]; });
+  if (STAGES.indexOf('prepare') >= i) lo.signoff = null;
+  if (STAGES.indexOf('mobilization') >= i && lo.trucking && lo.trucking.status !== 'Draft') lo.trucking.status = 'Draft';
+  if (STAGES.indexOf('mobilization') >= i) lo.dn = null;
+  return was.length ? ` ${STAGE_LABEL[was[0]]}${was.length > 1 ? ' and later stages' : ''} reopened.` : '';
 }
 function nextRentalId() {
   const n = S.loadouts.flatMap(l => l.rentals || []).reduce((m, r) => Math.max(m, parseInt(r.id.slice(2), 10) || 0), 0) + 1;
   return 'R-' + String(n).padStart(4, '0');
 }
+// Every physical item on a load-out: owned assets and rentals/CCUs.
+function loItems(lo) {
+  return lo.assets.map(id => { const a = asset(id); return { key: id, kind: 'asset', a, type: a ? a.type : '', name: a ? a.name : id, cert: a ? a.cert : null }; })
+    .concat(lo.rentals.map(r => ({ key: r.id, kind: 'rental', r, type: r.type || '', name: r.desc, cert: r.cert })));
+}
 
 // ---------- personnel availability ----------
-// Crew is assigned to the job; they are tied up from the first load-out (or the day before the job) to the job end.
 function crewWindow(j) {
   const los = loadoutsOf(j.id);
   const from = los.length ? minD(los[0].date, j.start) : addDays(j.start, -1);
@@ -985,7 +1127,7 @@ function checkPerson(p, j) {
   S.jobs.forEach(o => {
     if (o.id === j.id || closed(o) || !onCrew(o, p.id)) return;
     const w = crewWindow(o);
-    if (overlaps(from, to, w.from, w.to)) add('busy', `On ${o.id} (${o.field}) ${fmt(w.from)} – ${fmt(w.to)}`);
+    if (overlaps(from, to, w.from, w.to)) add('busy', `On ${o.id} (${slotName(o)}) ${fmt(w.from)} – ${fmt(w.to)}`);
     else if (isOverdue(o)) add('warn', `Still out on overdue ${o.id}`);
   });
   CERTS_FOR(j.loc).forEach(c => {
@@ -996,11 +1138,24 @@ function checkPerson(p, j) {
   });
   return r;
 }
+function crewSlots(j) {
+  const slots = [];
+  (REQUIRED_CREW[j.bu] || []).forEach(([role, n]) => {
+    const arr = j.crew[role] || [];
+    for (let i = 0; i < Math.max(n, arr.length); i++) {
+      const pid = arr[i] || null, p = pid ? person(pid) : null, chk = p ? checkPerson(p, j) : null;
+      if (i >= n && !p) continue;
+      const st = !p ? 'issue' : chk.busy || chk.block ? 'issue' : chk.warn ? 'warn' : 'ok';
+      slots.push({ role, i, p, chk, st, note: !p ? 'Not assigned' : [chk.block, chk.busy, chk.warn].filter(Boolean).join(' · ') || 'Available, certificates valid' });
+    }
+  });
+  return slots;
+}
 function personDay(p, d, curJob) {
   const lv = (p.leave || []).find(l => d >= l.from && d <= l.to);
   if (lv) return { cls: 'leave', t: lv.reason };
   const o = S.jobs.filter(x => !closed(x) && onCrew(x, p.id)).find(x => { const w = crewWindow(x); return d >= w.from && d <= w.to; });
-  if (o) return { cls: o.id === curJob ? 'this' : 'job', t: `${o.id} · ${o.field}` };
+  if (o) return { cls: o.id === curJob ? 'this' : 'job', t: `${o.id} · ${slotName(o)}` };
   return { cls: '', t: 'Free' };
 }
 function strip(p, from, n, curJob, win) {
@@ -1020,226 +1175,520 @@ function stripLegend(win) {
   return `<div class="legend" style="padding:10px 0 0">
     ${win ? '<span><i class="sw" style="background:var(--accent)"></i>This job</span>' : ''}
     <span><i class="sw" style="background:var(--info)"></i>${win ? 'Other job' : 'On a job'}</span>
-    <span><i class="sw" style="background:repeating-linear-gradient(135deg, var(--neutral-bg) 0 3px, var(--surface) 3px 6px);outline:1px solid var(--neutral)"></i>Leave / training</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(135deg, var(--neutral-bg) 0 3px, var(--surface) 3px 6px);outline:1px solid var(--neutral)"></i>Leave, training or sick</span>
     <span><i class="sw" style="background:var(--surface-2);outline:1px solid var(--line)"></i>Free</span>
-    ${win ? '<span><i class="sw" style="background:transparent;box-shadow:0 3px 0 -1px var(--ink)"></i>Job window</span>' : ''}
   </div>`;
 }
 function certChips(p, need) {
-  const names = [...new Set(Object.keys(p.certs).concat(need || []))];
-  return names.map(c => {
+  return [...new Set(Object.keys(p.certs).concat(need || []))].map(c => {
     const d = p.certs[c];
     if (!d) return `<span class="flag bad">No ${esc(c)}</span>`;
     const left = diff(TODAY, d), cls = left < 0 ? 'bad' : left <= 30 ? 'warn' : 'ok';
     return `<span class="flag ${cls}" title="${esc(`${c} valid to ${fmtY(d)}`)}">${esc(c)} ${left < 0 ? 'expired' : D(d).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' })}</span>`;
   }).join(' ');
 }
+const slotName = j => { const s = slotById(j.slot); return s ? (s.line === 'Guyana' ? 'Guyana' : `${s.line} · ${s.name}`) : j.field; };
 
-// ---------- readiness of one load-out ----------
-function readiness(lo) {
+// ---------- evaluate every stage of a load-out ----------
+function evalLo(lo) {
   ensureLo(lo);
-  const j = job(lo.job);
-  // 1. owned assets
-  const assetRows = lo.assets.map(id => {
-    const a = asset(id), r = a ? checkAsset(a, lo.date, j.end, lo.id) : { block: 'Unknown asset' }, ov = lo.overrides && lo.overrides[id];
-    let st = 'ok', note = 'Available for the whole job';
-    if (r.conflict) { st = 'issue'; note = r.conflict; }
-    else if (r.block) { st = ov ? 'warn' : 'issue'; note = r.block + (ov ? ` · Admin override: ${ov}` : ''); }
-    else if (r.warn) { st = 'warn'; note = r.warn; }
-    return { id, a, st, note };
-  });
-  const mainMissing = j.mainAsset && !loadoutsOf(j.id).some(l => l.assets.includes(j.mainAsset)) ? j.mainAsset : null;
-  const nI = assetRows.filter(r => r.st === 'issue').length, nW = assetRows.filter(r => r.st === 'warn').length;
-  // 2. personnel
-  const slots = [];
-  (REQUIRED_CREW[j.loc] || []).forEach(([role, n]) => {
-    for (let i = 0; i < n; i++) {
-      const pid = (j.crew[role] || [])[i] || null, p = pid ? person(pid) : null, chk = p ? checkPerson(p, j) : null;
-      const st = !p ? 'issue' : chk.busy || chk.block ? 'issue' : chk.warn ? 'warn' : 'ok';
-      slots.push({ role, i, p, chk, st, note: !p ? 'Not assigned' : [chk.block, chk.busy, chk.warn].filter(Boolean).join(' · ') || 'Available, certificates valid' });
+  const j = job(lo.job), rq = lo.request, items = loItems(lo);
+  const out = {};
+  // 1. request
+  const miss = [];
+  if (!rq.items.length) miss.push('no equipment requested');
+  if (!rq.poc) miss.push('point of contact missing');
+  out.request = { state: miss.length ? 'issue' : 'ok', msg: miss.length ? miss.join(' · ') : `${plural(rq.items.length, 'equipment line')} · POC ${rq.poc}` };
+  // 2. load-out list: requested lines covered, no clashes
+  const checkItem = it => {
+    if (it.kind === 'rental') {
+      if (it.cert && it.cert < lo.date) return { st: 'issue', note: `Cert expired ${fmtY(it.cert)}` };
+      return { st: 'ok', note: `Rental · ${it.r.vendor}${it.r.ref ? ' · ' + it.r.ref : ''} · ${it.r.status}` };
     }
-  });
-  // 3. checklist
-  const done = lo.checklist.filter(c => c.done).length, total = lo.checklist.length;
-  // 4. rental equipment
-  const rRows = lo.rentals.map(x => {
-    let st = 'ok', note = '';
-    if (x.cert && x.cert < lo.date) { st = 'issue'; note = `Cert expired ${fmtY(x.cert)}`; }
-    else if (x.status !== 'Received') { st = 'warn'; note = x.status === 'Requested' ? 'Not confirmed by vendor yet' : 'Not received at base yet'; }
-    else if (x.cert && x.cert < j.end) { st = 'warn'; note = `Cert expires ${fmt(x.cert)}, before job end`; }
-    return { x, st, note };
-  });
-  const received = lo.rentals.filter(x => x.status === 'Received').length;
-  return {
-    j,
-    assets: { state: worst(assetRows.map(r => r.st).concat(mainMissing || !assetRows.length ? ['issue'] : [])), rows: assetRows, mainMissing,
-      msg: !assetRows.length ? 'No assets yet' : `${assetRows.length} assets${nI ? ` · ${nI} blocked` : ''}${nW ? ` · ${nW} warning${nW > 1 ? 's' : ''}` : ''}${mainMissing ? ' · main asset missing' : ''}` },
-    crew: { state: worst(slots.map(s => s.st)), slots, msg: `${slots.filter(s => s.p).length} of ${slots.length} roles filled${slots.some(s => s.p && s.st === 'issue') ? ' · conflicts' : ''}` },
-    checklist: { state: done === total ? 'ok' : 'issue', done, total, msg: `${done} of ${total} done` },
-    rentals: { state: worst(rRows.map(r => r.st)), rows: rRows, msg: lo.rentals.length ? `${lo.rentals.length} items · ${received} received` : 'None needed' }
+    const r = it.a ? checkAsset(it.a, lo.date, j.end, lo.id) : { block: 'Unknown asset' }, ov = lo.overrides[it.key];
+    if (r.conflict) return { st: 'issue', note: r.conflict };
+    if (r.block) return ov ? { st: 'warn', note: `${r.block} · override: ${ov}` } : { st: 'issue', note: r.block };
+    if (r.warn) return { st: 'warn', note: r.warn };
+    return { st: 'ok', note: 'Available for the whole job' };
   };
+  const lines = rq.items.map(req => {
+    const alloc = items.filter(it => it.type === req.type).map(it => Object.assign({}, it, checkItem(it)));
+    const have = alloc.length;
+    return { req, alloc, have, st: have < req.qty ? 'issue' : worst(alloc.map(a => a.st)) };
+  });
+  const reqTypes = rq.items.map(x => x.type);
+  const extra = items.filter(it => !reqTypes.includes(it.type)).map(it => Object.assign({}, it, checkItem(it)));
+  const short = lines.filter(l => l.have < l.req.qty).length, clashes = lines.flatMap(l => l.alloc).concat(extra).filter(a => a.st === 'issue').length;
+  out.list = { state: rq.items.length ? worst(lines.map(l => l.st).concat(extra.map(e => e.st))) : 'issue', lines, extra,
+    msg: !rq.items.length ? 'Nothing requested yet' : `${lines.length - short} of ${lines.length} lines covered${clashes ? ` · ${plural(clashes, 'clash')}` : ''}` };
+  // 3. prepare: maintenance, certificates, pre-job checks, signed checklist
+  const prep = items.map(it => {
+    let maint = { st: 'ok', t: 'Serviceable' };
+    if (it.kind === 'asset' && it.a) {
+      if (['In Maintenance', 'Out of Service', 'Retired'].includes(it.a.status)) maint = { st: 'issue', t: it.a.status };
+      else if (it.a.status === 'Returned – Awaiting Inspection') maint = { st: 'issue', t: 'Awaiting inspection' };
+    } else if (it.kind === 'rental' && it.r.status !== 'Received') maint = { st: 'issue', t: `Rental ${it.r.status.toLowerCase()}, not received` };
+    let cert = { st: 'ok', t: it.cert ? `Valid to ${fmtY(it.cert)}` : 'Not certified item' };
+    if (it.cert && it.cert < lo.date) cert = { st: 'issue', t: `Expired ${fmtY(it.cert)}` };
+    else if (it.cert && it.cert < j.end) cert = { st: 'warn', t: `Expires ${fmt(it.cert)}, before job end` };
+    const pj = lo.preJob[it.key];
+    return Object.assign({}, it, { maint, cert, pj, st: worst([maint.st, cert.st, pj ? 'ok' : 'issue']) });
+  });
+  const cDone = lo.checklist.filter(c => c.done).length, cTot = lo.checklist.length, pjDone = prep.filter(x => x.pj).length;
+  out.prepare = { state: !items.length ? 'issue' : worst(prep.map(x => x.st).concat(cDone < cTot || !lo.signoff ? ['issue'] : [])), rows: prep, cDone, cTot,
+    msg: `${pjDone} of ${items.length} pre-job checks · checklist ${cDone}/${cTot}${lo.signoff ? ' signed' : ''}` };
+  // 4. packing list
+  const packed = items.filter(it => lo.packed[it.key]).length;
+  out.packing = { state: items.length && packed === items.length ? 'ok' : 'issue', packed, total: items.length, msg: `${packed} of ${plural(items.length, 'item')} packed` };
+  // 5. mobilization: crew, trucking request, delivery note
+  const crew = crewSlots(j), tr = lo.trucking;
+  out.mobilization = { crew, state: worst(crew.map(c => c.st).concat(!lo.dn || !tr || tr.status !== 'Confirmed' ? ['issue'] : [])),
+    msg: `Trucking ${tr ? tr.status.toLowerCase() : 'not requested'} · DN ${lo.dn ? 'issued' : 'not issued'} · crew ${crew.filter(c => c.p).length}/${crew.length}` };
+  return out;
 }
-function readyDots(lo) {
-  const r = readiness(lo);
-  return `<span class="dots" role="img" aria-label="${esc(STEP_KEYS.map(k => `${STEP_LABEL[k]}: ${r[k].msg}`).join('; '))}">${STEP_KEYS.map(k =>
-    `<i class="dot ${r[k].state}" title="${esc(`${STEP_LABEL[k]}: ${r[k].msg}`)}">${STATE_ICON[r[k].state]}</i>`).join('')}</span>`;
+// Stage chip state for steppers and dots: done, current (its own state) or locked.
+function stageView(lo, e) {
+  const cur = currentStage(lo);
+  return STAGES.map(s => {
+    if (stageDone(lo, s)) return { s, st: 'done', msg: `Done · ${lo.stages[s].by}, ${fmt(lo.stages[s].at)}${lo.stages[s].override ? ' · override' : ''}` };
+    if (s === cur) return { s, st: e[s].state, msg: e[s].msg, cur: true };
+    return { s, st: 'none', msg: `After ${STAGE_LABEL[STAGES[STAGES.indexOf(s) - 1]].toLowerCase()}` };
+  });
 }
+function stageDots(lo) {
+  const v = stageView(lo, evalLo(lo));
+  return `<span class="dots" role="img" aria-label="${esc(v.map(x => `${STAGE_LABEL[x.s]}: ${x.st === 'done' ? 'done' : x.msg}`).join('; '))}">${v.map(x =>
+    `<i class="dot ${x.st === 'done' ? 'ok' : x.st}${x.cur ? ' cur' : ''}" title="${esc(`${STAGE_LABEL[x.s]}: ${x.msg}`)}">${STATE_ICON[x.st]}</i>`).join('')}</span>`;
+}
+const stageLabelOf = lo => (lo.status !== 'Planned' ? lo.status : currentStage(lo) === 'done' ? 'Ready' : STAGE_LABEL[currentStage(lo)]);
 
-// ---------- the preparation page ----------
+// ---------- the load-out page ----------
+const STAGE_RULE = {
+  request: { who: 'plan', btn: 'Submit load-out request' },
+  list: { who: 'plan', btn: 'Confirm load-out list', override: true },
+  prepare: { who: 'yard', btn: 'Sign off preparation', override: true },
+  packing: { who: 'yard', btn: 'Packing list complete' },
+  mobilization: { who: 'yard', btn: 'Mobilize' }
+};
 function viewPrep() {
   const lo = getLo(ui.prepLo);
   if (!lo) return `<div class="panel empty">That load-out no longer exists. <a href="#loadouts">Back to load-outs</a></div>`;
-  const r = readiness(lo), j = r.j, c = j.campaign && camp(j.campaign), pk = lo.package, edit = lo.status === 'Planned';
-  const pkState = pk.status === 'Released' ? 'ok' : pk.status === 'Built' ? 'warn' : 'none';
-  const steps = STEP_KEYS.map(k => [k, r[k].state, r[k].msg]).concat([['pkg', pkState,
-    pk.status === 'Released' ? `Released ${fmt(pk.releasedAt || lo.date)}` : pk.status === 'Built' ? 'Built · not released yet' : 'Not built yet']]);
-  const body = { assets: prepAssets, crew: prepCrew, checklist: prepChecklist, rentals: prepRentals, pkg: prepPackage }[ui.prepStep] || prepAssets;
+  const e = evalLo(lo), j = job(lo.job), c = j.campaign && camp(j.campaign), view = stageView(lo, e), edit = lo.status === 'Planned';
+  const step = STAGES.includes(ui.prepStep) ? ui.prepStep : (currentStage(lo) === 'done' ? 'mobilization' : currentStage(lo));
+  const panel = { request: panelRequest, list: panelList, prepare: panelPrepare, packing: panelPacking, mobilization: panelMobilization }[step](lo, e, edit);
   return `<div class="page-head">
       <div><a href="#loadouts" style="font-size:14px">← Load-outs</a>
-        <h1>Prepare ${esc(lo.id)}</h1>
-        <p><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button> · ${esc(j.client)} · ${esc(j.site)} · ${esc(j.loc)}${c ? ` · ${esc(c.name)}` : ''}<br>
-        Loads ${fmtDay(lo.date)} from ${esc(j.branch)} · ${esc(lo.truck)} · ${esc(lo.trailer)} · ${esc(lo.driver)}</p></div>
-      <div class="row">${pill(lo.status)}<span class="pill ${PILL[pk.status]}">Package: ${esc(pk.status)}</span></div>
+        <h1>${esc(lo.id)}</h1>
+        <p><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button> · ${esc(slotName(j))} · ${esc(j.client)} · ${esc(j.site)} · ${esc(j.loc)}${c ? ` · ${esc(c.name)}` : ''}<br>
+        ${esc(j.serviceType)} · load-out ${fmtDay(lo.date)} · job ${fmt(j.start)} – ${fmt(j.end)} (${plural(diff(j.start, j.end) + 1, 'day')})</p></div>
+      <div class="row">${pill(lo.status)}<span class="pill ${lo.status === 'Planned' ? 'info' : 'good'}">${esc(stageLabelOf(lo))}</span></div>
     </div>
-    ${edit ? '' : `<div class="callout">This load-out is ${esc(lo.status.toLowerCase())}, so its preparation is read-only.</div>`}
-    <ol class="steps" aria-label="Load-out preparation steps">${steps.map(([k, st, msg], i) => `<li>
-      <button class="step" data-act="prepStep" data-v="${k}" aria-current="${ui.prepStep === k ? 'step' : 'false'}">
-        <span class="dot ${st}" aria-hidden="true">${STATE_ICON[st]}</span>
-        <span class="txt"><b>${i + 1}. ${STEP_LABEL[k]}</b><small>${esc(msg)}</small></span></button></li>`).join('')}</ol>
-    <section class="panel prep">${body(lo, r, edit)}</section>`;
+    ${edit ? '' : `<div class="callout">This load-out is ${esc(lo.status.toLowerCase())}; its stages are read-only.</div>`}
+    <ol class="steps" aria-label="Load-out stages">${view.map((x, i) => `<li>
+      <button class="step" data-act="prepStep" data-v="${x.s}" aria-current="${step === x.s ? 'step' : 'false'}">
+        <span class="dot ${x.st === 'done' ? 'ok' : x.st}" aria-hidden="true">${STATE_ICON[x.st]}</span>
+        <span class="txt"><b>${i + 1}. ${STAGE_LABEL[x.s]}</b><small>${esc(x.msg)}</small></span></button></li>`).join('')}</ol>
+    <section class="panel prep">${panel}${stageBar(lo, e, step)}</section>`;
+}
+// The bar under each stage: complete / override / reopen.
+function stageBar(lo, e, s) {
+  if (lo.status !== 'Planned') return '';
+  const rule = STAGE_RULE[s], i = STAGES.indexOf(s), prevOpen = STAGES.slice(0, i).find(x => !stageDone(lo, x));
+  const mine = rule.who === 'plan' ? can.plan() : can.yard();
+  if (stageDone(lo, s)) {
+    const st = lo.stages[s];
+    return `<div class="stagebar ok"><span class="chk ok">✓ ${STAGE_LABEL[s]} done by ${esc(st.by)} on ${fmt(st.at)}${st.override ? ` · Admin override: ${esc(st.override)}` : ''}</span>
+      ${can.plan() ? `<button class="btn sm" data-act="reopenStage" data-id="${esc(lo.id)}" data-v="${s}">Reopen</button>` : ''}</div>`;
+  }
+  if (prevOpen) return `<div class="stagebar"><span class="muted">Complete ${STAGE_LABEL[prevOpen].toLowerCase()} first.</span></div>`;
+  const st = e[s].state;
+  if (!mine) return `<div class="stagebar"><span class="muted">${rule.who === 'plan' ? 'A Planner' : 'The Yard'} completes this stage.</span></div>`;
+  if (st !== 'issue') return `<div class="stagebar"><button class="btn pri" data-act="completeStage" data-id="${esc(lo.id)}" data-v="${s}">${rule.btn}</button>
+    ${st === 'warn' ? '<span class="muted">Warnings will be printed on the documents.</span>' : ''}</div>`;
+  if (rule.override && can.override()) return `<div class="stagebar"><label class="fld" style="flex:1 1 320px">Admin override reason (needed to complete with open issues)
+    <textarea id="stage-reason" placeholder="e.g. Rental unit arrives at the base the evening before load-out"></textarea></label>
+    <button class="btn danger" data-act="completeStage" data-id="${esc(lo.id)}" data-v="${s}" style="align-self:flex-end">${rule.btn} with override</button></div>`;
+  return `<div class="stagebar"><span class="t-bad">Resolve the items marked ✕ to complete this stage.${rule.override ? ' An Admin can override.' : ''}</span></div>`;
 }
 
-function prepAssets(lo, r, edit) {
-  const j = r.j, canEdit = edit && can.plan();
-  const options = canEdit ? S.assets.filter(a => !lo.assets.includes(a.id)).map(a => ({ a, c: checkAsset(a, lo.date, j.end, lo.id) }))
-    .filter(x => !x.c.block && !x.c.conflict).sort((x, y) => (y.a.id === r.assets.mainMissing) - (x.a.id === r.assets.mainMissing)) : [];
-  return `<div class="prep-head"><h2>1. Check availability of assets</h2>
-      <p class="muted">Each asset is checked for double-booking, status and certification from ${fmt(lo.date)} to the job end on ${fmt(j.end)}.</p></div>
-    ${r.assets.mainMissing ? `<div class="callout bad">The job's main asset <span class="mono">${esc(r.assets.mainMissing)}</span> is not on any load-out for this job.</div>` : ''}
-    <div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Asset</th><th>Category</th><th>Cert due</th><th>Check</th>${canEdit ? '<th></th>' : ''}</tr></thead><tbody>
-    ${r.assets.rows.map(x => `<tr><td class="mono" style="font-weight:600">${esc(x.id)}${x.id === j.mainAsset ? ' <span class="pill neutral">Main</span>' : ''}</td>
-      <td>${esc(x.a ? x.a.name : '')}</td><td class="muted">${esc(x.a ? x.a.cat : '')}</td><td class="num">${x.a && x.a.cert ? fmtY(x.a.cert) : '—'}</td>
-      <td><span class="chk ${x.st}">${STATE_ICON[x.st]} ${esc(x.note)}</span></td>
-      ${canEdit ? `<td><button class="btn sm ghost" data-act="loRemoveAsset" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Remove</button></td>` : ''}</tr>`).join('')
-      || `<tr><td colspan="6" class="empty">No assets on this load-out yet.</td></tr>`}
+function panelRequest(lo, e, edit) {
+  const j = job(lo.job), rq = lo.request, ed = edit && can.plan();
+  const dis = ed ? '' : 'disabled';
+  return `<div class="prep-head"><h2>1. Load-out request</h2><p class="muted">What the job needs. A request appears on the lookahead as soon as it is saved.</p></div>
+    <div class="grid2">
+      <label class="fld">Date of load-out<input type="date" data-req="date" data-lo="${esc(lo.id)}" value="${esc(lo.date)}" ${dis}></label>
+      <div class="fld">Duration of job<span class="ro">${fmt(j.start)} – ${fmt(j.end)} · ${plural(diff(j.start, j.end) + 1, 'day')}</span></div>
+      <div class="fld">Type of job<span class="ro">${esc(j.bu)} · ${esc(j.serviceType)}</span></div>
+      <div class="fld">Client / board slot<span class="ro">${esc(j.client)} · ${esc(slotName(j))}</span></div>
+      <label class="fld">Point of contact (POC)<input type="text" data-req="poc" data-lo="${esc(lo.id)}" value="${esc(rq.poc)}" placeholder="Name and role at site" ${dis}></label>
+      <label class="fld">POC phone<input type="text" data-req="pocPhone" data-lo="${esc(lo.id)}" value="${esc(rq.pocPhone)}" placeholder="+1 868 …" ${dis}></label>
+      <label class="fld" style="grid-column:1/-1">Notes<textarea data-req="notes" data-lo="${esc(lo.id)}" placeholder="Rig-up height, crane availability, anything the yard should know" ${dis}>${esc(rq.notes)}</textarea></label>
+    </div>
+    <h3 class="sub">Required equipment</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Equipment</th><th style="width:110px">Qty</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>
+      ${rq.items.map((it, i) => `<tr><td>${ed ? `<select data-reqitem="type" data-i="${i}" data-lo="${esc(lo.id)}" aria-label="Equipment ${i + 1}">${EQUIP_TYPES.map(t => `<option ${t === it.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : esc(it.type)}</td>
+        <td>${ed ? `<input type="number" min="1" value="${it.qty}" data-reqitem="qty" data-i="${i}" data-lo="${esc(lo.id)}" aria-label="Quantity ${i + 1}" style="width:80px">` : it.qty}</td>
+        ${ed ? `<td><button class="btn sm ghost" data-act="reqRemove" data-id="${esc(lo.id)}" data-v="${i}">Remove</button></td>` : ''}</tr>`).join('') || '<tr><td colspan="3" class="empty">No equipment requested yet.</td></tr>'}
     </tbody></table></div>
-    ${options.length ? `<div class="row" style="align-items:flex-end">
-      <label class="fld" style="flex:1 1 300px">Add an available asset<select id="prep-add">${options.map(x =>
-        `<option value="${esc(x.a.id)}">${esc(x.a.id)} · ${esc(x.a.name)}${x.a.id === r.assets.mainMissing ? ' (main asset)' : ''}${x.c.warn ? ' · ' + esc(x.c.warn) : ''}</option>`).join('')}</select></label>
-      <button class="btn" data-act="loAddAsset" data-id="${esc(lo.id)}">Add asset</button></div>` : ''}`;
+    ${ed ? `<div><button class="btn" data-act="reqAdd" data-id="${esc(lo.id)}">+ Add equipment line</button></div>` : ''}`;
 }
 
-function prepCrew(lo, r, edit) {
-  const j = r.j, w = crewWindow(j), need = CERTS_FOR(j.loc), canEdit = edit && can.plan() && !closed(j);
-  const roles = [...new Set((REQUIRED_CREW[j.loc] || []).map(x => x[0]))];
-  const from = addDays(w.from, -2), n = Math.min(Math.max(diff(w.from, w.to) + 6, 14), 28);
-  const option = (s, p) => {
-    const c = checkPerson(p, j), mine = s.p && s.p.id === p.id, taken = !mine && onCrew(j, p.id), bad = c.block || c.busy;
-    const why = taken ? 'already on this crew' : bad ? (c.busy || c.block) : c.warn ? 'available, ' + c.warn : 'available';
-    return `<option value="${esc(p.id)}" ${mine ? 'selected' : ''} ${(taken || bad) && !mine ? 'disabled' : ''}>${esc(p.name)} — ${esc(why)}</option>`;
+function panelList(lo, e, edit) {
+  const j = job(lo.job), ed = edit && can.plan(), L = e.list;
+  const prev = j.campaign ? (() => { const js = jobsOf(j.campaign), i = js.findIndex(x => x.id === j.id); return js[i - 1]; })() : null;
+  const prevIds = prev ? [...new Set(loadoutsOf(prev.id).flatMap(l => l.assets))].filter(id => !lo.assets.includes(id)) : [];
+  const itemRow = a => `<li><span class="mono" style="font-weight:600">${esc(a.kind === 'asset' ? a.key : a.r.ref || 'Rental')}</span><span>${esc(a.name)}</span>
+      ${a.kind === 'rental' ? `<span class="pill ${a.r.source === 'Dynamics SL' ? 'info' : 'neutral'}">${a.r.source === 'Dynamics SL' ? 'Dynamics SL' : 'Manual'}</span>` : ''}
+      <span class="chk ${a.st}">${STATE_ICON[a.st]} ${esc(a.note)}</span>
+      ${ed ? (a.kind === 'asset' ? `<button class="btn sm ghost" data-act="loRemoveAsset" data-id="${esc(lo.id)}" data-v="${esc(a.key)}">Remove</button>`
+        : `<button class="btn sm ghost" data-act="rentalRemove" data-id="${esc(lo.id)}" data-v="${esc(a.key)}">Remove</button>`) : ''}</li>`;
+  const lineBlock = l => {
+    const cands = S.assets.filter(a => a.type === l.req.type && !lo.assets.includes(a.id)).map(a => ({ a, c: checkAsset(a, lo.date, j.end, lo.id) }));
+    const free = cands.filter(x => !x.c.block && !x.c.conflict), notFree = cands.filter(x => x.c.block || x.c.conflict);
+    return `<div class="lol ${l.st}">
+      <div class="lol-head"><span class="dot ${l.st}" aria-hidden="true">${STATE_ICON[l.st]}</span><strong>${esc(l.req.type)}</strong>
+        <span class="muted num">${l.have} of ${l.req.qty}${l.have < l.req.qty ? ` · short ${l.req.qty - l.have}` : ''}</span></div>
+      ${l.alloc.length ? `<ul class="lol-items">${l.alloc.map(itemRow).join('')}</ul>` : ''}
+      ${ed && l.have < l.req.qty ? `<div class="row lol-add">
+        ${free.length ? `<select id="alloc-${esc(l.req.type.replace(/\W/g, ''))}" aria-label="Allocate ${esc(l.req.type)}">${free.map(x => `<option value="${esc(x.a.id)}">${esc(x.a.id)} · ${esc(x.a.name)}${x.c.warn ? ' · ' + esc(x.c.warn) : ''}</option>`).join('')}</select>
+          <button class="btn sm" data-act="allocate" data-id="${esc(lo.id)}" data-v="${esc(l.req.type)}">Allocate</button>` : '<span class="t-bad">None free in the yard.</span>'}
+        <button class="btn sm" data-act="slImport" data-id="${esc(lo.id)}" data-v="${esc(l.req.type)}">Hire from Dynamics SL</button>
+        <button class="btn sm ghost" data-act="rentalManual" data-id="${esc(lo.id)}" data-v="${esc(l.req.type)}">Add rental manually</button></div>` : ''}
+      ${notFree.length && l.have < l.req.qty ? `<p class="clash">Not available: ${notFree.map(x => `<span class="mono">${esc(x.a.id)}</span> ${esc(x.c.conflict || x.c.block)}`).join(' · ')}</p>` : ''}
+    </div>`;
   };
-  return `<div class="prep-head"><h2>2. Check availability of personnel</h2>
-      <p class="muted">Crew is booked for the whole job, ${fmt(w.from)} – ${fmt(w.to)}. ${esc(j.loc)} work needs ${need.join(', ')} valid for the job. People on leave or on another job are greyed out.</p></div>
-    <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Person</th><th>Certificates</th><th>Check</th></tr></thead><tbody>
-    ${r.crew.slots.map(s => `<tr><td>${esc(s.role)}</td>
-      <td>${canEdit ? `<select data-crew-role="${esc(s.role)}" data-crew-idx="${s.i}" aria-label="${esc(s.role)} ${s.i + 1}">
-          <option value="">— Unassigned —</option>${S.personnel.filter(p => p.role === s.role).map(p => option(s, p)).join('')}</select>`
-        : esc(s.p ? s.p.name : 'Unassigned')}</td>
-      <td>${s.p ? certChips(s.p, need) : ''}</td>
-      <td><span class="chk ${s.st}">${STATE_ICON[s.st]} ${esc(s.note)}</span></td></tr>`).join('')}
-    </tbody></table></div>
-    <h3 class="sub">Who's free</h3>
-    <div class="tbl-wrap"><table class="ptable"><thead><tr><th>Name</th><th>Role</th><th style="min-width:320px">${stripHead(from, n)}</th></tr></thead><tbody>
-    ${S.personnel.filter(p => roles.includes(p.role)).map(p => `<tr><td>${esc(p.name)}</td><td class="muted">${esc(p.role)}</td><td>${strip(p, from, n, j.id, w)}</td></tr>`).join('')}
-    </tbody></table></div>
-    ${stripLegend(true)}`;
+  return `<div class="prep-head"><h2>2. Load-out list</h2>
+      <p class="muted">Allocate equipment against the request. Availability and clashes are checked from ${fmt(lo.date)} to ${fmt(j.end)}. Short lines can be hired as rentals or CCUs, imported from Dynamics SL or added by hand.</p></div>
+    ${ed && prevIds.length ? `<div class="callout"><span>Previous job in this campaign, ${esc(prev.id)}, used ${plural(prevIds.length, 'item')} not on this list.</span>
+      <button class="btn sm" data-act="carryOver" data-id="${esc(lo.id)}">Carry over what's free</button></div>` : ''}
+    ${L.lines.map(lineBlock).join('') || '<div class="empty">Nothing requested. Add equipment lines in stage 1.</div>'}
+    ${L.extra.length ? `<div class="lol"><div class="lol-head"><strong>Other items</strong><span class="muted">not on the request</span></div><ul class="lol-items">${L.extra.map(itemRow).join('')}</ul></div>` : ''}
+    ${lo.rentals.length ? `<h3 class="sub">Rentals and CCUs</h3>${rentalTable(lo, edit)}` : ''}`;
 }
-
-function prepChecklist(lo, r, edit) {
-  const pct = r.checklist.total ? Math.round((r.checklist.done / r.checklist.total) * 100) : 0;
-  return `<div class="prep-head"><h2>3. Check completion of checklists</h2>
-      <p class="muted">${esc(r.j.loc)} load-out checklist. The planner ticks Planner items and the yard ticks Yard items. Every item must be done before the package is built.</p></div>
-    <div class="row"><span class="meter" role="img" aria-label="${r.checklist.done} of ${r.checklist.total} done"><i style="width:${pct}%"></i></span><span class="num">${r.checklist.done} of ${r.checklist.total} done</span></div>
-    <ul class="cl">${lo.checklist.map((c, i) => {
-      const mine = c.owner === 'Planner' ? can.plan() : can.yard();
-      return `<li><label class="${c.done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" data-lo="${esc(lo.id)}" ${c.done ? 'checked' : ''} ${edit && mine ? '' : 'disabled'}><span class="t">${esc(c.label)}</span></label>
-        <span class="pill ${c.owner === 'Yard' ? 'warn' : 'info'}">${esc(c.owner)}</span><span class="muted by">${c.done ? `${esc(c.by)} · ${fmt(c.at)}` : ''}</span></li>`;
-    }).join('')}</ul>`;
-}
-
-function prepRentals(lo, r, edit) {
+function rentalTable(lo, edit) {
   const canPlan = edit && can.plan(), canYard = edit && can.yard();
-  return `<div class="prep-head row spread" style="align-items:flex-start">
-      <div><h2>4. Rental equipment</h2><p class="muted">Third-party equipment hired for this load-out. It is not in the asset register: it is tracked here and off-hired after the job.</p></div>
-      ${canPlan ? `<div class="row"><button class="btn" data-act="slImport" data-id="${esc(lo.id)}">Import from Dynamics SL</button><button class="btn" data-act="rentalManual" data-id="${esc(lo.id)}">+ Add manually</button></div>` : ''}</div>
-    ${lo.rentals.length ? `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Source</th><th>Qty</th><th>On hire</th><th>Off hire</th><th>Cert due</th><th>Status</th><th>Check</th><th></th></tr></thead><tbody>
-    ${r.rentals.rows.map(({ x, st, note }) => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td>
+  return `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Source</th><th>Qty</th><th>Hire</th><th>Cert due</th><th>Status</th><th></th></tr></thead><tbody>
+    ${lo.rentals.map(x => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td>
       <td>${x.source === 'Dynamics SL' ? '<span class="pill info">Dynamics SL</span>' : '<span class="pill neutral">Manual</span>'}${x.ref ? ` <span class="mono">${esc(x.ref)}</span>` : ''}</td>
-      <td class="num">${x.qty}</td><td class="num">${fmt(x.onHire)}</td><td class="num">${fmt(x.offHire)}</td><td class="num">${x.cert ? fmtY(x.cert) : '—'}</td>
-      <td>${pill(x.status)}</td><td>${note ? `<span class="chk ${st}">${STATE_ICON[st]} ${esc(note)}</span>` : '<span class="chk ok">✓ Ready</span>'}</td>
+      <td class="num">${x.qty}</td><td class="num">${fmt(x.onHire)} – ${fmt(x.offHire)}</td><td class="num">${x.cert ? fmtY(x.cert) : '—'}</td><td>${pill(x.status)}</td>
       <td><div class="row" style="flex-wrap:nowrap">
         ${x.status === 'Requested' && canPlan ? `<button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Mark confirmed</button>` : ''}
-        ${x.status === 'Confirmed' && canYard ? `<button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Mark received</button>` : ''}
-        ${canPlan ? `<button class="btn sm ghost" data-act="rentalRemove" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Remove</button>` : ''}</div></td></tr>`).join('')}
-    </tbody></table></div>` : '<div class="empty">No rental equipment on this load-out. Import a rental PO from Dynamics SL or add an item by hand.</div>'}`;
+        ${x.status === 'Confirmed' && canYard ? `<button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.id)}">Mark received</button>` : ''}</div></td></tr>`).join('')}
+  </tbody></table></div>`;
 }
 
-function prepPackage(lo, r, edit) {
-  const pk = lo.package, canPlan = edit && can.plan();
-  const gaps = STEP_KEYS.filter(k => r[k].state === 'issue'), warns = STEP_KEYS.filter(k => r[k].state === 'warn');
-  let actions = '';
-  if (canPlan && pk.status === 'Draft') {
-    if (!gaps.length) actions = `<button class="btn pri" data-act="buildPkg" data-id="${esc(lo.id)}">Build load-out package</button>${warns.length ? '<span class="muted">Warnings are printed on the package.</span>' : ''}`;
-    else if (can.override()) actions = `<label class="fld" style="flex:1 1 320px">Admin override reason (needed to build with gaps)<textarea id="pkg-reason" placeholder="e.g. Second operator confirmed by phone; name to be added before sail-away"></textarea></label>
-      <button class="btn danger" data-act="buildPkg" data-id="${esc(lo.id)}" style="align-self:flex-end">Build with override</button>`;
-    else actions = `<span class="t-bad">Fix ${gaps.map(k => STEP_LABEL[k].toLowerCase()).join(', ')} before building the package. An Admin can override.</span>`;
-  } else if (canPlan && pk.status === 'Built') {
-    actions = `<button class="btn pri" data-act="releasePkg" data-id="${esc(lo.id)}">Release to Yard</button><button class="btn" data-act="reopenPkg" data-id="${esc(lo.id)}">Reopen as draft</button>`;
-  } else if (pk.status === 'Released') {
-    actions = `<span class="chk ok">✓ Released to the Yard${pk.releasedAt ? ' on ' + fmt(pk.releasedAt) : ''}. The Yard can now confirm the load.</span>`;
+function panelPrepare(lo, e, edit) {
+  const P = e.prepare, yard = edit && can.yard();
+  return `<div class="prep-head"><h2>3. Prepare</h2><p class="muted">Maintenance, pre-job checks and certifications for every item, then the checklist. The checklist must be completed and signed before moving to the packing list.</p></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Maintenance</th><th>Certification</th><th>Pre-job check</th></tr></thead><tbody>
+    ${P.rows.map(x => `<tr><td><span class="mono" style="font-weight:600">${esc(x.kind === 'asset' ? x.key : x.r.ref || 'Rental')}</span> ${esc(x.name)}${x.kind === 'rental' ? ' <span class="pill neutral">Rental</span>' : ''}</td>
+      <td><span class="chk ${x.maint.st}">${STATE_ICON[x.maint.st]} ${esc(x.maint.t)}</span>
+        ${yard && x.kind === 'asset' && x.a && x.a.status === 'Returned – Awaiting Inspection' ? `<span class="row" style="margin-top:4px"><button class="btn sm" data-act="inspect" data-id="${esc(x.key)}" data-v="pass">Pass inspection</button><button class="btn sm danger" data-act="inspect" data-id="${esc(x.key)}" data-v="fail">Fail</button></span>` : ''}
+        ${yard && x.kind === 'rental' && x.r.status === 'Confirmed' ? `<span class="row" style="margin-top:4px"><button class="btn sm" data-act="rentalNext" data-id="${esc(lo.id)}" data-v="${esc(x.key)}">Mark received</button></span>` : ''}</td>
+      <td><span class="chk ${x.cert.st}">${STATE_ICON[x.cert.st]} ${esc(x.cert.t)}</span></td>
+      <td><label class="tick"><input type="checkbox" data-prejob="${esc(x.key)}" data-lo="${esc(lo.id)}" ${x.pj ? 'checked' : ''} ${yard ? '' : 'disabled'}>
+        <span class="muted">${x.pj ? `${esc(x.pj.by)} · ${fmt(x.pj.at)}` : 'Not checked'}</span></label></td></tr>`).join('') || '<tr><td colspan="4" class="empty">No items allocated yet.</td></tr>'}
+    </tbody></table></div>
+    <h3 class="sub">Checklist</h3>
+    <div class="row"><span class="meter" role="img" aria-label="${P.cDone} of ${P.cTot} done"><i style="width:${P.cTot ? (P.cDone / P.cTot) * 100 : 0}%"></i></span><span class="num">${P.cDone} of ${P.cTot} done</span></div>
+    <ul class="cl">${lo.checklist.map((c, i) => {
+      const mine = c.owner === 'Planner' ? can.plan() : can.yard();
+      return `<li><label class="${c.done ? 'done' : ''}"><input type="checkbox" data-chk="${i}" data-lo="${esc(lo.id)}" ${c.done ? 'checked' : ''} ${edit && mine && !lo.signoff ? '' : 'disabled'}><span class="t">${esc(c.label)}</span></label>
+        <span class="pill ${c.owner === 'Yard' ? 'warn' : 'info'}">${esc(c.owner)}</span><span class="muted by">${c.done ? `${esc(c.by)} · ${fmt(c.at)}` : ''}</span></li>`;
+    }).join('')}</ul>
+    <div class="row">${lo.signoff ? `<span class="chk ok">✓ Checklist signed by ${esc(lo.signoff.by)} on ${fmt(lo.signoff.at)}</span>${edit && can.yard() ? ` <button class="btn sm ghost" data-act="unsign" data-id="${esc(lo.id)}">Withdraw signature</button>` : ''}`
+      : yard ? `<button class="btn" data-act="signChecklist" data-id="${esc(lo.id)}" ${P.cDone === P.cTot ? '' : 'disabled'}>Sign checklist as ${esc(userName())}</button>${P.cDone < P.cTot ? '<span class="muted">Every item must be ticked first.</span>' : ''}`
+      : '<span class="muted">The Yard signs the checklist once every item is ticked.</span>'}</div>`;
+}
+
+function docHead(lo, title, no, sub) {
+  const logo = ($('.logo-plate img') || {}).src || '';
+  return `<header class="pkg-head">${logo ? `<img src="${logo}" alt="Tucker Energy Services">` : ''}<div><h3>${title} ${esc(no)}</h3><p>${sub}</p></div></header>`;
+}
+function docKV(lo) {
+  const j = job(lo.job), rq = lo.request, kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<dl class="pkg-kv">${kv('Load-out', `<span class="mono">${esc(lo.id)}</span>`)}${kv('Job ticket', `<span class="mono">${esc(j.id)}</span>`)}
+    ${kv('Client', esc(j.client))}${kv('Board slot', esc(slotName(j)))}${kv('Field / well', `${esc(j.field)} · ${esc(j.well)}`)}${kv('Location', esc(j.loc))}
+    ${kv('Service', `${esc(j.bu)} · ${esc(j.serviceType)}`)}${kv('Engineer / supervisor', esc(j.supervisor))}${kv('Load-out date', fmtDay(lo.date))}
+    ${kv('Job dates', `${fmt(j.start)} – ${fmt(j.end)}`)}${kv('Site POC', `${esc(rq.poc || '—')}${rq.pocPhone ? ' · ' + esc(rq.pocPhone) : ''}`)}${kv('Base', esc(j.branch))}</dl>`;
+}
+function panelPacking(lo, e, edit) {
+  const items = loItems(lo), yard = edit && can.yard(), P = e.packing;
+  return `<div class="prep-head"><h2>4. Packing list</h2><p class="muted">Tick each item as it is packed and loaded. When every item is complete, the load is ready to mobilize.</p></div>
+    <div class="row"><span class="meter" role="img" aria-label="${P.packed} of ${P.total} packed"><i style="width:${P.total ? (P.packed / P.total) * 100 : 0}%"></i></span><span class="num">${P.packed} of ${P.total} packed</span>
+      ${yard && P.packed < P.total ? `<button class="btn sm" data-act="packAll" data-id="${esc(lo.id)}">Tick all as packed</button>` : ''}</div>
+    <article class="pkg" aria-label="Packing list">
+      ${docHead(lo, 'Packing list', 'PL-' + lo.id.slice(3), `${P.packed === P.total && P.total ? 'Complete' : 'In progress'} · prepared ${lo.stages.prepare ? fmtY(lo.stages.prepare.at) + ' by ' + esc(lo.stages.prepare.by) : '—'}`)}
+      ${docKV(lo)}
+      <div class="tbl-wrap"><table><thead><tr><th>Packed</th><th>Tag / ref</th><th>Description</th><th>Type</th><th>Cert due</th><th>Packed by</th></tr></thead><tbody>
+      ${items.map(it => { const pk = lo.packed[it.key]; return `<tr>
+        <td><input type="checkbox" class="pk" data-pack="${esc(it.key)}" data-lo="${esc(lo.id)}" ${pk ? 'checked' : ''} ${yard ? '' : 'disabled'} aria-label="Packed ${esc(it.name)}"></td>
+        <td class="mono">${esc(it.kind === 'asset' ? it.key : it.r.ref || it.key)}</td><td>${esc(it.name)}${it.kind === 'rental' ? ' (rental)' : ''}</td><td>${esc(it.type)}</td>
+        <td>${it.cert ? fmtY(it.cert) : '—'}</td><td class="muted">${pk ? `${esc(pk.by)}, ${fmt(pk.at)}` : ''}</td></tr>`; }).join('')}</tbody></table></div>
+      <div class="pkg-sign">${['Packed by (Yard)', 'Checked by (Yard)'].map(t => `<div><span class="ln"></span>${t}<br>Name, signature, date</div>`).join('')}</div>
+    </article>
+    ${!inFrame ? '<div><button class="btn" data-act="printPkg">Print packing list</button></div>' : ''}`;
+}
+
+const HAULIERS = ['Tucker fleet', 'Ramlal Transport', 'Caribbean Haulage'];
+function defaultTruck(lo) {
+  const j = job(lo.job);
+  return { haulier: HAULIERS[0], vehicle: 'Boom truck', pickup: lo.date, time: '06:00', from: `${j.branch} base`,
+    to: j.loc === 'Offshore' ? `Point Lisas supply base, for ${slotName(j)}` : `${j.field} ${j.well} well site`, loads: 1, weight: '', driver: '', status: 'Draft' };
+}
+const VEHICLES = ['Flatbed', 'Boom truck', 'Lowboy', 'Pickup'];
+function panelMobilization(lo, e, edit) {
+  const j = job(lo.job), M = e.mobilization, canPlan = edit && can.plan(), yard = edit && can.yard();
+  const tr = lo.trucking || defaultTruck(lo);
+  const trEd = canPlan && tr.status === 'Draft', dis = trEd ? '' : 'disabled', f = (k, v) => `data-truck="${k}" data-lo="${esc(lo.id)}" ${dis} value="${esc(v)}"`;
+  const need = CERTS_FOR(j.loc);
+  return `<div class="prep-head"><h2>5. Mobilization</h2><p class="muted">Crew from the Crew board, the trucking request and the delivery note. The Yard mobilizes once the truck is confirmed and the delivery note is issued.</p></div>
+    <h3 class="sub">Crew <a href="#crew" style="font-size:13px;font-weight:500">Open Crew board</a></h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Person</th><th>Certificates</th><th>Check</th></tr></thead><tbody>
+    ${M.crew.map(s => `<tr><td>${esc(s.role)}</td>
+      <td>${canPlan ? `<select data-crew-role="${esc(s.role)}" data-crew-idx="${s.i}" data-job="${esc(j.id)}" aria-label="${esc(s.role)} ${s.i + 1}"><option value="">— Unassigned —</option>${S.personnel.filter(p => p.role === s.role).map(p => {
+        const c = checkPerson(p, j), mine = s.p && s.p.id === p.id, taken = !mine && onCrew(j, p.id), bad = c.block || c.busy;
+        return `<option value="${esc(p.id)}" ${mine ? 'selected' : ''} ${(taken || bad) && !mine ? 'disabled' : ''}>${esc(p.name)} — ${esc(taken ? 'already on this crew' : bad ? (c.busy || c.block) : c.warn ? 'available, ' + c.warn : 'available')}</option>`;
+      }).join('')}</select>` : esc(s.p ? s.p.name : 'Unassigned')}</td>
+      <td>${s.p ? certChips(s.p, need) : ''}</td><td><span class="chk ${s.st}">${STATE_ICON[s.st]} ${esc(s.note)}</span></td></tr>`).join('')}
+    </tbody></table></div>
+    <h3 class="sub">Trucking request ${pill(tr.status)}</h3>
+    <div class="grid2">
+      <label class="fld">Haulier<select ${f('haulier', tr.haulier)}>${HAULIERS.map(h => `<option ${h === tr.haulier ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></label>
+      <label class="fld">Vehicle<select ${f('vehicle', tr.vehicle)}>${VEHICLES.map(h => `<option ${h === tr.vehicle ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></label>
+      <label class="fld">Pickup date<input type="date" ${f('pickup', tr.pickup)}></label>
+      <label class="fld">Pickup time<input type="text" ${f('time', tr.time)} placeholder="06:00"></label>
+      <label class="fld">From<input type="text" ${f('from', tr.from)}></label>
+      <label class="fld">To<input type="text" ${f('to', tr.to)}></label>
+      <label class="fld">Loads<input type="number" min="1" ${f('loads', tr.loads)}></label>
+      <label class="fld">Estimated weight (t)<input type="number" min="0" step="0.5" ${f('weight', tr.weight)}></label>
+      <label class="fld">Driver<input type="text" ${f('driver', tr.driver || '')} placeholder="Assigned by the haulier"></label>
+    </div>
+    <div class="row">
+      ${tr.status === 'Draft' && canPlan ? `<button class="btn" data-act="truckSubmit" data-id="${esc(lo.id)}">Submit trucking request</button>` : ''}
+      ${tr.status === 'Submitted' && yard ? `<button class="btn" data-act="truckConfirm" data-id="${esc(lo.id)}">Confirm truck booked</button>` : ''}
+      ${tr.status !== 'Draft' && canPlan ? `<button class="btn ghost" data-act="truckEdit" data-id="${esc(lo.id)}">Edit request</button>` : ''}
+      ${tr.status === 'Submitted' && !yard ? '<span class="muted">Waiting for the Yard to confirm the truck.</span>' : ''}
+    </div>
+    <h3 class="sub">Delivery note</h3>
+    <div class="row">${lo.dn ? `<span class="chk ok">✓ ${esc(lo.dn.no)} issued by ${esc(lo.dn.by)} on ${fmt(lo.dn.at)}</span>`
+      : canPlan ? `<button class="btn" data-act="issueDN" data-id="${esc(lo.id)}">Issue delivery note</button>` : '<span class="muted">A Planner issues the delivery note.</span>'}
+      ${!inFrame ? '<button class="btn" data-act="printPkg">Print delivery note</button>' : ''}</div>
+    <article class="pkg" aria-label="Delivery note">
+      ${lo.dn ? '' : '<div class="pkg-draft">Draft · not issued</div>'}
+      ${docHead(lo, 'Delivery note', lo.dn ? lo.dn.no : 'DN-' + lo.id.slice(3), lo.dn ? `Issued ${fmtY(lo.dn.at)} by ${esc(lo.dn.by)}` : 'Draft')}
+      ${docKV(lo)}
+      <dl class="pkg-kv"><div><dt>Haulier / vehicle</dt><dd>${esc(tr.haulier)} · ${esc(tr.vehicle)}</dd></div><div><dt>Pickup</dt><dd>${fmtDay(tr.pickup)} ${esc(tr.time)}</dd></div>
+        <div><dt>From</dt><dd>${esc(tr.from)}</dd></div><div><dt>To</dt><dd>${esc(tr.to)}</dd></div></dl>
+      <h4>Items (${loItems(lo).length})</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Tag / ref</th><th>Description</th><th>Qty</th><th>Received</th></tr></thead><tbody>
+      ${loItems(lo).map(it => `<tr><td class="mono">${esc(it.kind === 'asset' ? it.key : it.r.ref || it.key)}</td><td>${esc(it.name)}${it.kind === 'rental' ? ' (rental, ' + esc(it.r.vendor) + ')' : ''}</td><td>${it.kind === 'rental' ? it.r.qty : 1}</td><td><span class="box"></span></td></tr>`).join('')}</tbody></table></div>
+      <h4>Crew travelling</h4><p style="margin:0">${M.crew.filter(c => c.p).map(c => `${esc(c.p.name)} (${esc(c.role)})`).join(' · ') || '—'}</p>
+      <div class="pkg-sign">${['Dispatched by (Yard)', 'Driver', 'Received by (site / vessel)'].map(t => `<div><span class="ln"></span>${t}<br>Name, signature, date</div>`).join('')}</div>
+    </article>`;
+}
+
+// ---------- lookahead (demand auto-populates from requests) ----------
+const STAGE_CLS = { none: 'st-none', request: 'st-request', list: 'st-list', prepare: 'st-prepare', packing: 'st-packing', mobilization: 'st-mob', out: 'st-out', done: 'st-done' };
+function jobStage(j) {
+  if (closed(j)) return 'done';
+  const los = loadoutsOf(j.id);
+  if (!los.length) return 'none';
+  if (los.some(l => l.status !== 'Planned')) return 'out';
+  const c = currentStage(ensureLo(los[0]));
+  return c === 'done' ? 'mobilization' : c;
+}
+const JOB_STAGE_LABEL = { none: 'Needs load-out request', request: 'Load-out request', list: 'Load-out list', prepare: 'Prepare', packing: 'Packing list', mobilization: 'Mobilization', out: 'Mobilized / on job', done: 'Completed' };
+function viewLookahead() {
+  const start = addDays(TODAY, -((D(TODAY).getUTCDay() + 6) % 7) - 7), N = 42, end = addDays(start, N - 1);
+  const pos = (a, b) => { const s = maxD(a, start), e = minD(b, end); return s > e ? null : `left:${(diff(start, s) / N) * 100}%;width:${((diff(s, e) + 1) / N) * 100}%`; };
+  const weeks = []; for (let i = 0; i < N; i += 7) weeks.push(addDays(start, i));
+  const now = `left:calc(150px + (100% - 150px) * ${(diff(start, TODAY) + 0.5) / N})`;
+  const groups = [['E-Line', 'line-el'], ['Slickline', 'line-sl'], ['Guyana', 'line-gy']];
+  const rows = groups.map(([line, cls]) => `<div class="la-group ${cls}">${line}</div>` + SLOTS.filter(s => s && s.line === line).map(s => {
+    const js = S.jobs.filter(j => j.slot === s.id && j.status !== 'Cancelled');
+    const bars = js.map(j => {
+      const p = pos(j.start, j.end); if (!p) return '';
+      const st = jobStage(j);
+      const los = loadoutsOf(j.id).filter(l => l.date >= start && l.date <= end);
+      return `<button class="la-bar ${STAGE_CLS[st]} ${isOverdue(j) ? 'late' : ''}" style="${p}" data-act="openJob" data-id="${esc(j.id)}"
+        title="${esc(`${j.id} · ${j.client} · ${j.site} · ${fmt(j.start)} – ${fmt(j.end)} · ${JOB_STAGE_LABEL[st]}${isOverdue(j) ? ' · overdue' : ''}`)}">${esc(j.id.slice(-5))} ${esc(j.well)}</button>`
+        + los.map(l => `<span class="la-lo" style="left:${((diff(start, l.date) + 0.5) / N) * 100}%" title="${esc(`${l.id} load-out ${fmtDay(l.date)} · ${stageLabelOf(l)}`)}"></span>`).join('');
+    }).join('');
+    return `<div class="la-row"><div class="la-name">${esc(s.name)}</div><div class="la-track">${bars}</div></div>`;
+  }).join('')).join('');
+  const needs = S.jobs.filter(j => !closed(j) && !loadoutsOf(j.id).length && j.start <= addDays(TODAY, 21)).sort((a, b) => a.start.localeCompare(b.start));
+  return `<div class="page-head">
+      <div><h1>Lookahead</h1><p>Six weeks of jobs by board slot. Load-out requests fill this in; colours show how far each load-out has got.</p></div>
+      ${can.plan() ? '<button class="btn pri" data-act="newLo">+ Load-out request</button>' : ''}
+    </div>
+    <section class="panel la">
+      <div class="la-row la-head"><div class="la-name"></div><div class="la-track">${weeks.map(w => `<span style="left:${(diff(start, w) / N) * 100}%">${fmt(w)}</span>`).join('')}</div></div>
+      <div class="la-body"><div class="la-now" style="${now}" title="Today, ${fmtDay(TODAY)}"></div>${rows}</div>
+      <div class="legend" style="padding:12px 14px">${['none', 'request', 'list', 'prepare', 'packing', 'mobilization', 'out'].map(k => `<span><i class="sw ${STAGE_CLS[k]}"></i>${JOB_STAGE_LABEL[k]}</span>`).join('')}
+        <span><i class="sw" style="background:transparent;outline:2px solid var(--bad);outline-offset:-2px"></i>Overdue</span><span><i class="sw la-lo-key"></i>Load-out date</span></div>
+    </section>
+    ${needs.length ? `<section class="panel"><h2 class="section-title">Jobs in the next three weeks without a load-out request</h2><div class="tbl-wrap"><table>
+      <thead><tr><th>Ticket</th><th>Slot</th><th>Client</th><th>Well</th><th>Starts</th><th></th></tr></thead><tbody>
+      ${needs.map(j => `<tr><td><button class="linkbtn mono" data-act="openJob" data-id="${esc(j.id)}">${esc(j.id)}</button></td><td>${esc(slotName(j))}</td><td>${esc(j.client)}</td><td class="mono">${esc(j.well)}</td><td class="num">${fmtDay(j.start)}</td>
+        <td>${can.plan() ? `<button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}</td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
+}
+
+// ---------- allocation boards (equipment and crew) ----------
+// The job a slot is working on now, or its next one.
+function boardJob(slotId) {
+  const js = S.jobs.filter(j => j.slot === slotId && !closed(j)).sort((a, b) => a.start.localeCompare(b.start));
+  const i = js.findIndex(j => j.status === 'Active Job' || j.end >= TODAY);
+  return i < 0 ? { cur: null, next: null } : { cur: js[i], next: js[i + 1] || null };
+}
+const openLos = j => loadoutsOf(j.id).filter(l => l.status !== 'Returned');
+function boardShell(title, sub, cellFn, side) {
+  const grid = line => `<div class="bd-grid">${SLOTS.filter((s, i) => (line === 'E-Line' ? i < 9 : i >= 9 && i < 18)).map(s => s ? cellFn(s) : '<div class="bd-cell empty" aria-hidden="true"></div>').join('')}</div>`;
+  return `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div></div>
+    ${ui.sel ? `<div class="callout"><span>Moving <strong>${esc(selLabel())}</strong>. Pick where it goes with a <strong>Move here</strong> button, or drag it.</span><button class="btn sm" data-act="cancelSel">Cancel</button></div>` : ''}
+    <div class="bd">
+      <section class="bd-col"><h2 class="bd-band line-el">E-LINE</h2>${grid('E-Line')}</section>
+      <section class="bd-col"><h2 class="bd-band line-sl">SLICKLINE</h2>${grid('Slickline')}</section>
+      <section class="bd-side">${side}</section>
+    </div>`;
+}
+function selLabel() {
+  if (!ui.sel) return '';
+  const [k, id] = ui.sel.split('~');
+  return k === 'asset' ? `${id} ${asset(id) ? asset(id).name : ''}` : (person(id) || {}).name || id;
+}
+const dropBtn = zone => (ui.sel ? `<button class="btn sm drop-here" data-act="dropHere" data-drop="${esc(zone)}">Move here</button>` : '');
+function chipAsset(a, from, locked) {
+  const key = `asset~${a.id}~${from}`, cf = a.cert && a.cert < addDays(TODAY, 30);
+  return locked ? `<span class="chip-a locked" title="${esc(`${a.id} · ${a.name} · ${a.status}`)}"><span class="mono">${esc(a.id)}</span> ${esc(a.type)}</span>`
+    : `<button class="chip-a ${ui.sel === key ? 'sel' : ''}" draggable="true" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${a.id} · ${a.name}${a.cert ? ' · cert ' + fmtY(a.cert) : ''}`)}">
+      <span class="mono">${esc(a.id)}</span> ${esc(a.type)}${cf ? ' <span class="flag warn">cert</span>' : ''}</button>`;
+}
+function viewEquipBoard() {
+  const cell = s => {
+    const { cur, next } = boardJob(s.id), zone = `slot:${s.id}`;
+    let body = '<p class="bd-idle">Idle</p>';
+    if (cur) {
+      const los = openLos(cur);
+      const chips = los.flatMap(l => l.assets.map(id => asset(id) && chipAsset(asset(id), zone, l.status !== 'Planned'))).filter(Boolean).join('')
+        + los.flatMap(l => l.rentals.map(r => `<span class="chip-a rental" title="${esc(`${r.desc} · ${r.vendor} · ${r.status}`)}">${esc(r.type || r.desc)} <span class="flag ok">rental</span></span>`)).join('');
+      body = `<button class="bd-job" data-act="openJob" data-id="${esc(cur.id)}"><span class="mono">${esc(cur.id.slice(-5))}</span> ${esc(cur.well)}<span>${fmt(cur.start)} – ${fmt(cur.end)}</span></button>
+        <span class="bd-stage ${STAGE_CLS[jobStage(cur)]}${isOverdue(cur) ? ' late' : ''}">${isOverdue(cur) ? 'Overdue return' : JOB_STAGE_LABEL[jobStage(cur)]}</span>
+        <div class="bd-chips">${chips || '<span class="muted" style="font-size:12px">No equipment allocated</span>'}</div>
+        ${next ? `<p class="bd-next">Next: <button class="linkbtn mono" data-act="openJob" data-id="${esc(next.id)}">${esc(next.id.slice(-5))}</button> ${fmt(next.start)}</p>` : ''}`;
+    }
+    return `<div class="bd-cell ${s.line === 'E-Line' ? 'line-el' : 'line-sl'}" data-drop="${esc(zone)}"><h3>${esc(s.name)}</h3>${body}${cur ? dropBtn(zone) : ''}</div>`;
+  };
+  const gy = S.jobs.filter(j => j.slot === 'GY' && !closed(j)).sort((a, b) => a.start.localeCompare(b.start));
+  const avail = S.assets.filter(a => a.status === 'Available' && !S.loadouts.some(l => l.status !== 'Returned' && l.assets.includes(a.id)));
+  const byCat = [...new Set(avail.map(a => a.cat))].sort();
+  const side = `<h2 class="bd-band line-gy">GUYANA | Job Workflow</h2>
+    <div class="bd-cell line-gy" data-drop="slot:GY">${gy.map(j => { const lo = loadoutsOf(j.id)[0]; return `<div class="gy-job">
+      <button class="bd-job" data-act="openJob" data-id="${esc(j.id)}"><span class="mono">${esc(j.id.slice(-5))}</span> ${esc(j.well)}<span>${fmt(j.start)} – ${fmt(j.end)}</span></button>
+      ${lo ? `<a href="#prep-${esc(lo.id)}" class="row" style="gap:6px;text-decoration:none">${stageDots(lo)}<span style="font-size:12px">${esc(stageLabelOf(lo))}</span></a>`
+        : `<span class="bd-stage st-none">Needs load-out request</span>${can.plan() ? ` <button class="btn sm" data-act="newLo" data-job="${esc(j.id)}">Create request</button>` : ''}`}
+      <div class="bd-chips">${lo ? lo.assets.map(id => chipAsset(asset(id), 'slot:GY', lo.status !== 'Planned')).join('') : ''}</div></div>`; }).join('') || '<p class="bd-idle">No Guyana jobs</p>'}
+      ${gy.length ? dropBtn('slot:GY') : ''}</div>
+    <h2 class="bd-band line-av">Available Assets</h2>
+    <div class="bd-cell line-av pool" data-drop="pool:avail">${byCat.map(c => `<h4>${esc(c)}</h4><div class="bd-chips">${avail.filter(a => a.cat === c).map(a => chipAsset(a, 'pool:avail', false)).join('')}</div>`).join('') || '<p class="bd-idle">Nothing free</p>'}
+      ${dropBtn('pool:avail')}</div>
+    <p class="muted" style="font-size:12px;margin:0">${S.assets.filter(a => ['In Maintenance', 'Out of Service', 'Returned – Awaiting Inspection'].includes(a.status)).length} assets in maintenance, awaiting inspection or out of service are not shown. See <a href="#board">Asset status</a>.</p>`;
+  return boardShell('Equipment Allocation Board', 'Drag equipment between the yard and a rig or kit, or tap an item and then Move here. Moving an item into a slot allocates it to that slot\'s next load-out, with the same availability and clash checks.', cell, side);
+}
+function chipPerson(p, from, note) {
+  const key = `person~${p.id}~${from}`, short = { 'E-Line Engineer': 'Eng', 'Slickline Supervisor': 'Sup', 'Operator': 'Op' }[p.role] || p.role;
+  const bad = Object.values(p.certs).some(d => d < TODAY);
+  return `<button class="chip-p r-${short.toLowerCase()} ${ui.sel === key ? 'sel' : ''}" draggable="true" data-drag="${esc(key)}" data-act="pick" data-v="${esc(key)}" title="${esc(`${p.name} · ${p.role} · ${p.branch}${note ? ' · ' + note : ''}`)}">
+    <b>${esc(short)}</b> ${esc(p.name)}${bad ? ' <span class="flag bad">cert</span>' : ''}${note ? ` <span class="muted">${esc(note)}</span>` : ''}</button>`;
+}
+function viewCrewBoard() {
+  const cell = s => {
+    const { cur } = boardJob(s.id), zone = `slot:${s.id}`;
+    let body = '<p class="bd-idle">Idle</p>';
+    if (cur) {
+      const slots = crewSlots(cur), missing = slots.filter(x => !x.p);
+      body = `<button class="bd-job" data-act="openJob" data-id="${esc(cur.id)}"><span class="mono">${esc(cur.id.slice(-5))}</span> ${esc(cur.well)}<span>${fmt(cur.start)} – ${fmt(cur.end)}</span></button>
+        <div class="bd-chips">${slots.filter(x => x.p).map(x => chipPerson(x.p, zone, x.st === 'issue' ? '✕' : '')).join('')}</div>
+        ${missing.length ? `<p class="t-bad" style="font-size:12px;margin:0">Needs ${missing.map(m => m.role).join(', ')}</p>` : ''}`;
+    }
+    return `<div class="bd-cell ${s.line === 'E-Line' ? 'line-el' : 'line-sl'}" data-drop="${esc(zone)}"><h3>${esc(s.name)}</h3>${body}${cur ? dropBtn(zone) : ''}</div>`;
+  };
+  const boardJobs = SLOTS.filter(Boolean).map(s => boardJob(s.id).cur).filter(Boolean);
+  const gy = S.jobs.filter(j => j.slot === 'GY' && !closed(j));
+  const onLeave = p => (p.leave || []).find(l => TODAY >= l.from && TODAY <= l.to);
+  const assigned = p => boardJobs.concat(gy).some(j => onCrew(j, p.id));
+  const shop = S.personnel.filter(p => !onLeave(p) && !assigned(p)), leave = S.personnel.filter(p => onLeave(p));
+  const side = `<h2 class="bd-band line-gy">GUYANA | Job Workflow</h2>
+    <div class="bd-cell line-gy" data-drop="slot:GY">${gy.map(j => `<div class="gy-job"><button class="bd-job" data-act="openJob" data-id="${esc(j.id)}"><span class="mono">${esc(j.id.slice(-5))}</span> ${esc(j.well)}<span>${fmt(j.start)} – ${fmt(j.end)}</span></button>
+      <div class="bd-chips">${crewSlots(j).filter(x => x.p).map(x => chipPerson(x.p, 'slot:GY', '')).join('')}</div></div>`).join('') || '<p class="bd-idle">No Guyana jobs</p>'}${gy.length ? dropBtn('slot:GY') : ''}</div>
+    <h2 class="bd-band line-av">Shop</h2>
+    <div class="bd-cell line-av pool" data-drop="pool:shop"><div class="bd-chips">${shop.map(p => chipPerson(p, 'pool:shop', '')).join('') || '<p class="bd-idle">Everyone is assigned</p>'}</div>${dropBtn('pool:shop')}</div>
+    <h2 class="bd-band line-lv">Leave</h2>
+    <div class="bd-cell line-lv pool" data-drop="pool:leave"><div class="bd-chips">${leave.map(p => { const l = onLeave(p); return chipPerson(p, 'pool:leave', `${l.reason} to ${fmt(l.to)}`); }).join('') || '<p class="bd-idle">Nobody on leave today</p>'}</div>${dropBtn('pool:leave')}</div>`;
+  return boardShell('Crew Assignment', `Crew for each slot's current or next job, as of ${fmtDay(TODAY)}. Drag people between slots, Shop and Leave, or tap a name and then Move here. Moves are checked for leave, clashes and BOSIET/H2S/medicals.`, cell, side);
+}
+// Apply a drag or tap move on either board.
+function performDrop(drag, zone) {
+  if (!drag || !zone) return;
+  const [kind, id, from] = drag.split('~');
+  if (from === zone) return;
+  const slotJob = z => (z.startsWith('slot:') ? (z === 'slot:GY' ? S.jobs.filter(j => j.slot === 'GY' && !closed(j)).sort((a, b) => a.start.localeCompare(b.start))[0] : boardJob(z.slice(5)).cur) : null);
+  if (kind === 'asset') {
+    const a = asset(id), srcJob = slotJob(from), dstJob = slotJob(zone);
+    const srcLo = srcJob ? openLos(srcJob).find(l => l.assets.includes(id)) : null;
+    if (srcLo && srcLo.status !== 'Planned') { toast(`${id} is out on ${srcJob.id}; check it back in before moving it.`); return; }
+    if (zone === 'pool:avail') {
+      if (!srcLo) return;
+      srcLo.assets = srcLo.assets.filter(x => x !== id); releaseAssets([id]);
+      commit(`${id} returned to Available assets.` + reopenFrom(srcLo, 'list')); return;
+    }
+    if (!dstJob) { toast('That slot has no upcoming job.'); return; }
+    const lo = openLos(dstJob).find(l => l.status === 'Planned');
+    if (!lo) { toast(`${dstJob.id} has no open load-out. Create a load-out request first.`); formLoadout(dstJob.id); return; }
+    if (lo.assets.includes(id)) return;
+    if (srcLo) srcLo.assets = srcLo.assets.filter(x => x !== id);
+    const c = checkAsset(a, lo.date, dstJob.end, lo.id);
+    if (c.conflict || c.block) { if (srcLo) srcLo.assets.push(id); toast(`${id} can't go to ${slotName(dstJob)}: ${c.conflict || c.block}.`); render(); return; }
+    lo.assets.push(id); if (a.status === 'Available') a.status = 'Reserved';
+    const note = (srcLo ? reopenFrom(srcLo, 'list') : '') + reopenFrom(lo, 'list');
+    commit(`${id} allocated to ${lo.id} (${slotName(dstJob)}).${c.warn ? ' Warning: ' + c.warn + '.' : ''}${note}`); return;
   }
-  if (!inFrame) actions += ' <button class="btn" data-act="printPkg">Print package</button>';
-  return `<div class="prep-head"><h2>5. Build load-out package</h2><p class="muted">Everything the yard, the driver or vessel and the site need, in one document.</p></div>
-    <ul class="ready">${STEP_KEYS.map(k => `<li><span class="dot ${r[k].state}" aria-hidden="true">${STATE_ICON[r[k].state]}</span>
-      <button class="linkbtn" data-act="prepStep" data-v="${k}">${STEP_LABEL[k]}</button><span class="muted">${esc(r[k].msg)}</span></li>`).join('')}</ul>
-    <div class="row" style="align-items:flex-end">${actions}</div>
-    ${packageDoc(lo, r)}`;
+  const p = person(id), srcJob = slotJob(from), dstJob = slotJob(zone);
+  const unassign = j => { if (!j) return; Object.keys(j.crew).forEach(r => { j.crew[r] = (j.crew[r] || []).map(x => (x === id ? null : x)); }); };
+  if (from === 'pool:leave') { p.leave = (p.leave || []).filter(l => !(TODAY >= l.from && TODAY <= l.to)); }
+  if (zone === 'pool:shop') { unassign(srcJob); commit(`${p.name} is back in the Shop.`); return; }
+  if (zone === 'pool:leave') { formLeave(p, srcJob); return; }
+  if (!dstJob) { toast('That slot has no upcoming job.'); render(); return; }
+  const backup = JSON.stringify(srcJob ? srcJob.crew : {});
+  unassign(srcJob);
+  const c = checkPerson(p, dstJob);
+  if (c.block || c.busy) { if (srcJob) srcJob.crew = JSON.parse(backup); toast(`${p.name} can't go to ${slotName(dstJob)}: ${c.block || c.busy}.`); render(); return; }
+  const need = (REQUIRED_CREW[dstJob.bu] || []).find(r => r[0] === p.role);
+  const arr = dstJob.crew[p.role] || (dstJob.crew[p.role] = []);
+  if (!arr.includes(id)) { const k = arr.findIndex((x, i) => !x && i < (need ? need[1] : 0)); if (k >= 0) arr[k] = id; else arr.push(id); }
+  commit(`${p.name} assigned to ${dstJob.id} (${slotName(dstJob)}).${c.warn ? ' Warning: ' + c.warn + '.' : ''}`);
 }
-
-function packageDoc(lo, r) {
-  const j = r.j, pk = lo.package, logo = ($('.logo-plate img') || {}).src || '';
-  const kv = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  return `<article class="pkg" aria-label="Load-out package">
-    ${pk.status === 'Draft' ? '<div class="pkg-draft">Draft · not yet built</div>' : ''}
-    <header class="pkg-head">${logo ? `<img src="${logo}" alt="Tucker Energy Services">` : ''}
-      <div><h3>Load-out package PKG-${esc(lo.id.slice(3))}</h3>
-      <p>${pk.status === 'Draft' ? 'Draft' : `Built ${fmtY(pk.builtAt)} by ${esc(pk.builtBy)}`}${pk.status === 'Released' && pk.releasedAt ? ` · Released ${fmtY(pk.releasedAt)}` : ''}</p></div></header>
-    <dl class="pkg-kv">
-      ${kv('Load-out', `<span class="mono">${esc(lo.id)}</span>`)}${kv('Job ticket', `<span class="mono">${esc(j.id)}</span>`)}
-      ${kv('Customer', esc(j.client))}${kv('Field / well', `${esc(j.field)} · ${esc(j.well)}`)}
-      ${kv('Location', esc(j.loc))}${kv('Branch office', esc(j.branch))}
-      ${kv('Service', `${esc(j.serviceType)} · ${esc(j.desc)}`)}${kv('Service engineer', esc(j.supervisor))}
-      ${kv('Load date', fmtDay(lo.date))}${kv('Job dates', `${fmt(j.start)} – ${fmt(j.end)}`)}
-      ${kv('Truck / vessel', `${esc(lo.truck)} · ${esc(lo.trailer)}`)}${kv('Driver / master', esc(lo.driver))}
-    </dl>
-    <h4>Crew</h4>
-    <div class="tbl-wrap"><table><thead><tr><th>Role</th><th>Name</th><th>Certificates valid to</th></tr></thead><tbody>
-    ${r.crew.slots.map(s => `<tr><td>${esc(s.role)}</td><td>${s.p ? esc(s.p.name) : '<span class="t-bad">Not assigned</span>'}</td>
-      <td>${s.p ? CERTS_FOR(j.loc).map(c => `${esc(c)} ${s.p.certs[c] ? fmtY(s.p.certs[c]) : '—'}`).join(' · ') : ''}</td></tr>`).join('')}</tbody></table></div>
-    <h4>Owned equipment (${lo.assets.length})</h4>
-    <div class="tbl-wrap"><table><thead><tr><th>Tag</th><th>Description</th><th>Cert due</th><th>Notes</th><th>Out</th><th>Back</th></tr></thead><tbody>
-    ${r.assets.rows.map(x => `<tr><td class="mono">${esc(x.id)}${x.id === j.mainAsset ? ' (main)' : ''}</td><td>${esc(x.a ? x.a.name : '')}</td>
-      <td>${x.a && x.a.cert ? fmtY(x.a.cert) : '—'}</td><td>${x.st === 'ok' ? '' : esc(x.note)}</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>`).join('')}</tbody></table></div>
-    <h4>Rental equipment (${lo.rentals.length})</h4>
-    ${lo.rentals.length ? `<div class="tbl-wrap"><table><thead><tr><th>Item</th><th>Vendor</th><th>Ref</th><th>Qty</th><th>Hire</th><th>Cert due</th><th>Out</th><th>Back</th></tr></thead><tbody>
-    ${lo.rentals.map(x => `<tr><td>${esc(x.desc)}</td><td>${esc(x.vendor)}</td><td class="mono">${esc(x.ref || '—')}</td><td>${x.qty}</td>
-      <td>${fmt(x.onHire)} – ${fmt(x.offHire)}</td><td>${x.cert ? fmtY(x.cert) : '—'}</td><td><span class="box"></span></td><td><span class="box"></span></td></tr>`).join('')}</tbody></table></div>` : '<p style="margin:0">None.</p>'}
-    <h4>Checklist</h4>
-    <ul class="pkg-cl">${lo.checklist.map(c => `<li>${c.done ? '✓' : '○'} ${esc(c.label)}${c.done ? ` <span>(${esc(c.by)}, ${fmt(c.at)})</span>` : ''}</li>`).join('')}</ul>
-    ${pk.override ? `<p class="pkg-ovr">Built with Admin override by ${esc(pk.builtBy)}: ${esc(pk.override)}</p>` : ''}
-    <div class="pkg-sign">${['Prepared by (Planner)', 'Loaded by (Yard)', 'Checked by (Yard)', 'Received by (site / vessel)'].map(t =>
-      `<div><span class="ln"></span>${t}<br>Name, signature, date</div>`).join('')}</div>
-  </article>`;
+function formLeave(p, srcJob) {
+  openModal(`<h2 id="m-title">Leave for ${esc(p.name)}</h2>
+    <form id="f" class="grid2" novalidate>
+      <label class="fld">Type<select id="lv-reason"><option>Vacation</option><option>Sick leave</option><option>Training</option><option>Offshore days off</option><option>Absent</option></select></label>
+      <span></span>
+      <label class="fld">From<input type="date" id="lv-from" value="${TODAY}"></label>
+      <label class="fld">To<input type="date" id="lv-to" value="${addDays(TODAY, 6)}"></label>
+      <p class="err" id="lv-err" style="grid-column:1/-1"></p>
+      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Save leave</button></div>
+    </form>`, () => {
+    $('#f').addEventListener('submit', e => {
+      e.preventDefault();
+      const from = $('#lv-from').value, to = $('#lv-to').value;
+      if (!from || !to || to < from) { $('#lv-err').textContent = 'The end date must be on or after the start date.'; return; }
+      p.leave = (p.leave || []).concat([{ from, to, reason: $('#lv-reason').value }]);
+      let note = '';
+      if (srcJob) { const w = crewWindow(srcJob); if (overlaps(from, to, w.from, w.to)) { Object.keys(srcJob.crew).forEach(r => { srcJob.crew[r] = srcJob.crew[r].map(x => (x === p.id ? null : x)); }); note = ` Removed from ${srcJob.id}.`; } }
+      closeModal(); ui.sel = null;
+      commit(`${p.name}: leave saved ${fmt(from)} – ${fmt(to)}.${note}`);
+    });
+  });
 }
 
 // ---------- personnel overview ----------
@@ -1248,32 +1697,31 @@ function viewPersonnel() {
   const list = S.personnel.filter(p => ui.pRole === 'all' || p.role === ui.pRole);
   const n = 21, from = TODAY;
   const next = p => {
-    const a = S.jobs.filter(o => !closed(o) && onCrew(o, p.id)).map(o => ({ o, w: crewWindow(o) })).filter(x => x.w.to >= TODAY)
-      .sort((x, y) => x.w.from.localeCompare(y.w.from))[0];
-    return a ? `<button class="linkbtn mono" data-act="openJob" data-id="${esc(a.o.id)}">${esc(a.o.id)}</button> <span class="muted">${esc(a.o.field)} · ${fmt(a.w.from)} – ${fmt(a.w.to)}</span>` : '<span class="muted">Not assigned</span>';
+    const a = S.jobs.filter(o => !closed(o) && onCrew(o, p.id)).map(o => ({ o, w: crewWindow(o) })).filter(x => x.w.to >= TODAY).sort((x, y) => x.w.from.localeCompare(y.w.from))[0];
+    return a ? `<button class="linkbtn mono" data-act="openJob" data-id="${esc(a.o.id)}">${esc(a.o.id)}</button> <span class="muted">${esc(slotName(a.o))} · ${fmt(a.w.from)} – ${fmt(a.w.to)}</span>` : '<span class="muted">Shop</span>';
   };
   return `<div class="page-head">
-      <div><h1>Personnel</h1><p>Crew availability for the next three weeks and certificate status. Assign crew in a load-out's Personnel step.</p></div>
+      <div><h1>Personnel</h1><p>Availability for the next three weeks and certificate status. Assign crew on the <a href="#crew">Crew board</a> or in a load-out's mobilization stage.</p></div>
       <select id="f-prole" aria-label="Filter by role"><option value="all">All roles</option>${roles.map(r => `<option ${ui.pRole === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>
     </div>
     <section class="panel" style="padding-bottom:12px"><div class="tbl-wrap"><table class="ptable">
-      <thead><tr><th>Name</th><th>Role</th><th>Branch</th><th>Certificates</th><th style="min-width:320px">${stripHead(from, n)}</th><th>Next assignment</th></tr></thead>
+      <thead><tr><th>Name</th><th>Role</th><th>Base</th><th>Certificates</th><th style="min-width:320px">${stripHead(from, n)}</th><th>Next assignment</th></tr></thead>
       <tbody>${list.map(p => `<tr><td style="font-weight:600">${esc(p.name)}</td><td>${esc(p.role)}</td><td class="muted">${esc(p.branch)}</td>
         <td><span class="row" style="gap:4px">${certChips(p)}</span></td><td>${strip(p, from, n, null, null)}</td><td>${next(p)}</td></tr>`).join('')}</tbody>
     </table></div><div style="padding:0 14px">${stripLegend(false)}</div></section>`;
 }
 
 // ---------- rental forms ----------
-function formSLImport(lo) {
+function formSLImport(lo, type) {
   const j = job(lo.job);
-  const open = S.slPOs.filter(p => !p.linkedTo).sort((a, b) => (b.job === j.id) - (a.job === j.id));
-  openModal(`<h2 id="m-title">Import rental POs from Dynamics SL</h2>
-    <p class="muted" style="margin:0">Open rental purchase orders not yet linked to a load-out. This demo uses a sample SL extract; the live app would read Dynamics SL directly or from a scheduled export.</p>
+  const open = S.slPOs.filter(p => !p.linkedTo).sort((a, b) => ((b.type === type) - (a.type === type)) || ((b.job === j.id) - (a.job === j.id)));
+  openModal(`<h2 id="m-title">Hire from Dynamics SL</h2>
+    <p class="muted" style="margin:0">Open rental POs not yet linked to a load-out${type ? `; ${esc(type)} first` : ''}. Demo data: the live app would read Dynamics SL directly or from a scheduled export.</p>
     <form id="f" novalidate style="display:flex;flex-direction:column;gap:12px">
-      <div class="pick">${open.map(p => `<label class="pick-row"><input type="checkbox" data-po="${esc(p.po)}">
+      <div class="pick">${open.map(p => `<label class="pick-row"><input type="checkbox" data-po="${esc(p.po)}" ${type && p.type === type && p.job === j.id ? 'checked' : ''}>
         <span class="nm"><span><span class="mono" style="font-weight:600">${esc(p.po)}</span> ${esc(p.desc)} × ${p.qty}</span>
-        <span class="note muted">${esc(p.vendor)} · ${p.job ? (p.job === j.id ? '<strong>For this job</strong>' : 'For ' + esc(p.job)) : 'No job reference'}${p.cert ? ' · cert ' + fmtY(p.cert) : ''}</span></span></label>`).join('')
-        || '<div class="empty">No open rental POs in Dynamics SL.</div>'}</div>
+        <span class="note muted">${esc(p.type)} · ${esc(p.vendor)} · ${p.job ? (p.job === j.id ? '<strong>raised for this job</strong>' : 'for ' + esc(p.job)) : 'no job reference'}${p.cert ? ' · cert ' + fmtY(p.cert) : ''}</span></span></label>`).join('')
+        || '<div class="empty">No open rental POs in Dynamics SL. Add the rental manually instead.</div>'}</div>
       <p class="err" id="sl-err"></p>
       <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Add selected</button></div>
     </form>`, () => {
@@ -1284,25 +1732,26 @@ function formSLImport(lo) {
       picked.forEach(po => {
         const p = S.slPOs.find(x => x.po === po);
         p.linkedTo = lo.id;
-        lo.rentals.push({ id: nextRentalId(), desc: p.desc, vendor: p.vendor, source: 'Dynamics SL', ref: p.po, qty: p.qty, onHire: addDays(lo.date, -1), offHire: addDays(j.end, 2), cert: p.cert, status: 'Confirmed' });
+        lo.rentals.push({ id: nextRentalId(), desc: p.desc, type: p.type, vendor: p.vendor, source: 'Dynamics SL', ref: p.po, qty: p.qty, onHire: addDays(lo.date, -1), offHire: addDays(j.end, 2), cert: p.cert, status: 'Confirmed' });
       });
       closeModal();
-      commit(`${picked.length} rental item${picked.length > 1 ? 's' : ''} imported from Dynamics SL.` + backToDraft([lo]));
+      commit(`${plural(picked.length, 'rental')} added from Dynamics SL.` + reopenFrom(lo, 'list'));
     });
   });
 }
-function formRental(lo) {
+function formRental(lo, type) {
   const j = job(lo.job);
-  openModal(`<h2 id="m-title">Add rental equipment</h2>
+  openModal(`<h2 id="m-title">Add rental or CCU manually</h2>
     <form id="f" class="grid2" novalidate>
-      <label class="fld" style="grid-column:1/-1">Item<input type="text" id="r-desc" placeholder="e.g. Chiksan swivel joints 2&quot; 15K"></label>
+      <label class="fld" style="grid-column:1/-1">Item<input type="text" id="r-desc" placeholder="e.g. Offshore cargo basket 6 m (DNV 2.7-1)"></label>
+      <label class="fld">Equipment type<select id="r-type">${EQUIP_TYPES.map(t => `<option ${t === type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
       <label class="fld">Vendor<input type="text" id="r-vendor" placeholder="Rental company"></label>
       <label class="fld">Quantity<input type="number" id="r-qty" min="1" value="1"></label>
       <label class="fld">Reference (quote, PO or ticket)<input type="text" id="r-ref" placeholder="Optional"></label>
       <label class="fld">Status<select id="r-status"><option>Requested</option><option>Confirmed</option><option>Received</option></select></label>
+      <label class="fld">Certificate due (if any)<input type="date" id="r-cert"></label>
       <label class="fld">On hire<input type="date" id="r-on" value="${addDays(lo.date, -1)}"></label>
       <label class="fld">Off hire<input type="date" id="r-off" value="${addDays(j.end, 2)}"></label>
-      <label class="fld">Certificate due (if any)<input type="date" id="r-cert"></label>
       <p class="err" id="r-err" style="grid-column:1/-1"></p>
       <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Add item</button></div>
     </form>`, () => {
@@ -1313,9 +1762,9 @@ function formRental(lo) {
       if (!v('#r-vendor')) { err.textContent = 'Enter the vendor.'; return; }
       if (!(qty >= 1)) { err.textContent = 'Quantity must be at least 1.'; return; }
       if (!v('#r-on') || !v('#r-off') || v('#r-off') < v('#r-on')) { err.textContent = 'The off-hire date must be on or after the on-hire date.'; return; }
-      lo.rentals.push({ id: nextRentalId(), desc: v('#r-desc'), vendor: v('#r-vendor'), source: 'Manual', ref: v('#r-ref'), qty, onHire: v('#r-on'), offHire: v('#r-off'), cert: v('#r-cert') || null, status: v('#r-status') });
+      lo.rentals.push({ id: nextRentalId(), desc: v('#r-desc'), type: v('#r-type'), vendor: v('#r-vendor'), source: 'Manual', ref: v('#r-ref'), qty, onHire: v('#r-on'), offHire: v('#r-off'), cert: v('#r-cert') || null, status: v('#r-status') });
       closeModal();
-      commit('Rental item added.' + backToDraft([lo]));
+      commit('Rental added.' + reopenFrom(lo, 'list'));
     });
   });
 }
@@ -1342,14 +1791,10 @@ function renderDrawer() {
   }
   const loCards = los.map(l => ensureLo(l) && `<div class="lo-card">
       <div class="row spread"><span class="row"><span class="mono" style="font-weight:600">${esc(l.id)}</span>${pill(l.status)}</span><span class="muted num">${fmtDay(l.date)}</span></div>
-      <div class="muted"><span class="mono">${esc(l.truck)} · ${esc(l.trailer)}</span> · ${esc(l.driver)}</div>
-      <ul>${l.assets.map(id => { const a = asset(id); const chk = a ? checkAsset(a, l.date, j.end, l.id) : {}; return `<li><span class="mono" style="font-weight:600">${esc(id)}</span><span>${esc(a ? a.name : '')}</span>
-        ${l.overrides && l.overrides[id] ? `<span class="t-bad">Admin override: ${esc(l.overrides[id])}</span>` : ''}
-        ${l.status === 'Planned' && chk.warn ? `<span class="t-warn">${esc(chk.warn)}</span>` : ''}</li>`; }).join('')}</ul>
-      <div class="row">
-        ${l.status === 'Planned' ? `<a class="btn sm" href="#prep-${esc(l.id)}">Prepare load-out</a>${readyDots(l)}<span class="pill ${PILL[l.package.status]}">Package: ${esc(l.package.status)}</span>` : ''}
-        ${NEXT_STEP[l.status] && can.yard() && !closed(j) && (l.status !== 'Planned' || l.package.status === 'Released') ? `<button class="btn sm pri" data-act="advance" data-id="${esc(l.id)}">${NEXT_STEP[l.status]}</button>` : ''}
-        ${l.status === 'Planned' && l.package.status !== 'Released' && can.yard() ? '<span class="muted" style="font-size:12px">Loading opens once the package is released.</span>' : ''}
+      <div class="muted">${esc(stageLabelOf(l))} · ${plural(l.assets.length + l.rentals.length, 'item')}${l.status !== 'Planned' ? ` · ${esc(l.truck)} · ${esc(l.driver)}` : ''}</div>
+      <ul>${l.assets.map(id => { const a = asset(id); return `<li><span class="mono" style="font-weight:600">${esc(id)}</span><span>${esc(a ? a.name : '')}</span></li>`; }).join('')}${l.rentals.map(r => `<li><span class="mono" style="font-weight:600">${esc(r.ref || 'Rental')}</span><span>${esc(r.desc)} (rental)</span></li>`).join('')}</ul>
+      <div class="row"><a class="btn sm" href="#prep-${esc(l.id)}">Open load-out</a>${stageDots(l)}
+        ${l.status !== 'Planned' && NEXT_STEP[l.status] && can.yard() && !closed(j) ? `<button class="btn sm pri" data-act="advance" data-id="${esc(l.id)}">${NEXT_STEP[l.status]}</button>` : ''}
         ${l.status === 'Planned' && can.plan() ? `<button class="btn sm danger" data-act="removeLo" data-id="${esc(l.id)}">Remove</button>` : ''}
       </div>
     </div>`).join('');
@@ -1366,7 +1811,7 @@ function renderDrawer() {
           <dt>Customer</dt><dd>${esc(j.client)}</dd>
           <dt>Field / well</dt><dd>${esc(j.field)} · <span class="mono">${esc(j.well)}</span></dd>
           <dt>Location</dt><dd>${esc(j.loc)}</dd>
-          <dt>Business unit</dt><dd>${esc(j.bu)}</dd>
+          <dt>Service line</dt><dd>${esc(slotName(j))}</dd>
           <dt>Description</dt><dd>${esc(j.desc)}</dd>
           <dt>Service type</dt><dd>${esc(j.serviceType)}</dd>
           <dt>Branch office</dt><dd>${esc(j.branch)}</dd>
@@ -1424,8 +1869,7 @@ function formCampaign() {
 }
 
 function nextJobId() { const n = S.jobs.reduce((m, j) => Math.max(m, parseInt(j.id.replace(/\D/g, ''), 10) || 0), 0) + 1; return 'JTKT' + String(n).padStart(8, '0'); }
-const BUSINESS_UNITS = ['Cementing', 'Well Testing', 'Wireline', 'Coiled Tubing'];
-const SERVICE_TYPES = ['Cement Casing', 'Cement Services', 'Cement Plug', 'Bulk Cement Delivery'];
+const SERVICE_TYPES = ['Cased-hole logging', 'Production logging', 'Perforating', 'Plug setting', 'Slickline services', 'Gauge run', 'Gas-lift valve change'];
 function formJob(campId) {
   const lastOf = cid => { const js = cid ? jobsOf(cid) : []; return js[js.length - 1] || null; };
   const prev = lastOf(campId), c = campId && camp(campId);
@@ -1436,18 +1880,18 @@ function formJob(campId) {
       <label class="fld">Ticket (SPIRA Title)<input type="text" id="j-id" class="mono" value="${nextJobId()}"></label>
       <label class="fld">Campaign<select id="j-camp"><option value="">None (standalone job)</option>${S.campaigns.map(x => `<option value="${esc(x.id)}" ${x.id === campId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
       <label class="fld">Customer<select id="j-client">${opts(S.clients, c && c.client)}</select></label>
-      <label class="fld">Business unit<select id="j-bu">${opts(BUSINESS_UNITS, prev ? prev.bu : 'Cementing')}</select></label>
+      <label class="fld">Board slot<select id="j-slot">${SLOTS.filter(Boolean).map(x => `<option value="${esc(x.id)}" ${prev && prev.slot === x.id ? 'selected' : ''}>${esc(x.line === 'Guyana' ? 'Guyana' : x.line + ' · ' + x.name)}</option>`).join('')}</select></label>
       <label class="fld">Field<input type="text" id="j-field" value="${esc(prev ? prev.field : '')}" placeholder="e.g. East Soldado"></label>
       <label class="fld">Well<input type="text" id="j-well" placeholder="e.g. S-934-X-FU"></label>
       <label class="fld">Location<select id="j-loc">${opts(['Land', 'Offshore'], prev ? prev.loc : 'Land')}</select></label>
       <label class="fld">Branch office<select id="j-branch">${opts(S.branches, prev ? prev.branch : S.branches[0])}</select></label>
       <label class="fld">Job description<input type="text" id="j-desc" placeholder="e.g. Completions"></label>
-      <label class="fld">Service type<select id="j-stype">${opts(SERVICE_TYPES, prev ? prev.serviceType : 'Cement Services')}</select></label>
+      <label class="fld">Service type<select id="j-stype">${opts(SERVICE_TYPES, prev ? prev.serviceType : 'Cased-hole logging')}</select></label>
       <label class="fld">Schedule start<input type="date" id="j-start" value="${start}"></label>
       <label class="fld">Schedule end<input type="date" id="j-end" value="${addDays(start, 10)}"></label>
       <label class="fld">Service engineer<input type="text" id="j-sup" value="${esc(prev ? prev.supervisor : '')}" placeholder="Name"></label>
       <label class="fld">Sales person<input type="text" id="j-sales" value="${esc(prev ? prev.sales : '')}" placeholder="Name"></label>
-      <label class="fld" style="grid-column:1/-1">Main asset<select id="j-main"><option value="">Not set</option>${S.assets.filter(a => a.cat === 'Cementing Units' && a.status !== 'Retired').map(a => `<option value="${esc(a.id)}" ${prev && prev.mainAsset === a.id ? 'selected' : ''}>${esc(a.id)} · ${esc(a.name)}</option>`).join('')}</select></label>
+      <label class="fld" style="grid-column:1/-1">Main asset<select id="j-main"><option value="">Not set</option>${S.assets.filter(a => ['E-Line Units', 'Slickline Units'].includes(a.cat) && a.status !== 'Retired').map(a => `<option value="${esc(a.id)}" ${prev && prev.mainAsset === a.id ? 'selected' : ''}>${esc(a.id)} · ${esc(a.name)}</option>`).join('')}</select></label>
       <p class="err" id="j-err" style="grid-column:1/-1"></p>
       <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Create job</button></div>
     </form>`, () => {
@@ -1457,7 +1901,7 @@ function formJob(campId) {
       const p = lastOf($('#j-camp').value);
       if (p) {   // next job in a campaign: start after the previous one and copy its field, branch and crew
         const s = addDays(p.end, 2); $('#j-start').value = s; $('#j-end').value = addDays(s, 10);
-        $('#j-field').value = p.field; $('#j-loc').value = p.loc; $('#j-branch').value = p.branch; $('#j-bu').value = p.bu;
+        $('#j-field').value = p.field; $('#j-loc').value = p.loc; $('#j-branch').value = p.branch; $('#j-slot').value = p.slot;
         $('#j-stype').value = p.serviceType; $('#j-sup').value = p.supervisor; $('#j-sales').value = p.sales; $('#j-main').value = p.mainAsset || '';
       }
     });
@@ -1470,7 +1914,7 @@ function formJob(campId) {
       if (job(id)) { err.textContent = `${id} already exists.`; return; }
       if (!field || !well) { err.textContent = 'Enter the field and the well.'; return; }
       if (!s || !en || en < s) { err.textContent = 'The schedule end must be on or after the schedule start.'; return; }
-      S.jobs.push({ id, campaign: v('#j-camp') || null, client: $('#j-client').value, bu: v('#j-bu'), field, well, site: `${field} · ${well}`,
+      S.jobs.push({ id, campaign: v('#j-camp') || null, client: $('#j-client').value, slot: v('#j-slot'), bu: slotById(v('#j-slot')).line === 'Guyana' ? 'Slickline' : slotById(v('#j-slot')).line, crew: {}, field, well, site: `${field} · ${well}`,
         loc: v('#j-loc'), desc: v('#j-desc') || '—', serviceType: v('#j-stype'), branch: v('#j-branch'), sales: v('#j-sales') || '—',
         supervisor: v('#j-sup') || '—', mainAsset: v('#j-main') || null, start: s, end: en, actStart: null, actEnd: null, status: 'Scheduled' });
       ui.month = monthStart(s);
@@ -1481,94 +1925,70 @@ function formJob(campId) {
   });
 }
 
+// Typical kit by service line, used to pre-fill a new request.
+function defaultRequest(j) {
+  const off = j.loc === 'Offshore';
+  const el = [[off ? 'E-Line unit (offshore skid)' : 'E-Line truck', 1], ['Lubricator 4-1/16" 10K', 1], ['Wireline valve (BOP)', 1], ['Grease injection head', 1], ['CCL/GR toolstring', 1], ['Generator', 1]];
+  const sl = [[off ? 'Slickline unit (offshore skid)' : 'Slickline truck', 1], ['Lubricator 3" 5K', 1], ['Wireline valve (BOP)', 1], ['Stuffing box', 1], ['Slickline toolstring', 1]];
+  return (j.bu === 'E-Line' ? el : sl).concat(off ? [['CCU (container/basket)', 1]] : []).map(([type, qty]) => ({ type, qty }));
+}
 function formLoadout(jobId) {
   const jobs = S.jobs.filter(j => !closed(j)).sort((a, b) => a.start.localeCompare(b.start));
   if (!jobs.length) { toast('Create a job first.'); return; }
-  const first = job(jobId) || jobs.find(j => j.start >= TODAY) || jobs[0];
-  const picked = new Set();
-  openModal(`<h2 id="m-title">New load-out</h2>
+  const first = job(jobId) || jobs.find(j => !loadoutsOf(j.id).length && j.start >= TODAY) || jobs[0];
+  let items = [];
+  openModal(`<h2 id="m-title">New load-out request</h2>
     <form id="f" class="grid2" novalidate>
-      <label class="fld" style="grid-column:1/-1">Job<select id="l-job">${jobs.map(j => { const c = j.campaign && camp(j.campaign); return `<option value="${esc(j.id)}" ${j.id === first.id ? 'selected' : ''}>${esc(j.id)} · ${esc(j.site)}${c ? ' · ' + esc(c.name) : ''} (${fmt(j.start)} – ${fmt(j.end)})</option>`; }).join('')}</select></label>
-      <label class="fld">Load date<input type="date" id="l-date"></label>
-      <label class="fld">Driver<input type="text" id="l-driver" placeholder="Name"></label>
-      <label class="fld">Truck<input type="text" id="l-truck" placeholder="e.g. T-14"></label>
-      <label class="fld">Trailer<input type="text" id="l-trailer" placeholder="e.g. FB-22 Flatbed"></label>
-      <div id="l-carry" style="grid-column:1/-1"></div>
+      <label class="fld" style="grid-column:1/-1">Job<select id="l-job">${jobs.map(j => `<option value="${esc(j.id)}" ${j.id === first.id ? 'selected' : ''}>${esc(j.id)} · ${esc(slotName(j))} · ${esc(j.well)} (${fmt(j.start)} – ${fmt(j.end)})</option>`).join('')}</select></label>
+      <label class="fld">Date of load-out<input type="date" id="l-date"></label>
+      <div class="fld">Duration and type of job<span class="ro" id="l-info"></span></div>
+      <label class="fld">Point of contact (POC)<input type="text" id="l-poc" placeholder="Name and role at site"></label>
+      <label class="fld">POC phone<input type="text" id="l-phone" placeholder="+1 868 …"></label>
       <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px">
-        <div class="row spread"><span class="fld" style="margin:0">Assets <span id="l-window" class="muted" style="font-weight:400"></span></span><span id="l-count" class="muted"></span></div>
-        <div class="pick" id="l-assets"></div>
-      </div>
-      <label class="fld" id="l-ovr" style="grid-column:1/-1" hidden>Admin override reason (required for blocked assets)<textarea id="l-reason" placeholder="e.g. Re-cert booked for 18 Nov, certificate attached before load-out"></textarea></label>
+        <div class="row spread"><span class="fld" style="margin:0">Required equipment</span><span id="l-src" class="muted" style="font-size:12px"></span></div>
+        <div id="l-items"></div>
+        <button type="button" class="btn sm" id="l-add" style="align-self:flex-start">+ Add line</button></div>
       <p class="err" id="l-err" style="grid-column:1/-1"></p>
-      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Create load-out</button></div>
+      <div class="row" style="grid-column:1/-1;justify-content:flex-end"><button type="button" class="btn" data-act="closeModal">Cancel</button><button class="btn pri" type="submit">Submit request</button></div>
     </form>`, () => {
-    const jobSel = $('#l-job'), dateIn = $('#l-date');
-    const cur = () => job(jobSel.value);
-    const setDefaults = () => { dateIn.value = maxD(addDays(cur().start, -1), TODAY); };
-    let checks = {};
-    function refresh() {
-      const j = cur(), from = dateIn.value || j.start;
-      $('#l-window').textContent = `· booked ${fmt(from)} – ${fmt(j.end)}`;
-      checks = {};
-      const rows = S.assets.map(a => {
-        const r = checkAsset(a, from, j.end, null);
-        let state = 'ok', note = 'Available';
-        if (r.conflict) { state = 'conflict'; note = r.conflict; }
-        else if (r.block) { state = 'blocked'; note = 'Blocked: ' + r.block + (can.override() ? ' · Admin can override' : ''); }
-        else if (r.warn) { state = 'warn'; note = r.warn; }
-        checks[a.id] = state;
-        if (state === 'conflict' || (state === 'blocked' && !can.override())) picked.delete(a.id);
-        return { a, state, note };
-      }).sort((x, y) => ['ok', 'warn', 'blocked', 'conflict'].indexOf(x.state) - ['ok', 'warn', 'blocked', 'conflict'].indexOf(y.state));
-      $('#l-assets').innerHTML = rows.map(({ a, state, note }) => {
-        const dis = state === 'conflict' || (state === 'blocked' && !can.override());
-        const cls = state === 'conflict' || state === 'blocked' ? 't-bad' : state === 'warn' ? 't-warn' : 'muted';
-        return `<label class="pick-row ${dis ? 'dis' : ''}"><input type="checkbox" data-asset="${esc(a.id)}" ${picked.has(a.id) ? 'checked' : ''} ${dis ? 'disabled' : ''}>
-          <span class="nm"><span><span class="mono" style="font-weight:600">${esc(a.id)}</span> ${esc(a.name)}</span><span class="note ${cls}">${esc(note)}</span></span></label>`;
-      }).join('');
-      // carry-over: previous job in the same campaign
-      const c = j.campaign && camp(j.campaign);
-      let carry = '';
-      if (c) {
-        const js = jobsOf(c.id), i = js.findIndex(x => x.id === j.id), prev = js[i - 1];
-        if (prev) {
-          const ids = [...new Set(loadoutsOf(prev.id).flatMap(l => l.assets))];
-          if (ids.length) carry = `<div class="callout"><span>Previous job in <strong>${esc(c.name)}</strong> is ${esc(prev.id)} (ends ${fmt(prev.end)}) with ${ids.length} assets.</span><button type="button" class="btn sm" id="l-carry-btn">Carry over its assets</button></div>`;
-          setTimeout(() => { const b = $('#l-carry-btn'); b && b.addEventListener('click', () => { let n = 0; ids.forEach(id => { if (checks[id] === 'ok' || checks[id] === 'warn') { picked.add(id); n++; } }); refresh(); toast(`${n} of ${ids.length} assets carried over${n < ids.length ? '; the rest are blocked or booked' : ''}.`); }); });
-        }
-      }
-      $('#l-carry').innerHTML = carry;
-      updateCount();
-    }
-    function updateCount() {
-      $('#l-count').textContent = `${picked.size} selected`;
-      $('#l-ovr').hidden = ![...picked].some(id => checks[id] === 'blocked');
-    }
-    $('#l-assets').addEventListener('change', e => { const id = e.target.dataset.asset; if (!id) return; e.target.checked ? picked.add(id) : picked.delete(id); updateCount(); });
-    jobSel.addEventListener('change', () => { setDefaults(); refresh(); });
-    dateIn.addEventListener('change', refresh);
-    setDefaults(); refresh();
+    const cur = () => job($('#l-job').value);
+    const draw = () => {
+      $('#l-items').innerHTML = items.map((it, i) => `<div class="row" style="flex-wrap:nowrap;margin-bottom:6px">
+        <select data-li="${i}" aria-label="Equipment ${i + 1}" style="flex:1;min-width:0">${EQUIP_TYPES.map(t => `<option ${t === it.type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+        <input type="number" min="1" value="${it.qty}" data-lq="${i}" aria-label="Quantity ${i + 1}" style="width:72px">
+        <button type="button" class="btn sm ghost" data-lr="${i}" aria-label="Remove line ${i + 1}">✕</button></div>`).join('') || '<p class="muted" style="margin:0">No lines yet.</p>';
+    };
+    const setJob = () => {
+      const j = cur();
+      $('#l-date').value = maxD(addDays(j.start, -1), TODAY);
+      $('#l-info').textContent = `${plural(diff(j.start, j.end) + 1, 'day')} · ${j.bu} · ${j.serviceType} · ${j.client}`;
+      const js = j.campaign ? jobsOf(j.campaign) : [], prev = js[js.findIndex(x => x.id === j.id) - 1], plo = prev && loadoutsOf(prev.id)[0];
+      if (plo && plo.request && plo.request.items.length) {
+        items = plo.request.items.map(x => Object.assign({}, x)); $('#l-poc').value = plo.request.poc; $('#l-phone').value = plo.request.pocPhone;
+        $('#l-src').textContent = `Copied from ${prev.id}, the previous job in this campaign`;
+      } else { items = defaultRequest(j); $('#l-src').textContent = `Typical ${j.bu} ${j.loc.toLowerCase()} kit; edit as needed`; }
+      draw();
+    };
+    $('#l-job').addEventListener('change', setJob);
+    $('#l-items').addEventListener('change', e => { const t = e.target; if (t.dataset.li) items[+t.dataset.li].type = t.value; if (t.dataset.lq) items[+t.dataset.lq].qty = Math.max(1, parseInt(t.value, 10) || 1); });
+    $('#l-items').addEventListener('click', e => { const t = e.target.closest('[data-lr]'); if (t) { items.splice(+t.dataset.lr, 1); draw(); } });
+    $('#l-add').addEventListener('click', () => { items.push({ type: EQUIP_TYPES[0], qty: 1 }); draw(); });
+    setJob();
     $('#f').addEventListener('submit', e => {
       e.preventDefault();
-      const j = cur(), date = dateIn.value, err = $('#l-err');
-      if (!date) { err.textContent = 'Pick a load date.'; return; }
-      if (date > j.end) { err.textContent = `The load date must be on or before the job end (${fmt(j.end)}).`; return; }
-      if (!picked.size) { err.textContent = 'Select at least one asset.'; return; }
-      const blocked = [...picked].filter(id => checks[id] === 'blocked');
-      const reason = $('#l-reason').value.trim();
-      if (blocked.length && !can.override()) { err.textContent = 'Only an Admin can add blocked assets.'; return; }
-      if (blocked.length && reason.length < 5) { err.textContent = 'Enter an override reason for the blocked assets.'; return; }
-      if ([...picked].some(id => checks[id] === 'conflict')) { err.textContent = 'One of the assets is already booked on an overlapping job.'; return; }
-      const num = j.id.slice(-5);
-      let k = 1; while (S.loadouts.some(l => l.id === `LO-${num}-${k}`)) k++;
-      const lo = { id: `LO-${num}-${k}`, job: j.id, date, truck: $('#l-truck').value.trim() || 'TBC', trailer: $('#l-trailer').value.trim() || 'TBC', driver: $('#l-driver').value.trim() || 'TBC', status: 'Planned', assets: [...picked], overrides: {} };
-      blocked.forEach(id => lo.overrides[id] = reason);
+      const j = cur(), date = $('#l-date').value, err = $('#l-err'), poc = $('#l-poc').value.trim();
+      if (!date) { err.textContent = 'Pick the load-out date.'; return; }
+      if (date > j.end) { err.textContent = `The load-out date must be on or before the job end (${fmt(j.end)}).`; return; }
+      if (!items.length) { err.textContent = 'Add at least one equipment line.'; return; }
+      if (!poc) { err.textContent = 'Enter the point of contact.'; return; }
+      const num = j.id.slice(-5); let k = 1; while (getLo(`LO-${num}-${k}`)) k++;
+      const lo = ensureLo({ id: `LO-${num}-${k}`, job: j.id, date, truck: 'TBC', trailer: 'TBC', driver: 'TBC', status: 'Planned', assets: [], rentals: [], overrides: {},
+        request: { items, poc, pocPhone: $('#l-phone').value.trim(), notes: '' } });
+      lo.checklist = checklistFor(j.loc, false);
+      lo.stages.request = { done: true, by: userName(), at: TODAY };
       S.loadouts.push(lo);
-      lo.assets.forEach(id => { const a = asset(id); if (a && a.status === 'Available') a.status = 'Reserved'; });
-      ensureLo(lo);
-      closeModal();
-      ui.openJob = null; ui.pendingStep = 'crew';
-      commit(`${lo.id} created with ${lo.assets.length} assets. Next: check personnel.`);
+      closeModal(); ui.openJob = null; ui.pendingStep = 'list';
+      commit(`${lo.id} requested for ${j.id}. It is on the lookahead; next, build the load-out list.`);
       location.hash = '#prep-' + lo.id;
     });
   });
@@ -1579,7 +1999,7 @@ function formLoadout(jobId) {
 // =====================================================================
 function advance(loId) {
   const lo = ensureLo(S.loadouts.find(l => l.id === loId)), j = job(lo.job);
-  if (lo.status === 'Planned' && lo.package.status !== 'Released') { toast('Release the load-out package before loading.'); return; }
+  if (lo.status === 'Planned') { toast('Mobilize this load-out from its Mobilization stage.'); return; }
   if (lo.status === 'Planned') {
     lo.status = 'Loaded'; setAssetStatus(lo.assets, 'Loaded Out');
     if (j.status === 'Scheduled') j.status = 'Active Job';
@@ -1615,46 +2035,68 @@ document.addEventListener('click', e => {
     case 'today': ui.month = monthStart(TODAY); render(); break;
     case 'mode': ui.mode = el.dataset.v; render(); break;
     case 'prepStep': ui.prepStep = el.dataset.v; render(); break;
-    case 'loAddAsset': {
-      const lo = getLo(id), aid = $('#prep-add').value, a = asset(aid);
+    case 'completeStage': {
+      const lo = getLo(id), st = el.dataset.v, ev = evalLo(lo), rec = { done: true, by: userName(), at: TODAY };
+      if (ev[st].state === 'issue') {
+        const reason = (($('#stage-reason') || {}).value || '').trim();
+        if (!STAGE_RULE[st].override || !can.override()) { toast('Resolve the open items first.'); break; }
+        if (reason.length < 5) { toast('Enter an override reason first.'); break; }
+        rec.override = reason;
+      }
+      lo.stages[st] = rec;
+      if (st === 'mobilization') {
+        const j = job(lo.job), tr = lo.trucking;
+        lo.status = 'Loaded'; setAssetStatus(lo.assets, 'Loaded Out'); if (j.status === 'Scheduled') j.status = 'Active Job';
+        lo.truck = `${tr.haulier} · ${tr.vehicle}`; lo.trailer = tr.to; lo.driver = tr.driver || 'TBC';
+      }
+      const nx = STAGES[STAGES.indexOf(st) + 1]; ui.prepStep = nx || st;
+      commit(st === 'mobilization' ? `${lo.id} mobilized. Assets are Loaded Out and the Planner has been emailed.` : `${STAGE_LABEL[st]} complete.${nx ? ' Next: ' + STAGE_LABEL[nx].toLowerCase() + '.' : ''}`);
+      break;
+    }
+    case 'reopenStage': { const lo = getLo(id), note = reopenFrom(lo, el.dataset.v); ui.prepStep = el.dataset.v; commit(note.trim() || 'Reopened.'); break; }
+    case 'reqAdd': { const lo = getLo(id); lo.request.items.push({ type: EQUIP_TYPES[0], qty: 1 }); commit('Equipment line added.' + reopenFrom(lo, 'request')); break; }
+    case 'reqRemove': { const lo = getLo(id); lo.request.items.splice(+el.dataset.v, 1); commit('Equipment line removed.' + reopenFrom(lo, 'request')); break; }
+    case 'allocate': {
+      const lo = getLo(id), sel = $('#alloc-' + el.dataset.v.replace(/\W/g, '')), aid = sel && sel.value, a = aid && asset(aid);
+      if (!a) break;
       lo.assets.push(aid); if (a.status === 'Available') a.status = 'Reserved';
-      commit(`${aid} added to ${id}.` + backToDraft([lo])); break;
+      commit(`${aid} allocated to ${lo.id}.` + reopenFrom(lo, 'list')); break;
     }
     case 'loRemoveAsset': {
       const lo = getLo(id), aid = el.dataset.v;
-      lo.assets = lo.assets.filter(x => x !== aid); if (lo.overrides) delete lo.overrides[aid]; releaseAssets([aid]);
-      commit(`${aid} removed from ${id}.` + backToDraft([lo])); break;
+      lo.assets = lo.assets.filter(x => x !== aid); delete lo.overrides[aid]; delete lo.packed[aid]; releaseAssets([aid]);
+      commit(`${aid} removed from ${id}.` + reopenFrom(lo, 'list')); break;
     }
-    case 'slImport': formSLImport(getLo(id)); break;
-    case 'rentalManual': formRental(getLo(id)); break;
+    case 'carryOver': {
+      const lo = getLo(id), j = job(lo.job), js = jobsOf(j.campaign), prev = js[js.findIndex(x => x.id === j.id) - 1];
+      const ids = [...new Set(loadoutsOf(prev.id).flatMap(l => l.assets))].filter(x => !lo.assets.includes(x));
+      let n = 0;
+      ids.forEach(aid => { const a = asset(aid), c = checkAsset(a, lo.date, j.end, lo.id); if (!c.block && !c.conflict) { lo.assets.push(aid); if (a.status === 'Available') a.status = 'Reserved'; n++; } });
+      commit(`${n} of ${ids.length} items carried over from ${prev.id}${n < ids.length ? '; the rest are blocked or booked' : ''}.` + (n ? reopenFrom(lo, 'list') : '')); break;
+    }
+    case 'slImport': formSLImport(getLo(id), el.dataset.v); break;
+    case 'rentalManual': formRental(getLo(id), el.dataset.v); break;
     case 'rentalNext': {
       const x = getLo(id).rentals.find(r => r.id === el.dataset.v);
       x.status = x.status === 'Requested' ? 'Confirmed' : 'Received';
       commit(`${x.desc}: marked ${x.status.toLowerCase()}.`); break;
     }
     case 'rentalRemove': {
-      const lo = getLo(id), x = lo.rentals.find(r => r.id === el.dataset.v), po = S.slPOs.find(q => q.po === x.ref);
-      lo.rentals = lo.rentals.filter(r => r !== x); if (po) po.linkedTo = null;
-      commit(`${x.desc} removed${po ? '; its Dynamics SL PO is open again' : ''}.` + backToDraft([lo])); break;
+      const lo = getLo(id), x = lo.rentals.find(r => r.id === el.dataset.v), po = x.ref && S.slPOs.find(q => q.po === x.ref);
+      lo.rentals = lo.rentals.filter(r => r !== x); delete lo.packed[x.id]; delete lo.preJob[x.id]; if (po) po.linkedTo = null;
+      commit(`${x.desc} removed${po ? '; its Dynamics SL PO is open again' : ''}.` + reopenFrom(lo, 'list')); break;
     }
-    case 'buildPkg': {
-      const lo = getLo(id), r = readiness(lo), gaps = STEP_KEYS.filter(k => r[k].state === 'issue');
-      const pkg = { status: 'Built', builtAt: TODAY, builtBy: userName() };
-      if (gaps.length) {
-        const reason = (($('#pkg-reason') || {}).value || '').trim();
-        if (!can.override()) { toast('Only an Admin can build a package with gaps.'); break; }
-        if (reason.length < 5) { toast('Enter an override reason first.'); break; }
-        pkg.override = `${reason} (gaps: ${gaps.map(k => STEP_LABEL[k].toLowerCase()).join(', ')})`;
-      }
-      lo.package = pkg;
-      commit(`Package PKG-${id.slice(3)} built. Release it to the Yard when ready.`); break;
-    }
-    case 'releasePkg': {
-      const lo = getLo(id); lo.package.status = 'Released'; lo.package.releasedAt = TODAY;
-      commit(`Package PKG-${id.slice(3)} released. The Yard has been emailed.`); break;
-    }
-    case 'reopenPkg': getLo(id).package = { status: 'Draft' }; commit('Package reopened as a draft.'); break;
+    case 'signChecklist': { getLo(id).signoff = { by: userName(), at: TODAY }; commit('Checklist signed.'); break; }
+    case 'unsign': { const lo = getLo(id); lo.signoff = null; commit('Signature withdrawn.' + reopenFrom(lo, 'prepare')); break; }
+    case 'packAll': { const lo = getLo(id); loItems(lo).forEach(it => { if (!lo.packed[it.key]) lo.packed[it.key] = { by: userName(), at: TODAY }; }); commit('All items ticked as packed.'); break; }
+    case 'truckSubmit': { const lo = getLo(id); lo.trucking = lo.trucking || defaultTruck(lo); lo.trucking.status = 'Submitted'; commit('Trucking request sent to the Yard.'); break; }
+    case 'truckConfirm': { getLo(id).trucking.status = 'Confirmed'; commit('Truck booking confirmed.'); break; }
+    case 'truckEdit': { getLo(id).trucking.status = 'Draft'; commit('Trucking request is a draft again.'); break; }
+    case 'issueDN': { const lo = getLo(id); lo.dn = { no: 'DN-' + lo.id.slice(3), by: userName(), at: TODAY }; commit(`Delivery note ${lo.dn.no} issued.`); break; }
     case 'printPkg': window.print(); break;
+    case 'pick': ui.sel = ui.sel === el.dataset.v ? null : el.dataset.v; render(); break;
+    case 'cancelSel': ui.sel = null; render(); break;
+    case 'dropHere': { const d = ui.sel; ui.sel = null; performDrop(d, el.dataset.drop); render(); break; }
     case 'bStatus': ui.bStatus = ui.bStatus === el.dataset.v ? 'all' : el.dataset.v; render(); break;
     case 'bAttn': ui.bAttn = !ui.bAttn; render(); break;
     case 'group': ui.group = el.dataset.v; render(); break;
@@ -1667,7 +2109,7 @@ document.addEventListener('click', e => {
     case 'advance': advance(id); break;
     case 'removeLo': {
       const lo = S.loadouts.find(l => l.id === id);
-      S.loadouts = S.loadouts.filter(l => l.id !== id); releaseAssets(lo.assets);
+      S.loadouts = S.loadouts.filter(l => l.id !== id); releaseAssets(lo.assets); S.slPOs.forEach(q => { if (q.linkedTo === id) q.linkedTo = null; });
       commit(`${id} removed. Its assets are free again.`); break;
     }
     case 'completeJob': { const jj = job(id); jj.status = 'Completed'; if (!jj.actEnd) jj.actEnd = TODAY; commit(`${id} marked completed.`); break; }
@@ -1691,16 +2133,42 @@ document.addEventListener('change', e => {
   if (e.target.id === 'f-bcat') { ui.bCat = e.target.value; render(); }
   if (e.target.id === 'f-prole') { ui.pRole = e.target.value; render(); }
   if (e.target.dataset.crewRole) {
-    const j = job(getLo(ui.prepLo).job), role = e.target.dataset.crewRole, i = +e.target.dataset.crewIdx;
+    const j = job(e.target.dataset.job), role = e.target.dataset.crewRole, i = +e.target.dataset.crewIdx;
     const arr = j.crew[role] || (j.crew[role] = []);
     while (arr.length <= i) arr.push(null);
     arr[i] = e.target.value || null;
-    commit(`${role} ${e.target.value ? 'set to ' + person(e.target.value).name : 'cleared'}.` + backToDraft(loadoutsOf(j.id)));
+    commit(`${role} ${e.target.value ? 'set to ' + person(e.target.value).name : 'cleared'}.`);
   }
   if (e.target.dataset.chk !== undefined) {
     const lo = getLo(e.target.dataset.lo), c = lo.checklist[+e.target.dataset.chk];
     c.done = e.target.checked; c.by = c.done ? userName() : null; c.at = c.done ? TODAY : null;
-    commit(c.done ? 'Checklist item done.' : 'Checklist item reopened.' + backToDraft([lo]));
+    commit(c.done ? 'Checklist item done.' : 'Checklist item reopened.' + reopenFrom(lo, 'prepare'));
+  }
+  if (e.target.dataset.req) {
+    const lo = getLo(e.target.dataset.lo), k = e.target.dataset.req, v = e.target.value;
+    if (k === 'date') { if (!v) return; lo.date = v; } else lo.request[k] = v.trim();
+    commit('Request updated.' + reopenFrom(lo, 'request'));
+  }
+  if (e.target.dataset.reqitem) {
+    const lo = getLo(e.target.dataset.lo), it = lo.request.items[+e.target.dataset.i];
+    if (e.target.dataset.reqitem === 'qty') it.qty = Math.max(1, parseInt(e.target.value, 10) || 1); else it.type = e.target.value;
+    commit('Request updated.' + reopenFrom(lo, 'request'));
+  }
+  if (e.target.dataset.prejob) {
+    const lo = getLo(e.target.dataset.lo), k = e.target.dataset.prejob;
+    if (e.target.checked) { lo.preJob[k] = { by: userName(), at: TODAY }; commit('Pre-job check recorded.'); }
+    else { delete lo.preJob[k]; commit('Pre-job check cleared.' + reopenFrom(lo, 'prepare')); }
+  }
+  if (e.target.dataset.pack) {
+    const lo = getLo(e.target.dataset.lo), k = e.target.dataset.pack;
+    if (e.target.checked) { lo.packed[k] = { by: userName(), at: TODAY }; commit('Item packed.'); }
+    else { delete lo.packed[k]; commit('Item unpacked.' + reopenFrom(lo, 'packing')); }
+  }
+  if (e.target.dataset.truck) {
+    const lo = getLo(e.target.dataset.lo);
+    lo.trucking = lo.trucking || defaultTruck(lo);
+    lo.trucking[e.target.dataset.truck] = e.target.value;
+    saveStore();
   }
   if (e.target.id === 'f-field') { ui.fField = e.target.value; render(); }
   if (e.target.id === 'f-loc') { ui.fLoc = e.target.value; render(); }
@@ -1711,12 +2179,33 @@ document.addEventListener('keydown', e => {
   if ($('#modal-root').innerHTML) closeModal();
   else if (ui.openJob) { ui.openJob = null; renderDrawer(); }
 });
+// Drag and drop on the allocation boards (tap-to-move covers touch screens).
+document.addEventListener('dragstart', e => {
+  const el = e.target.closest && e.target.closest('[data-drag]'); if (!el) return;
+  ui.drag = el.dataset.drag;
+  try { e.dataTransfer.setData('text/plain', el.dataset.drag); e.dataTransfer.effectAllowed = 'move'; } catch (x) { /* older browsers */ }
+});
+document.addEventListener('dragover', e => {
+  const z = e.target.closest && e.target.closest('[data-drop]');
+  if (!z || !ui.drag) return;
+  e.preventDefault();
+  document.querySelectorAll('.drop-on').forEach(x => { if (x !== z) x.classList.remove('drop-on'); });
+  z.classList.add('drop-on');
+});
+document.addEventListener('dragleave', e => { const z = e.target.closest && e.target.closest('[data-drop]'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('drop-on'); });
+document.addEventListener('drop', e => {
+  const z = e.target.closest && e.target.closest('[data-drop]'); if (!z || !ui.drag) return;
+  e.preventDefault();
+  const d = ui.drag; ui.drag = null; ui.sel = null;
+  performDrop(d, z.dataset.drop); render();
+});
+document.addEventListener('dragend', () => { ui.drag = null; document.querySelectorAll('.drop-on').forEach(x => x.classList.remove('drop-on')); });
 function route() {
   const v = location.hash.slice(1);
   if (v.startsWith('prep-') && getLo(v.slice(5))) {
-    if (ui.prepLo !== v.slice(5) || ui.pendingStep) { ui.prepLo = v.slice(5); ui.prepStep = ui.pendingStep || 'assets'; ui.pendingStep = null; }
+    if (ui.prepLo !== v.slice(5) || ui.pendingStep) { ui.prepLo = v.slice(5); ui.prepStep = ui.pendingStep || null; ui.pendingStep = null; }
     ui.view = 'prep'; ui.openJob = null;
-  } else ui.view = VIEWS[v] && v !== 'prep' ? v : 'calendar';
+  } else { ui.view = VIEWS[v] && v !== 'prep' ? v : 'lookahead'; ui.sel = null; ui.openJob = null; }
   render(); window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
